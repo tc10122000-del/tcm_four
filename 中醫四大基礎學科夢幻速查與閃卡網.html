@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🌸 中醫四大基礎學科夢幻速查與閃卡網 | 香港中醫執業試</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-soft: #FFF0F6;
+      --purple-soft: #F3E8FF;
+      --pink-accent: #EC4899;
+      --purple-accent: #8B5CF6;
+      --text-main: #3B284C;
+      --text-muted: #6E5980;
+    }
+
+    body {
+      background: linear-gradient(135deg, #FFF0F6 0%, #F8EDFF 48%, #F3E8FF 100%);
+      color: var(--text-main);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 夢幻粉紫頂部導航漸層 */
+    .dreamy-header {
+      background: linear-gradient(120deg, #F472B6 0%, #C084FC 50%, #8B5CF6 100%);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    /* 毛玻璃圓潤卡片 */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(236, 72, 153, 0.16);
+      box-shadow: 0 10px 28px -8px rgba(139, 92, 246, 0.14);
+    }
+
+    .dreamy-btn {
+      background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%);
+      color: #FFFFFF;
+      transition: opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dreamy-btn:hover {
+      opacity: 0.92;
+      box-shadow: 0 6px 18px -4px rgba(236, 72, 153, 0.45);
+    }
+
+    /* 挖空關鍵字背誦遮罩（僅遮蔽關鍵詞，保留前後文） */
+    .cloze-token {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 1px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #9D174D;
+      background-color: #FCE7F3;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.cloze-active .cloze-token:not(.revealed) {
+      background: linear-gradient(135deg, #E9D5FF 0%, #FBCFE8 100%);
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border: 1px dashed #C084FC;
+    }
+
+    body.cloze-active .cloze-token:not(.revealed):hover {
+      background: linear-gradient(135deg, #D8B4FE 0%, #F9A8D4 100%);
+    }
+
+    body.cloze-active .cloze-token.revealed {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      cursor: pointer;
+    }
+
+    /* 平穩原地呼吸高亮（絕不放大彈跳） */
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 10px 28px -8px rgba(139, 92, 246, 0.14); border-color: rgba(236, 72, 153, 0.16); }
+      30%, 70% { box-shadow: 0 0 0 6px rgba(236, 72, 153, 0.28); border-color: #EC4899; background-color: #FFF5FA; }
+    }
+    .card-soft-glow {
+      animation: softGlow 1.6s ease-in-out 2;
+    }
+
+    /* 螢光高亮標記 */
+    mark.hl {
+      background-color: #FDE047;
+      color: #713F12;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* 徹底防止手機 Safari/iPadOS/Chrome 點擊搜尋框自動放大及版面跳動 */
+    #globalFuzzyInput,
+    #chatInput,
+    #userReasoningInput,
+    select {
+      font-size: 16px !important;
+      line-height: 1.4 !important;
+      transform: none !important;
+      zoom: 1 !important;
+    }
+
+    #globalFuzzyInput {
+      height: 46px !important;
+      padding: 0 4.2rem 0 2.5rem !important;
+      border-width: 1.5px !important;
+      box-sizing: border-box !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    #globalFuzzyInput:hover,
+    #globalFuzzyInput:focus,
+    #globalFuzzyInput:focus-visible {
+      height: 46px !important;
+      padding: 0 4.2rem 0 2.5rem !important;
+      border-width: 1.5px !important;
+      transform: none !important;
+    }
+
+    /* 閃卡 3D 翻轉動效 */
+    .flashcard-perspective {
+      perspective: 1200px;
+    }
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* AI 回覆排版 */
+    .ai-prose p { margin-bottom: 0.6rem; line-height: 1.7; }
+    .ai-prose ul, .ai-prose ol { margin-left: 1.25rem; margin-bottom: 0.6rem; list-style-type: disc; }
+    .ai-prose li { margin-bottom: 0.25rem; }
+    .ai-prose strong { color: #9D174D; font-weight: 700; }
+
+    /* 自訂粉紫捲軸 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FDF2F8; }
+    ::-webkit-scrollbar-thumb { background: #D8B4FE; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C084FC; }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- =======================================================================
+       頂部夢幻粉紫導航列（小貓中醫師插畫 + 單一跨科模糊速查欄 + 核心工具）
+       ======================================================================= -->
+  <header class="dreamy-header text-white sticky top-0 z-30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-white/25">
+        
+        <!-- 左側：小貓中醫師・藥葫蘆魔法師 SVG 插畫 + 品牌標題 -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-white/95 p-1 shadow-md border-2 border-pink-200 flex items-center justify-center shrink-0">
+            <!-- 自家繪製：小貓中醫師・藥葫蘆魔法師 SVG -->
+            <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="catGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FDF2F8"/>
+                  <stop offset="100%" stop-color="#F3E8FF"/>
+                </linearGradient>
+                <linearGradient id="gourdGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F472B6"/>
+                  <stop offset="100%" stop-color="#A855F7"/>
+                </linearGradient>
+              </defs>
+              <circle cx="40" cy="40" r="36" fill="url(#catGrad)"/>
+              <!-- 貓耳 -->
+              <polygon points="18,32 23,14 35,25" fill="#FFFFFF" stroke="#C084FC" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="62,32 57,14 45,25" fill="#FFFFFF" stroke="#C084FC" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="21,29 24,18 32,25" fill="#FBCFE8"/>
+              <polygon points="59,29 56,18 48,25" fill="#FBCFE8"/>
+              <!-- 貓頭 -->
+              <ellipse cx="40" cy="42" rx="22" ry="18" fill="#FFFFFF" stroke="#C084FC" stroke-width="2.5"/>
+              <!-- 額頭小花印記 -->
+              <circle cx="40" cy="29" r="3" fill="#F472B6"/>
+              <circle cx="36.5" cy="31" r="2" fill="#FBCFE8"/>
+              <circle cx="43.5" cy="31" r="2" fill="#FBCFE8"/>
+              <!-- 眼睛與腮紅 -->
+              <circle cx="31" cy="41" r="2.6" fill="#3B284C"/>
+              <circle cx="31.8" cy="40.2" r="0.9" fill="#FFFFFF"/>
+              <circle cx="49" cy="41" r="2.6" fill="#3B284C"/>
+              <circle cx="49.8" cy="40.2" r="0.9" fill="#FFFFFF"/>
+              <ellipse cx="25" cy="45" rx="3.5" ry="2" fill="#F9A8D4" opacity="0.75"/>
+              <ellipse cx="55" cy="45" rx="3.5" ry="2" fill="#F9A8D4" opacity="0.75"/>
+              <!-- 微笑貓嘴 -->
+              <path d="M36 46 Q40 49 40 46 Q40 49 44 46" fill="none" stroke="#EC4899" stroke-width="2" stroke-linecap="round"/>
+              <!-- 迷你藥葫蘆與星星 -->
+              <circle cx="64" cy="56" r="5" fill="url(#gourdGrad)"/>
+              <circle cx="64" cy="64" r="7" fill="url(#gourdGrad)"/>
+              <path d="M60 58 L68 58" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+              <text x="10" y="64" font-size="10">✨</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-serif-tc text-base sm:text-lg font-bold tracking-wide text-white drop-shadow-xs">
+                🌸 中醫四大基礎夢幻速查網
+              </h1>
+              <span class="text-[10px] bg-white/25 border border-white/40 text-white font-bold px-2 py-0.5 rounded-full">
+                香港中醫執業試
+              </span>
+            </div>
+            <p class="text-[11px] text-pink-50 mt-0.5 hidden sm:block">
+              中基（印會河）· 中診（鄧鐵濤）· 中藥（凌一揆）· 方劑（許濟群）五版精煉
+            </p>
+          </div>
+        </div>
+
+        <!-- 中央：全頁唯一跨科智能模糊速查欄 -->
+        <div class="relative flex-1 max-w-xl" id="searchWrapper">
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-pink-100 text-base pointer-events-none">🔮</span>
+            <input
+              type="text"
+              id="globalFuzzyInput"
+              autocomplete="off"
+              oninput="handleGlobalFuzzySearch(this.value)"
+              onfocus="handleGlobalFuzzySearch(this.value)"
+              placeholder="跨四科速查：半個字/繁簡/粵語（如：失眠、先煎）..."
+              class="w-full rounded-2xl bg-white/20 hover:bg-white/25 focus:bg-white focus:text-[#3B284C] placeholder-pink-50 focus:placeholder-purple-300 border-white/35 focus:border-pink-300 transition focus:outline-none shadow-inner"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearGlobalSearch()"
+              class="hidden absolute right-9 text-purple-400 hover:text-pink-600 text-sm font-bold px-1.5 py-1 cursor-pointer"
+              title="清除搜尋"
+            >
+              ✕
+            </button>
+            <kbd class="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 text-[11px] bg-white/20 text-white rounded-md border border-white/25 pointer-events-none">
+              /
+            </kbd>
+          </div>
+
+          <!-- 即時下拉模糊搜尋結果面板 -->
+          <div
+            id="fuzzyDropdown"
+            class="hidden absolute left-0 right-0 mt-2 bg-white text-[#3B284C] rounded-2xl border-2 border-pink-200 shadow-2xl overflow-hidden z-50"
+          >
+            <div class="px-3.5 py-2 bg-gradient-to-r from-[#FFF0F6] to-[#F3E8FF] border-b border-pink-100 flex items-center justify-between text-[11px] text-[#6E5980]">
+              <span id="fuzzyStatusText">✨ 輸入關鍵字即時跨四科檢索</span>
+              <div class="flex items-center gap-2">
+                <span id="fuzzyMatchCount" class="font-bold text-pink-600">0 條</span>
+                <button onclick="closeFuzzyDropdown()" class="text-purple-400 hover:text-pink-600 font-bold cursor-pointer">關閉</button>
+              </div>
+            </div>
+            <!-- 快捷熱搜標籤 -->
+            <div class="px-3.5 py-2 bg-white border-b border-pink-50 flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-purple-400">🐰 試查：</span>
+              <button onclick="applyQuickTerm('水不涵')" class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 hover:bg-pink-100 font-medium cursor-pointer">水不涵</button>
+              <button onclick="applyQuickTerm('先煎')" class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 hover:bg-purple-100 font-medium cursor-pointer">先煎</button>
+              <button onclick="applyQuickTerm('失眠')" class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 hover:bg-pink-100 font-medium cursor-pointer">失眠</button>
+              <button onclick="applyQuickTerm('潮熱')" class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 hover:bg-purple-100 font-medium cursor-pointer">潮熱</button>
+              <button onclick="applyQuickTerm('十八反')" class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 hover:bg-pink-100 font-medium cursor-pointer">十八反</button>
+              <button onclick="applyQuickTerm('左金')" class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 hover:bg-purple-100 font-medium cursor-pointer">左金</button>
+            </div>
+            <div id="fuzzyDropdownList" class="max-h-80 overflow-y-auto divide-y divide-pink-50">
+              <!-- JS 動態渲染下拉命中結果 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：功能按鈕列 -->
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button
+            id="clozeToggleBtn"
+            onclick="toggleClozeMode()"
+            class="px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            title="只遮蓋核心關鍵詞，逐個點擊揭曉"
+          >
+            <span>🙈</span>
+            <span id="clozeBtnLabel">背誦遮罩：關</span>
+          </button>
+
+          <button
+            onclick="openFlashcardModal()"
+            class="px-3.5 py-1.5 rounded-2xl bg-white text-pink-600 hover:bg-pink-50 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🃏</span>
+            <span>閃卡抽問</span>
+          </button>
+
+          <button
+            onclick="openQuizModal()"
+            class="px-3 py-1.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-purple-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1 cursor-pointer"
+          >
+            <span>🎯</span>
+            <span>考測</span>
+            <span id="quizScoreBadge" class="bg-purple-900/15 px-1.5 rounded-full text-[10px]">0/0</span>
+          </button>
+
+          <button
+            onclick="openAiDrawer()"
+            class="px-3.5 py-1.5 rounded-2xl bg-purple-950/75 hover:bg-purple-950 border border-pink-200/40 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🐱</span>
+            <span>AI 導師</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 第二行：四大基礎學科分頁標籤 -->
+      <nav id="subjectTabs" class="flex items-center gap-2 pt-2.5 overflow-x-auto pb-0.5">
+        <!-- JS 動態生成 -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       主工作區（精簡章節膠囊列 + 寬敞兩欄極簡卡片＋記憶插圖網格）
+       ======================================================================= -->
+  <main class="max-w-6xl w-full mx-auto flex-1 px-4 sm:px-6 py-6">
+    <!-- 學科簡介與章節膠囊列 -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-pink-100">
+        <div>
+          <h2 id="subjectHeaderTitle" class="font-serif-tc text-lg font-bold text-[#6B21A8]">
+            🌸 《中醫基礎理論》· 印會河主編（五版）
+          </h2>
+          <p class="text-xs text-[#6E5980] mt-0.5">
+            ✨ 每張卡片配備「精煉金句 ＋ 幫助記憶視覺圖解」；開啟「🙈 背誦遮罩」可單獨挖空關鍵詞自測！
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="highYieldFilterBtn"
+            onclick="toggleHighYieldFilter()"
+            class="px-3 py-1 rounded-full text-xs font-bold border border-pink-200 bg-pink-50/70 text-[#6E5980] hover:border-pink-400 transition cursor-pointer"
+          >
+            🍓 僅看高頻必考
+          </button>
+          <span id="cardCountBadge" class="text-xs font-extrabold text-pink-700 bg-pink-100/80 px-3 py-1 rounded-full">
+            0 張卡片
+          </span>
+        </div>
+      </div>
+
+      <!-- 章節膠囊列表 -->
+      <div id="chapterPills" class="flex items-center gap-2 pt-3 overflow-x-auto pb-0.5">
+        <!-- JS 動態生成 -->
+      </div>
+    </div>
+
+    <!-- 寬敞兩欄極簡卡片網格 -->
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <!-- JS 動態生成 -->
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       🃏 知識點閃卡抽問模式彈窗 (Flashcards Study Modal)
+       ======================================================================= -->
+  <div id="flashcardModal" class="fixed inset-0 z-50 hidden bg-purple-950/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#FFF9FC] rounded-3xl border-2 border-pink-200 max-w-2xl w-full flex flex-col shadow-2xl overflow-hidden max-h-[92vh]">
+      <!-- 閃卡頂部欄 -->
+      <div class="dreamy-header text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🃏</span>
+          <div>
+            <h3 class="font-serif-tc font-bold text-base">✨ 夢幻知識點閃卡抽問</h3>
+            <p class="text-[11px] text-pink-50">一題一卡專注記憶 · 未熟卡片自動排隊重抽</p>
+          </div>
+        </div>
+        <button onclick="closeFlashcardModal()" class="text-white/85 hover:text-white text-xl leading-none cursor-pointer">✕</button>
+      </div>
+
+      <!-- 範圍選擇與進度條 -->
+      <div class="px-5 py-3 bg-white border-b border-pink-100 space-y-2.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <label for="flashcardScopeSelect" class="text-xs font-bold text-[#6E5980]">抽問範圍：</label>
+            <select
+              id="flashcardScopeSelect"
+              onchange="initFlashcardDeck()"
+              class="text-xs rounded-xl border border-purple-200 bg-purple-50/60 px-3 py-1.5 font-bold text-purple-900 focus:outline-none"
+            >
+              <option value="all">🌈 全四科隨機抽問</option>
+              <option value="current">📑 淨抽當前學科</option>
+              <option value="zhongji">🌸 《中醫基礎理論》</option>
+              <option value="zhongzhen">🔮 《中醫診斷學》</option>
+              <option value="zhongyao">🌿 《中藥學》</option>
+              <option value="fangji">🪄 《方劑學》</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-[#6E5980]">已掌握：<strong id="fcMasteredText" class="text-pink-600">0</strong> / <strong id="fcTotalText">0</strong></span>
+            <button onclick="initFlashcardDeck()" class="text-xs text-purple-700 underline font-bold cursor-pointer">重新洗牌</button>
+          </div>
+        </div>
+
+        <!-- 漸層進度條 -->
+        <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-gradient-to-r from-pink-500 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 閃卡主舞台 -->
+      <div id="flashcardStage" class="p-5 sm:p-6 flex-1 overflow-y-auto flex flex-col justify-center">
+        <!-- JS 動態渲染閃卡正反面 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       🎯 隨機深度理解考測彈窗 (Deep Comprehension Quiz Modal)
+       ======================================================================= -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden bg-purple-950/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl border-2 border-pink-200 max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="dreamy-header text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🎯</span>
+          <div>
+            <h3 class="font-serif-tc font-bold text-base">執業試深度理解隨機考測（理·法·方·藥）</h3>
+            <p class="text-[11px] text-pink-50">拒絕死背硬記 · 測試臨床病機推演與配伍精義</p>
+          </div>
+        </div>
+        <button onclick="closeQuizModal()" class="text-white/85 hover:text-white text-xl leading-none cursor-pointer">✕</button>
+      </div>
+
+      <div class="bg-[#FFF5FA] px-5 py-2.5 border-b border-pink-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold text-[#6E5980]">考測學科：</span>
+          <select id="quizSubjectSelect" onchange="nextBuiltInQuestion()" class="text-xs rounded-xl border border-purple-200 bg-white px-2.5 py-1.5 font-bold text-purple-900 focus:outline-none">
+            <option value="all">🌈 四大基礎跨科綜合</option>
+            <option value="zhongji">🌸 《中醫基礎理論》</option>
+            <option value="zhongzhen">🔮 《中醫診斷學》</option>
+            <option value="zhongyao">🌿 《中藥學》</option>
+            <option value="fangji">🪄 《方劑學》</option>
+          </select>
+          <span class="text-xs text-[#6E5980]">
+            戰績：<strong class="text-pink-600" id="quizCorrectCount">0</strong> 對 / <strong id="quizTotalCount">0</strong> 題
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="nextBuiltInQuestion()" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 text-xs font-bold transition cursor-pointer">
+            🎲 抽下一題
+          </button>
+          <button id="aiGenerateQuizBtn" onclick="generateAiQuizQuestion()" class="px-3 py-1.5 rounded-xl dreamy-btn text-xs font-bold shadow-xs cursor-pointer">
+            ✨ AI 即時出新題
+          </button>
+        </div>
+      </div>
+
+      <div id="quizBody" class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- JS 動態生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       🐱 小貓中醫師 AI 解答導師側邊抽屜 (Slide-over Drawer)
+       ======================================================================= -->
+  <div id="aiDrawer" class="fixed inset-0 z-50 hidden bg-purple-950/40 backdrop-blur-xs flex justify-end">
+    <div class="w-full sm:w-[440px] h-full bg-white shadow-2xl flex flex-col overflow-hidden border-l-2 border-pink-200">
+      <!-- 頂部標題欄 -->
+      <div class="dreamy-header text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white text-pink-600 flex items-center justify-center font-bold text-lg shadow">
+            🐱
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 class="font-serif-tc font-bold text-sm">小貓陳醫師 · AI 解答導師</h3>
+              <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+            </div>
+            <p class="text-[11px] text-pink-50">貫通理·法·方·藥五版教材 · 溫柔廣東話講解</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="resetAiChat()" class="text-xs px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white cursor-pointer">
+            新對話
+          </button>
+          <button onclick="closeAiDrawer()" class="text-white/85 hover:text-white p-1 text-xl leading-none cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 鎖定知識點與三個一鍵提問捷徑 -->
+      <div id="activeTopicBar" class="hidden bg-[#FFF5FA] border-b border-pink-100 px-4 py-2.5 text-xs shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-pink-700 truncate" id="activeTopicName">📌 正在研習：--</span>
+          <button onclick="clearActiveTopic()" class="text-purple-400 hover:text-pink-600 shrink-0 cursor-pointer">取消</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button onclick="triggerQuickPrompt('simple')" class="px-2.5 py-1 rounded-xl bg-white border border-pink-200 text-pink-700 hover:bg-pink-50 font-semibold transition cursor-pointer">
+            🍓 用生活例子講淺白啲
+          </button>
+          <button onclick="triggerQuickPrompt('exam')" class="px-2.5 py-1 rounded-xl bg-white border border-purple-200 text-purple-700 hover:bg-purple-50 font-semibold transition cursor-pointer">
+            📝 執業試點樣出題？
+          </button>
+          <button onclick="triggerQuickPrompt('connect')" class="px-2.5 py-1 rounded-xl bg-white border border-pink-200 text-pink-700 hover:bg-pink-50 font-semibold transition cursor-pointer">
+            🪄 串連理·法·方·藥
+          </button>
+        </div>
+      </div>
+
+      <!-- 對話訊息區 -->
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FFF9FC]">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+            🐱
+          </div>
+          <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-[#3B284C] shadow-xs ai-prose">
+            <p>哈囉！我係陪你備戰<strong>香港中醫執業資格試</strong>嘅小貓陳醫師 🌸。</p>
+            <p>我已經熟讀晒《中基》《中診》《中藥》《方劑》四本五版教材！無論邊個概念唔明，隨時撳卡片上面嘅<strong>「問 AI 導師」</strong>或者直接打字問我，我會用最溫柔易明嘅廣東話生活例子拆解俾你聽！</p>
+            <div class="mt-2 pt-2 border-t border-pink-50 flex flex-wrap gap-1.5">
+              <button onclick="askDirectQuestion('幫我串連「理法方藥」解釋：點解肝火犯肺咳血，唔直接用止血藥，而係用「左金丸」或者「咳血方」（佐金平木法）？')" class="text-xs text-left px-2.5 py-1 rounded-xl bg-pink-50 text-pink-700 hover:bg-pink-100 cursor-pointer">
+                🪄 串連四科：肝火犯肺點樣理法方藥？
+              </button>
+              <button onclick="askDirectQuestion('用廣東話幫我分清「陰盛格陽（真寒假熱）」嘅臨床表現、脈象，同埋點解用「通脈四逆湯」熱因熱用？')" class="text-xs text-left px-2.5 py-1 rounded-xl bg-purple-50 text-purple-700 hover:bg-purple-100 cursor-pointer">
+                🔮 拆解真寒假熱與通脈四逆湯
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 輸入框 -->
+      <div class="p-3 bg-white border-t border-pink-100 shrink-0">
+        <form onsubmit="handleChatSubmit(event)" class="flex items-end gap-2">
+          <textarea
+            id="chatInput"
+            rows="2"
+            placeholder="輸入你想問嘅中基、中診、中藥、方劑問題..."
+            onkeydown="handleInputKeydown(event)"
+            class="flex-1 resize-none rounded-2xl bg-[#FFF5FA] border border-pink-200 focus:border-purple-400 focus:bg-white focus:outline-none px-3 py-2 text-sm"
+          ></textarea>
+          <button
+            type="submit"
+            id="sendChatBtn"
+            class="px-4 py-2.5 rounded-2xl dreamy-btn disabled:opacity-50 text-sm font-bold shadow-xs shrink-0 cursor-pointer"
+          >
+            發送 ✨
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 專屬「幫助記憶視覺插圖（SVG 圖解庫）」
+    // =========================================================================
+    const MEMORY_SVGS = {
+      // 1. 五行生剋星象循環圖
+      wuxing: `
+        <svg viewBox="0 0 320 130" class="w-full h-32 rounded-xl bg-gradient-to-r from-pink-50/90 to-purple-50/90 border border-pink-100 p-1">
+          <defs>
+            <marker id="arrowPink" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#EC4899"/>
+            </marker>
+            <marker id="arrowPurple" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#8B5CF6"/>
+            </marker>
+          </defs>
+          <text x="12" y="18" font-size="10" font-weight="bold" fill="#8B5CF6">✨ 五行相生（外圈粉線）與相剋（內星紫線）記憶圖</text>
+          <!-- 五行圓點 -->
+          <circle cx="160" cy="34" r="15" fill="#FCE7F3" stroke="#EC4899" stroke-width="2"/>
+          <text x="160" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#9D174D">火·心</text>
+
+          <circle cx="222" cy="64" r="15" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+          <text x="222" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400E">土·脾</text>
+
+          <circle cx="198" cy="110" r="15" fill="#F3E8FF" stroke="#8B5CF6" stroke-width="2"/>
+          <text x="198" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B21B6">金·肺</text>
+
+          <circle cx="122" cy="110" r="15" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/>
+          <text x="122" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730A3">水·腎</text>
+
+          <circle cx="98" cy="64" r="15" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+          <text x="98" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">木·肝</text>
+
+          <!-- 相生外連線 -->
+          <path d="M111 54 L144 39" stroke="#EC4899" stroke-width="1.6" marker-end="url(#arrowPink)"/>
+          <path d="M175 40 L207 55" stroke="#EC4899" stroke-width="1.6" marker-end="url(#arrowPink)"/>
+          <path d="M216 79 L205 95" stroke="#EC4899" stroke-width="1.6" marker-end="url(#arrowPink)"/>
+          <path d="M182 110 L139 110" stroke="#EC4899" stroke-width="1.6" marker-end="url(#arrowPink)"/>
+          <path d="M114 95 L103 79" stroke="#EC4899" stroke-width="1.6" marker-end="url(#arrowPink)"/>
+
+          <!-- 水涵木、補腎溫脾標示 -->
+          <path d="M135 102 L205 70" stroke="#8B5CF6" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrowPurple)"/>
+          <text x="252" y="45" font-size="9.5" fill="#9D174D" font-weight="bold">• 滋水涵木：補腎水養肝木</text>
+          <text x="252" y="63" font-size="9.5" fill="#6B21A8" font-weight="bold">• 益火補土：溫腎陽暖脾土</text>
+          <text x="252" y="81" font-size="9.5" fill="#9D174D" font-weight="bold">• 瀉南補北：瀉心火滋腎水</text>
+          <text x="252" y="99" font-size="9.5" fill="#6B21A8" font-weight="bold">• 佐金平木：清肺金抑肝木</text>
+        </svg>
+      `,
+      // 2. 五臟五液五華 & 七沖門圖解
+      zangfu: `
+        <svg viewBox="0 0 320 115" class="w-full h-28 rounded-xl bg-gradient-to-r from-purple-50/90 to-pink-50/90 border border-purple-100 p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#9D174D">🌸 五臟化五液 & 消化道「七沖門」順序記憶</text>
+          <!-- 五液膠囊 -->
+          <rect x="12" y="25" width="54" height="34" rx="8" fill="#FCE7F3" stroke="#F472B6"/>
+          <text x="39" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#9D174D">心 → 汗</text>
+          <text x="39" y="52" text-anchor="middle" font-size="8.5" fill="#BE185D">汗血同源</text>
+
+          <rect x="72" y="25" width="54" height="34" rx="8" fill="#F3E8FF" stroke="#C084FC"/>
+          <text x="99" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#6B21A8">肺 → 涕</text>
+          <text x="99" y="52" text-anchor="middle" font-size="8.5" fill="#7E22CE">開竅於鼻</text>
+
+          <rect x="132" y="25" width="54" height="34" rx="8" fill="#DCFCE7" stroke="#34D399"/>
+          <text x="159" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#065F46">肝 → 淚</text>
+          <text x="159" y="52" text-anchor="middle" font-size="8.5" fill="#047857">開竅於目</text>
+
+          <rect x="192" y="25" width="56" height="34" rx="8" fill="#FEF3C7" stroke="#FBBF24"/>
+          <text x="220" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400E">脾 → 涎</text>
+          <text x="220" y="52" text-anchor="middle" font-size="8.5" fill="#B45309">清稀口水</text>
+
+          <rect x="254" y="25" width="56" height="34" rx="8" fill="#E0E7FF" stroke="#818CF8"/>
+          <text x="282" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730A3">腎 → 唾</text>
+          <text x="282" y="52" text-anchor="middle" font-size="8.5" fill="#4338CA">稠厚養精</text>
+
+          <!-- 七沖門箭頭軸 -->
+          <rect x="12" y="68" width="298" height="38" rx="10" fill="#FFFFFF" stroke="#E9D5FF"/>
+          <text x="20" y="83" font-size="9.5" font-weight="bold" fill="#8B5CF6">🚪 七沖門：</text>
+          <text x="76" y="83" font-size="9.5" fill="#3B284C">唇(飛) → 齒(戶) → 會厭(吸) → 胃上(賁) → 胃下(幽)</text>
+          <text x="76" y="99" font-size="9.5" font-weight="bold" fill="#EC4899">→ 大小腸交界(闌門・遮攔精微) → 肛門(魄門)</text>
+        </svg>
+      `,
+      // 3. 津血同源 & 頭痛引經藥圖解
+      jingluo: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-xl bg-gradient-to-r from-pink-50/90 to-purple-50/90 border border-pink-100 p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#6B21A8">🪄 頭痛分經「引經報使藥」頭部定位記憶圖</text>
+          <!-- 可愛頭部輪廓 -->
+          <circle cx="72" cy="64" r="34" fill="#FFFFFF" stroke="#C084FC" stroke-width="2"/>
+          <!-- 巔頂 -->
+          <circle cx="72" cy="30" r="5" fill="#EC4899"/>
+          <text x="72" y="24" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#9D174D">厥陰(巔頂)</text>
+          <!-- 前額 -->
+          <circle cx="42" cy="54" r="5" fill="#F59E0B"/>
+          <text x="24" y="47" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#B45309">陽明(前額)</text>
+          <!-- 側頭 -->
+          <circle cx="72" cy="62" r="5" fill="#8B5CF6"/>
+          <text x="72" y="76" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6B21A8">少陽(兩側)</text>
+          <!-- 後項 -->
+          <circle cx="102" cy="74" r="5" fill="#3B82F6"/>
+          <text x="108" y="92" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1D4ED8">太陽(後項)</text>
+
+          <!-- 右側配對列表 -->
+          <rect x="136" y="25" width="174" height="78" rx="10" fill="#FFFFFF" stroke="#FBCFE8"/>
+          <text x="146" y="41" font-size="10" font-weight="bold" fill="#9D174D">• 巔頂痛（足厥陰）：藁本、吳茱萸</text>
+          <text x="146" y="58" font-size="10" font-weight="bold" fill="#B45309">• 前額眉棱骨（陽明）：白芷、葛根</text>
+          <text x="146" y="75" font-size="10" font-weight="bold" fill="#6B21A8">• 兩側太陽穴（少陽）：柴胡、川芎</text>
+          <text x="146" y="92" font-size="10" font-weight="bold" fill="#1D4ED8">• 後尾枕連頸（太陽）：羌活、蔓荊子</text>
+        </svg>
+      `,
+      // 4. 脈象指感波形圖（芤脈 vs 革脈 & 結代促）
+      pulse: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-xl bg-gradient-to-r from-purple-50/90 to-pink-50/90 border border-purple-100 p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#6B21A8">🔮 相似脈指感波形記憶圖（芤vs革 & 結代促）</text>
+          <!-- 芤脈 vs 革脈 -->
+          <rect x="12" y="24" width="144" height="80" rx="10" fill="#FFFFFF" stroke="#FBCFE8"/>
+          <text x="20" y="39" font-size="10" font-weight="bold" fill="#EC4899">🧅 芤脈（如按蔥管）</text>
+          <text x="20" y="53" font-size="9" fill="#525E58">浮大中空・脈管柔軟（失血）</text>
+          <line x1="20" y1="62" x2="146" y2="62" stroke="#FBCFE8" stroke-dasharray="2,2"/>
+          <text x="20" y="77" font-size="10" font-weight="bold" fill="#8B5CF6">🥁 革脈（如按鼓皮）</text>
+          <text x="20" y="91" font-size="9" fill="#525E58">弦急中空・外堅內空（亡血精）</text>
+
+          <!-- 結代促波形 -->
+          <rect x="164" y="24" width="146" height="80" rx="10" fill="#FFFFFF" stroke="#E9D5FF"/>
+          <text x="172" y="39" font-size="9.5" font-weight="bold" fill="#9D174D">⚡ 促脈：快而無規律停頓</text>
+          <path d="M172 47 L178 41 L182 47 L188 41 L192 47 L206 47 L212 41 L216 47" fill="none" stroke="#EC4899" stroke-width="1.6"/>
+          <text x="172" y="63" font-size="9.5" font-weight="bold" fill="#6B21A8">❄️ 結脈：慢而無規律停頓</text>
+          <path d="M172 71 L180 65 L186 71 L206 71 L214 65 L220 71" fill="none" stroke="#8B5CF6" stroke-width="1.6"/>
+          <text x="172" y="88" font-size="9.5" font-weight="bold" fill="#B45309">⏱️ 代脈：有規律停頓（定數）</text>
+          <path d="M172 96 L178 90 L184 96 L190 90 L196 96 L216 96 L222 90 L228 96" fill="none" stroke="#D97706" stroke-width="1.6"/>
+        </svg>
+      `,
+      // 5. 煎藥魔法鍋圖解（先煎、後下、包煎、烊化）
+      decoction: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-xl bg-gradient-to-r from-pink-50/90 to-purple-50/90 border border-pink-100 p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#9D174D">🌿 中藥煎煮先後順序「魔法藥煲」記憶圖</text>
+          <!-- 藥煲插畫 -->
+          <ellipse cx="64" cy="72" rx="34" ry="22" fill="#C084FC"/>
+          <rect x="42" y="46" width="44" height="12" rx="6" fill="#A855F7"/>
+          <path d="M96 64 Q112 64 108 76 Q104 82 94 78" fill="none" stroke="#9333EA" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 38 Q48 28 54 22" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"/>
+          <path d="M66 36 Q62 26 68 20" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"/>
+          <text x="64" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">先武後文</text>
+
+          <!-- 四大煎法卡 -->
+          <rect x="122" y="24" width="90" height="38" rx="8" fill="#FFFFFF" stroke="#FBCFE8"/>
+          <text x="128" y="38" font-size="9.5" font-weight="bold" fill="#9D174D">1️⃣ 先煎（石殼毒）</text>
+          <text x="128" y="52" font-size="8.5" fill="#525E58">石膏、龜鱉、附子</text>
+
+          <rect x="218" y="24" width="92" height="38" rx="8" fill="#FFFFFF" stroke="#E9D5FF"/>
+          <text x="224" y="38" font-size="9.5" font-weight="bold" fill="#6B21A8">2️⃣ 後下（芳香易揮）</text>
+          <text x="224" y="52" font-size="8.5" fill="#525E58">薄荷、砂仁、鉤藤、大黃</text>
+
+          <rect x="122" y="68" width="90" height="38" rx="8" fill="#FFFFFF" stroke="#E9D5FF"/>
+          <text x="128" y="82" font-size="9.5" font-weight="bold" fill="#6B21A8">3️⃣ 包煎（粉子毛）</text>
+          <text x="128" y="96" font-size="8.5" fill="#525E58">滑石、車前子、旋覆花</text>
+
+          <rect x="218" y="68" width="92" height="38" rx="8" fill="#FFFFFF" stroke="#FBCFE8"/>
+          <text x="224" y="82" font-size="9.5" font-weight="bold" fill="#9D174D">4️⃣ 烊化（膠質粘）</text>
+          <text x="224" y="96" font-size="8.5" fill="#525E58">阿膠、鹿角膠、龜板膠</text>
+        </svg>
+      `,
+      // 6. 方劑三承氣湯 & 四逆類方對比圖解
+      fangji: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-xl bg-gradient-to-r from-purple-50/90 to-pink-50/90 border border-purple-100 p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#6B21A8">🪄 三承氣湯（陽明腑實）配伍加減視覺對照</text>
+          
+          <rect x="12" y="26" width="96" height="78" rx="10" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.5"/>
+          <text x="60" y="42" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9D174D">大承氣湯（峻下）</text>
+          <text x="60" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3B284C">大黃 + 芒硝</text>
+          <text x="60" y="72" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3B284C">+ 厚朴 + 枳實</text>
+          <text x="60" y="92" text-anchor="middle" font-size="9" font-weight="bold" fill="#BE185D">痞・滿・燥・實 俱全</text>
+
+          <rect x="114" y="26" width="94" height="78" rx="10" fill="#F3E8FF" stroke="#8B5CF6" stroke-width="1.5"/>
+          <text x="161" y="42" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#5B21B6">小承氣湯（輕下）</text>
+          <text x="161" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3B284C">大黃 + 厚朴 + 枳實</text>
+          <text x="161" y="72" text-anchor="middle" font-size="9" fill="#7C3AED">（減去 芒硝）</text>
+          <text x="161" y="92" text-anchor="middle" font-size="9" font-weight="bold" fill="#5B21B6">痞・滿・實（無燥屎）</text>
+
+          <rect x="214" y="26" width="96" height="78" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="262" y="42" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400E">調胃承氣（緩下）</text>
+          <text x="262" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3B284C">大黃 + 芒硝 + 甘草</text>
+          <text x="262" y="72" text-anchor="middle" font-size="9" fill="#B45309">（減去 枳實、厚朴）</text>
+          <text x="262" y="92" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400E">燥・實（無痞滿）</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. 四大基礎學科與章節設定
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'zhongji', name: '《中醫基礎理論》', shortName: '🌸 中基', fullTitle: '🌸 《中醫基礎理論》· 印會河主編（五版）', icon: '🌸' },
+      { id: 'zhongzhen', name: '《中醫診斷學》', shortName: '🔮 中診', fullTitle: '🔮 《中醫診斷學》· 鄧鐵濤主編（五版）', icon: '🔮' },
+      { id: 'zhongyao', name: '《中藥學》', shortName: '🌿 中藥', fullTitle: '🌿 《中藥學》· 凌一揆主編（五版）', icon: '🌿' },
+      { id: 'fangji', name: '《方劑學》', shortName: '🪄 方劑', fullTitle: '🪄 《方劑學》· 許濟群主編（五版）', icon: '🪄' }
+    ];
+
+    const CHAPTERS_BY_SUBJECT = {
+      zhongji: [
+        { id: 'all', label: '✨ 全部中基' },
+        { id: 'zj-1', label: '1. 陰陽五行治則' },
+        { id: 'zj-2', label: '2. 藏象五臟六腑' },
+        { id: 'zj-3', label: '3. 氣血津液經絡' },
+        { id: 'zj-4', label: '4. 病因病機與反治' }
+      ],
+      zhongzhen: [
+        { id: 'all', label: '✨ 全部中診' },
+        { id: 'zz-1', label: '1. 望診神色舌象' },
+        { id: 'zz-2', label: '2. 聞診與問診十問' },
+        { id: 'zz-3', label: '3. 切診28脈與按診' },
+        { id: 'zz-4', label: '4. 八綱與衛氣營血' }
+      ],
+      zhongyao: [
+        { id: 'all', label: '✨ 全部中藥' },
+        { id: 'zy-1', label: '1. 十八反與煎服法' },
+        { id: 'zy-2', label: '2. 解表清熱瀉下藥' },
+        { id: 'zy-3', label: '3. 溫里止血活血藥' },
+        { id: 'zy-4', label: '4. 化痰息風補虛藥' }
+      ],
+      fangji: [
+        { id: 'all', label: '✨ 全部方劑' },
+        { id: 'fj-1', label: '1. 解表瀉下和解劑' },
+        { id: 'fj-2', label: '2. 清熱溫里雙解劑' },
+        { id: 'fj-3', label: '3. 補益安神開竅劑' },
+        { id: 'fj-4', label: '4. 理血治風祛濕劑' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. 四大基礎精煉資料庫（含 {{關鍵詞}} 挖空遮罩 + 專屬記憶 SVG 插圖）
+    // =========================================================================
+    const KNOWLEDGE_BASE = [
+      // ==================== 《中醫基礎理論》印會河五版 ====================
+      {
+        id: 'zj-101',
+        subject: 'zhongji',
+        chapter: 'zj-1',
+        section: '緒論 & 整體觀念',
+        title: '金元四大家與「同病異治 / 異病同治」',
+        highYield: true,
+        svgKey: null,
+        tags: ['金元四大家', '劉完素', '張從正', '李杲', '朱丹溪', '同病異治', '異病同治', '旦慧晝安夕加夜甚'],
+        bullets: [
+          '金元四大家：劉完素（{{寒涼派}}）、張從正（{{攻下派}}）、李杲（{{補土派}}）、朱丹溪（{{養陰派}}）。',
+          '晝夜病情變化規律：《靈樞》「夫百病者，多以{{旦慧、晝安、夕加、夜甚}}」。',
+          '辨證論治實質：「{{證同治亦同，證異治亦異}}」（久痢脫肛與子宮下垂均屬{{中氣下陷證}}，皆用補中益氣湯）。'
+        ],
+        oneLiner: '口訣：「劉寒張攻李補土，朱氏養陰相火論」；中醫治病唔睇西醫病名，專睇背後「證（病機）」！',
+        examTrap: '《三因極一病證方論》作者係宋代【陳無擇】（三因學說），唔好同東漢張仲景《金匱要略》（「千般疢難，不越三條」）混淆。'
+      },
+      {
+        id: 'zj-102',
+        subject: 'zhongji',
+        chapter: 'zj-1',
+        section: '陰陽五行治則',
+        title: '陰陽治則（「壯水之主」）與五行治法（「益火補土」伏位）',
+        highYield: true,
+        svgKey: 'wuxing',
+        tags: ['陽病治陰', '陰病治陽', '壯水之主', '益火之源', '水不涵木', '滋水涵木', '益火補土', '瀉南補北'],
+        bullets: [
+          '陰虛（虛熱證）：王冰注「{{壯水之主，以制陽光}}」，《內經》稱「{{陽病治陰}}」。',
+          '陽虛（虛寒證）：王冰注「{{益火之源，以消陰翳}}」，《內經》稱「{{陰病治陽}}」。',
+          '五行治法：{{水不涵木}}用{{滋水涵木法}}；脾腎陽虛用{{益火補土法}}（溫{{腎陽/命門之火}}補脾陽）；心腎不交用{{瀉南補北法}}。'
+        ],
+        oneLiner: '陰虛好似水煲乾水（虛熱），要加水「壯水之主」；五版教材講「益火補土」係補「腎陽（命門之火）」溫脾，唔係補心火！',
+        examTrap: '「陰在內，陽之守也；陽在外，陰之使也」體現陰陽【互根互用】；「益火補土法」補嘅係【腎陽（命門之火）】，見到「心火」即屬陷阱！'
+      },
+      {
+        id: 'zj-201',
+        subject: 'zhongji',
+        chapter: 'zj-2',
+        section: '藏象 · 五臟六腑',
+        title: '五臟化五液、命門四說與《難經》七沖門',
+        highYield: true,
+        svgKey: 'zangfu',
+        tags: ['五液', '命門四說', '七沖門', '闌門', '魄門', '三焦', '上焦如霧', '水之上源'],
+        bullets: [
+          '五臟化五液：心為{{汗}}（「汗血同源」）、肺為{{涕}}、肝為{{淚}}、脾為{{涎}}（清稀）、腎為{{唾}}（稠厚）。',
+          '命門四說：《難經》{{右腎為命門}}；張景岳{{兩腎俱稱命門}}；趙獻可{{兩腎之間真火}}；孫一奎{{腎間動氣（非水非火）}}。',
+          '三焦生理：《靈樞》「{{上焦如霧、中焦如漚、下焦如瀆}}」；主持諸氣（原氣之別使）、決瀆水道。'
+        ],
+        oneLiner: '清稀口水叫「涎」屬脾，稠厚口水叫「唾」屬腎；上焦噴霧、中焦發酵（漚）、下焦排水渠（瀆）！',
+        examTrap: '七沖門中，大小腸交會處係【闌門】（遮攔精微），肛門係【魄門】；認為命門「非水非火，乃腎間動氣」嘅係明代【孫一奎】。'
+      },
+      {
+        id: 'zj-301',
+        subject: 'zhongji',
+        chapter: 'zj-3',
+        section: '氣血津液 & 經絡',
+        title: '宗氣功能、津血同源與頭痛分經引經藥',
+        highYield: true,
+        svgKey: 'jingluo',
+        tags: ['宗氣', '虛里', '營氣衛氣', '津血同源', '奪血者無汗', '十二經脈', '引經藥', '羌活', '白芷', '柴胡'],
+        bullets: [
+          '宗氣：積於胸中（{{膻中/氣海}}），兩大功能：{{走息道以行呼吸}}、{{貫心脈以行氣血}}（診左乳下「{{虛里}}」）。',
+          '津血同源：《靈樞》「{{奪血者無汗，奪汗者無血}}」，《傷寒論》「{{衄家不可發汗}}」、「亡血家不可發汗」。',
+          '十二經脈走向：「手之三陰，{{從臟走手}}；手之三陽，{{從手走頭}}；足之三陽，{{從頭走足}}；足之三陰，{{從足走腹}}。」'
+        ],
+        oneLiner: '血同汗共用一個水庫（「津血同源」），流血過多禁發汗，大汗脫水禁破血；前額白芷側柴胡，後頭羌活頂藁本！',
+        examTrap: '下肢內踝上八寸以下，【肝經在前緣、脾經在中線】；過內踝上八寸交叉後，才變為脾經在前、肝經在中。'
+      },
+      {
+        id: 'zj-401',
+        subject: 'zhongji',
+        chapter: 'zj-4',
+        section: '病因病機 & 治則',
+        title: '七情氣機、虛實真假與「正治反治」四法',
+        highYield: true,
+        svgKey: null,
+        tags: ['七情氣機', '大實有羸狀', '至虛有盛候', '正治反治', '熱因熱用', '寒因寒用', '塞因塞用', '通因通用'],
+        bullets: [
+          '七情氣機：《素問》「{{怒則氣上}}，{{喜則氣緩}}，{{悲則氣消}}，{{恐則氣下}}，{{驚則氣亂}}，{{思則氣結}}」。',
+          '虛實真假：「{{大實有羸狀}}」為{{真實假虛}}；「{{至虛有盛候}}」為{{真虛假實}}。',
+          '反治四法：①{{熱因熱用}}（治真寒假熱）；②{{寒因寒用}}（治真熱假寒）；③{{塞因塞用}}（以補開塞）；④{{通因通用}}（以通治通）。'
+        ],
+        oneLiner: '腸胃無力推唔郁而肚脹（真虛假實），用補藥去通叫「塞因塞用」；食積腹瀉或瘀血崩漏，用瀉下活血藥止瀉止血叫「通因通用」！',
+        examTrap: '六淫之中唯獨【暑邪】純屬外邪，無「內暑」；「大實有羸狀」本質係【實】，「至虛有盛候」本質係【虛】，切勿看字面反轉。'
+      },
+
+      // ==================== 《中醫診斷學》鄧鐵濤五版 ====================
+      {
+        id: 'zz-101',
+        subject: 'zhongzhen',
+        chapter: 'zz-1',
+        section: '望診 · 神色目舌',
+        title: '假神（「戴陽證」）、積粉苔與腐膩苔鑑別',
+        highYield: true,
+        svgKey: null,
+        tags: ['得神失神假神', '戴陽證', '絳舌', '積粉苔', '裂紋舌', '腐苔膩苔', '五輪學說', '小兒指紋'],
+        bullets: [
+          '假神特徵：久病重病本已失神，突然精神轉佳、目光轉亮、面色突然「{{顴赤如妝}}」（{{戴陽證}}，屬真寒假熱），乃陰陽離絕危候。',
+          '積粉苔（滿布白苔如白粉堆積，捫之不燥）：主{{外感穢濁不正之氣，毒熱內盛}}（白苔亦主熱證之特例！）。',
+          '腐苔 vs 膩苔：顆粒疏松粗大如豆腐渣、揩之可去為「{{腐苔}}」（食積痰濁）；顆粒細膩致密、刮之不脫為「{{膩苔}}」（濕濁內蘊）。'
+        ],
+        oneLiner: '舌苔白到好似鋪咗層白色麵粉（「積粉苔」），係瘟疫毒熱內盛嘅實熱證，千祈唔好見到白苔就當寒證！',
+        examTrap: '裂紋舌唔一定全部係陰虛熱盛！淡白舌兼裂紋主【血虛不潤】；淡白胖嫩齒痕兼裂紋主【脾虛濕侵】。'
+      },
+      {
+        id: 'zz-201',
+        subject: 'zhongzhen',
+        chapter: 'zz-2',
+        section: '聞診 & 問診十問',
+        title: '金實不鳴vs金破不鳴、三種潮熱與「渴不多飲」四證',
+        highYield: true,
+        svgKey: null,
+        tags: ['金實不鳴', '金破不鳴', '譫語鄭聲', '潮熱', '陽明潮熱', '濕溫潮熱', '陰虛潮熱', '渴不多飲', '不寐', '失眠'],
+        bullets: [
+          '失音鑑別：新病音啞失音屬實證（外感或痰壅），稱「{{金實不鳴}}」；久病音啞失音屬虛證（肺腎陰虛），稱「{{金破不鳴}}」。',
+          '潮熱三型：①{{陽明潮熱}}（日晡熱甚）；②{{濕溫潮熱}}（{{身熱不揚}}，午後熱甚）；③{{陰虛潮熱}}（午後低熱、骨蒸顴紅盜汗）。',
+          '渴不多飲四證：陰虛（口干不欲飲）、濕熱（渴飲不多）、痰飲（渴喜熱飲、水入即吐）、瘀血（{{但欲漱水而不欲咽}}）。'
+        ],
+        oneLiner: '口乾但係含一啖水漱口又吐返出嚟（「但欲漱水而不欲咽」），係體內有「瘀血」阻礙津液上承嘅經典特徵！',
+        examTrap: '譫語（聲高有力、實熱）vs 鄭聲（語言重複、聲音低弱、心氣大傷虛證）；失眠（不寐）常見心腎不交、心脾兩虛、膽郁痰擾、胃不和則卧不安。'
+      },
+      {
+        id: 'zz-301',
+        subject: 'zhongzhen',
+        chapter: 'zz-3',
+        section: '切診 · 28脈與按診',
+        title: '芤脈vs革脈、結代促三脈鑑別與脈症從捨',
+        highYield: true,
+        svgKey: 'pulse',
+        tags: ['芤脈', '革脈', '結脈', '代脈', '促脈', '七絕怪脈', '舍脈從症', '虛里'],
+        bullets: [
+          '芤脈 vs 革脈：芤脈「{{浮大中空，如按蔥管}}」（脈管柔軟，主{{失血、傷陰}}）；革脈「{{浮而搏指，中空外堅，如按鼓皮}}」（主{{亡血、失精、半產、漏下}}）。',
+          '結、代、促三脈：促脈（{{數而時一止，止無定數}}）；結脈（{{緩而時一止，止無定數}}）；代脈（{{脈來一止，止有定數，良久方來}}，主臟氣衰微）。',
+          '脈症從捨：症真脈假則「{{舍脈從症}}」（陽明腑實見遲細脈）；症假脈真則「{{舍症從脈}}」（陽盛格陰四肢厥冷而脈滑數有力）。'
+        ],
+        oneLiner: '結脈同促脈都係「無規律停頓（止無定數）」，唯有「代脈」係「有規律停頓（止有定數）」而且停好耐先跳返！',
+        examTrap: '七絕怪脈（無胃神根）：釜沸、魚翔、蝦游、屋漏、雀啄、解索、彈石。孕婦常見「滑數沖和」脈。'
+      },
+      {
+        id: 'zz-401',
+        subject: 'zhongzhen',
+        chapter: 'zz-4',
+        section: '八綱 & 綜合辨證',
+        title: '亡陰vs亡陽、肝陽上亢vs肝火上炎及衛氣營血傳變',
+        highYield: true,
+        svgKey: null,
+        tags: ['亡陰亡陽', '肝陽上亢', '肝火上炎', '衛氣營血', '逆傳心包', '營分證', '六經辨證'],
+        bullets: [
+          '亡陰 vs 亡陽：亡陰見{{汗熱味咸、如珠如油}}、四肢溫和、舌紅干；亡陽見{{汗冷味淡、冷汗淋漓}}、四肢厥冷、脈微欲絕。',
+          '肝陽上亢 vs 肝火上炎：肝陽上亢屬「{{本虛標實（上盛下虛）}}」，必有{{腰膝酸軟、頭重足輕}}；肝火上炎屬「實熱證」，無下虛見症。',
+          '衛氣營血（葉天士）：順傳（衛→氣→營→血）；{{逆傳心包}}（肺衛直接傳入心包）。營分證要點：「{{身熱夜甚、心煩不寐、斑疹隱隱、舌質紅絳、脈細數}}」。'
+        ],
+        oneLiner: '「肝陽上亢」好似樹根唔夠水（肝腎陰虛腰痠）搞到樹頂著火（上盛下虛）；「肝火上炎」就係成個森林燒起嚟嘅純實火！',
+        examTrap: '衛氣營血辨證中，見「斑疹隱隱」係【營分證】；見「斑疹透露、吐血衄血」係【血分證】。'
+      },
+
+      // ==================== 《中藥學》凌一揆五版 ====================
+      {
+        id: 'zy-101',
+        subject: 'zhongyao',
+        chapter: 'zy-1',
+        section: '總論 · 禁忌與煎服法',
+        title: '「十八反十九畏」禁忌與六大特殊煎服法',
+        highYield: true,
+        svgKey: 'decoction',
+        tags: ['十八反', '十九畏', '先煎', '後下', '包煎', '另煎', '烊化', '沖服', '附子', '石膏', '鉤藤', '阿膠'],
+        bullets: [
+          '十八反：烏頭反{{半夏、瓜蔞、貝母、白蔹、白及}}；甘草反{{海藻、大戟、甘遂、芫花}}；藜蘆反{{人參、沙參、丹參、玄參、細辛、芍藥}}。',
+          '十九畏：{{丁香畏鬱金}}、{{人參畏五靈脂}}、{{官桂畏赤石脂}}、硫黃畏朴硝、水銀畏砒霜、巴豆畏牽牛、川烏草烏畏犀角。',
+          '特殊煎法：{{先煎}}（石膏、龜鱉、附子）；{{後下}}（薄荷、砂仁、青蒿、生大黃攻下、鉤藤）；{{包煎}}（滑石、旋覆花、車前子、辛夷）；{{烊化}}（阿膠、鹿角膠）。'
+        ],
+        oneLiner: '包煎記住「粉、子、毛」（滑石粉末、車前子細籽、旋覆花絨毛）；「十八反」諸參反藜蘆，但唔包括「黨參」！',
+        examTrap: '① 十八反中「諸參」包括人參、沙參、丹參、玄參（苦參亦反藜蘆），但【不包括黨參、太子參】。② 鉤藤有效成分不耐熱，久煎失效，必須【後下】。'
+      },
+      {
+        id: 'zy-201',
+        subject: 'zhongyao',
+        chapter: 'zy-2',
+        section: '解表、清熱、瀉下藥',
+        title: '三黃（芩連柏）分工、羌活vs獨活及大黃四種用法',
+        highYield: true,
+        svgKey: null,
+        tags: ['麻黃桂枝', '羌活獨活', '黃芩黃連黃柏', '石膏知母', '大黃用法', '甘遂大戟芫花', '巴豆'],
+        bullets: [
+          '三黃分工：黃芩清{{上焦肺熱}}（兼涼血止血、安胎）；黃連清{{中焦心胃濕熱}}（善治瀉痢嘔吐）；黃柏清{{下焦濕熱}}（兼退虛熱制相火）。',
+          '大黃四法：生大黃{{瀉下力強}}（攻下宜後下）；酒制大黃{{活血力佳}}（宜瘀血證）；熟大黃{{緩下}}；大黃炭{{止血}}。',
+          '羌活 vs 獨活：羌活善治{{上半身}}風寒濕痹及太陽頭痛；獨活善治{{下半身}}腰腿風寒濕痹及少陰頭痛。'
+        ],
+        oneLiner: '三黃各守一層樓：黃芩清上焦肺（兼安胎），黃連清中焦心胃（醫肚瀉），黃柏清下焦濕熱（兼瀉相火）！',
+        examTrap: '甘遂、大戟、芫花三者均反【甘草】且入丸散；巴豆辛熱大毒，制霜用，服後瀉不止可用【冷粥】或黃連黃柏湯冷服止瀉。'
+      },
+      {
+        id: 'zy-301',
+        subject: 'zhongyao',
+        chapter: 'zy-3',
+        section: '溫里、止血、活血藥',
+        title: '溫里四藥（附乾肉吳）、止血三藥與活血（鬱金牛膝）',
+        highYield: true,
+        svgKey: null,
+        tags: ['附子', '乾薑', '肉桂', '吳茱萸', '三七', '蒲黃', '鬱金', '牛膝', '川芎', '丹參'],
+        bullets: [
+          '溫里四藥：附子（{{回陽救逆第一要藥}}，先煎）；乾薑（溫中回陽、溫肺化飲）；肉桂（補火助陽、{{引火歸原}}，後下或沖服）；吳茱萸（散寒止痛、疏肝下氣，治{{厥陰頭痛}}）。',
+          '止血特點：三七（{{化瘀止血、活血定痛}}，止血不留瘀）；蒲黃（{{生用}}活血利尿、{{炒炭}}收澀止血）；艾葉（溫經止血，虛寒崩漏要藥）。',
+          '活血特點：川芎（{{血中之氣藥}}）；鬱金（唯一{{寒性}}活血藥，涼血清心、利膽退黃，畏{{丁香}}）；牛膝（{{懷牛膝}}補肝腎強筋骨，{{川牛膝}}活血通利關節）。'
+        ],
+        oneLiner: '附子「走而不守」救急回陽；肉桂「守而不走」引火歸原；鬱金係唯一「寒性」活血藥，仲畏丁香！',
+        examTrap: '懷牛膝偏【補肝腎強筋骨】，川牛膝偏【活血祛瘀通利關節】；蒲黃【生用】活血化瘀、利尿通淋，【炒炭】收澀止血。'
+      },
+      {
+        id: 'zy-401',
+        subject: 'zhongyao',
+        chapter: 'zy-4',
+        section: '化痰、息風、補虛藥',
+        title: '川貝vs浙貝、朱砂鉤藤禁忌及參芪地歸鑑別',
+        highYield: true,
+        svgKey: null,
+        tags: ['川貝浙貝', '半夏', '朱砂', '鉤藤', '人參', '西洋參', '黨參', '黃芪', '熟地黃', '當歸'],
+        bullets: [
+          '川貝 vs 浙貝：川貝母甘微寒，長於{{潤肺化痰止咳}}（宜肺虛久咳燥痰）；浙貝母苦寒，長於{{清熱化痰、開郁散結}}（宜風熱痰火及瘰疬瘡癰）。',
+          '煎服大忌：朱砂（重鎮安神，{{水飛沖服，忌火煅}}，火煅析出水銀有大毒）；鉤藤（息風止痙，{{後下勿久煎}}）。',
+          '補氣鑑別：人參（{{大補元氣、復脈固脫}}，反藜蘆畏五靈脂）；黨參（補中益氣，{{無固脫之功}}）；黃芪（生用{{固表止汗、托毒生肌}}，炙用{{補中益氣}}）。'
+        ],
+        oneLiner: '川貝甘潤醫「虛勞久咳」，浙貝苦寒醫「熱痰瘰疬」；人參能救休克（復脈固脫），黨參唔能救休克！',
+        examTrap: '朱砂主含硫化汞（HgS），【忌火煅】；當歸頭止血、歸身補血、歸尾破血、全當歸和血。'
+      },
+
+      // ==================== 《方劑學》許濟群五版 ====================
+      {
+        id: 'fj-101',
+        subject: 'fangji',
+        chapter: 'fj-1',
+        section: '解表、瀉下、和解劑',
+        title: '三承氣湯比較、銀翹vs桑菊、小柴胡湯與痛瀉要方',
+        highYield: true,
+        svgKey: 'fangji',
+        tags: ['大承氣湯', '小承氣湯', '調胃承氣湯', '銀翹散', '桑菊飲', '小柴胡湯', '痛瀉要方', '逆流挽舟'],
+        bullets: [
+          '三承氣湯：大承氣湯（大黃後下、芒硝溶服、厚朴、枳實，治「{{痞、滿、燥、實}}」俱全及熱結旁流）；小承氣湯無{{芒硝}}；調胃承氣湯無{{枳實、厚朴}}有甘草。',
+          '辛涼雙璧：銀翹散為「{{辛涼平劑}}」，重在清熱解毒透表；桑菊飲為「{{辛涼輕劑}}」，重在疏風清熱肅肺止咳。',
+          '和解名方：小柴胡湯（柴胡、黃芩、人參、半夏、炙草、姜、棗，和解少陽）；痛瀉要方（{{白朮為君}}、白芍、陳皮、防風，補脾瀉肝治土虛木乘痛瀉）。'
+        ],
+        oneLiner: '三承氣湯記法：大承氣「痞滿燥實」全包；小承氣無芒硝（唔燥）；調胃承氣無枳朴（唔脹）！',
+        examTrap: '① 痛瀉要方君藥係【白朮】（燥濕健脾），臣藥白芍，佐藥陳皮，使藥防風。② 人參敗毒散治外邪陷里之痢疾，喻昌稱「逆流挽舟」。'
+      },
+      {
+        id: 'fj-201',
+        subject: 'fangji',
+        chapter: 'fj-2',
+        section: '清熱、溫里、雙解劑',
+        title: '左金丸、青蒿鱉甲湯、清營犀角與四條「四逆」方鑑別',
+        highYield: true,
+        svgKey: null,
+        tags: ['左金丸', '青蒿鱉甲湯', '清營湯', '犀角地黃湯', '四逆湯', '通脈四逆湯', '當歸四逆湯', '四逆散'],
+        bullets: [
+          '左金丸（黃連:吳茱萸 = {{6:1}}）：清肝瀉火、降逆止嘔，體現「{{實則瀉其子}}」（瀉心火平肝木）與吳茱萸{{反佐}}配伍。',
+          '青蒿鱉甲湯（青蒿、鱉甲、生地、知母、丹皮）：養陰透熱（「{{先入後出}}」之妙），主治溫病後期「{{夜熱早涼，熱退無汗}}」。',
+          '四條「四逆」方：四逆湯（生附子、乾薑、炙草，{{回陽救逆}}）；通脈四逆湯（加重姜附，治{{陰盛格陽}}）；當歸四逆湯（桂枝湯底加當歸細辛通草，{{溫經散寒、養血通脈}}）；四逆散（柴枳芍草，{{透邪解郁、疏肝理脾}}）。'
+        ],
+        oneLiner: '四條「四逆」方：四逆湯「回陽救逆」，通脈四逆「格陽危證」，當歸四逆「血虛凍瘡」，四逆散「肝郁手腳凍」！',
+        examTrap: '① 青蒿鱉甲湯治「夜熱早涼，熱退【無汗】」；若陰虛盜汗（有汗）則非所宜。② 左金丸黃連與吳茱萸比例為【6:1】。'
+      },
+      {
+        id: 'fj-301',
+        subject: 'fangji',
+        chapter: 'fj-3',
+        section: '補益、安神、開竅、固澀',
+        title: '當歸補血湯、六味與腎氣丸、涼開三寶及天王補心丹',
+        highYield: true,
+        svgKey: null,
+        tags: ['當歸補血湯', '六味地黃丸', '腎氣丸', '涼開三寶', '安宮牛黃丸', '紫雪', '至寶丹', '天王補心丹', '酸棗仁湯'],
+        bullets: [
+          '當歸補血湯（黃芪:當歸 = {{5:1}}）：重用{{黃芪}}為君，補氣生血（有形之血不能自生，生於無形之氣）。',
+          '六味地黃丸（{{三補三瀉}}：熟地8、山茱萸4、山藥4；澤瀉3、茯苓3、丹皮3）：滋補肝腎；加桂枝、附子即{{腎氣丸}}（「{{陰中求陽}}」）。',
+          '涼開三寶：{{安宮牛黃丸}}（最涼，長於清熱解毒）；{{紫雪}}（長於息風止痙）；{{至寶丹}}（長於芳香開竅、化濁辟穢）。',
+          '滋養安神：{{天王補心丹}}（生地為君，配桔梗為舟楫，治陰虧血少心腎不交失眠）；{{酸棗仁湯}}（養血安神、清熱除煩，治肝血不足虛煩不眠）。'
+        ],
+        oneLiner: '涼開三寶口訣：「安宮最涼解毒強，紫雪鎮痙治抽搐，至寶化濁開竅香」；當歸補血湯黃芪係當歸嘅 5 倍！',
+        examTrap: '① 當歸補血湯君藥係【黃芪】，唔係當歸。② 炙甘草湯中用量最大嘅係【生地黃（一斤）】。'
+      },
+      {
+        id: 'fj-401',
+        subject: 'fangji',
+        chapter: 'fj-4',
+        section: '理氣、理血、治風、祛濕',
+        title: '補陽還五湯、鎮肝熄風湯、三仁湯與五苓／真武湯',
+        highYield: true,
+        svgKey: null,
+        tags: ['補陽還五湯', '血府逐瘀湯', '鎮肝熄風湯', '三仁湯', '五苓散', '真武湯', '半夏厚朴湯'],
+        bullets: [
+          '補陽還五湯：重用{{生黃芪四兩}}為君，配歸尾、赤芍、地龍、川芎、桃仁、紅花，補氣活血通絡治中風氣虛血瘀半身不遂。',
+          '鎮肝熄風湯：重用{{懷牛膝}}為君引血下行，妙佐{{川楝子、生麥芽、茵陳}}清泄肝陽、條達肝氣（防金石重鎮過抑肝木）。',
+          '三仁湯（濕溫初起濕重於熱）：{{杏仁}}開上焦肺氣、{{白蔻仁}}暢中焦脾氣、{{生薏苡仁}}滲下焦濕熱（三焦分消；濕溫三禁：{{忌汗、忌下、忌潤}}）。',
+          '五苓散 vs 真武湯：五苓散配{{桂枝}}溫膀胱之陽化氣利水（治太陽蓄水、水逆證）；真武湯配{{附子}}溫脾腎之陽以鎮水（治脾腎陽虛水泛）。'
+        ],
+        oneLiner: '三仁湯用「杏仁開上、白蔻暢中、薏苡滲下」三焦分消濕熱；補陽還五湯重用「生黃芪四兩」補氣推血行！',
+        examTrap: '補陽還五湯君藥為【生黃芪四兩】；鎮肝熄風湯君藥為【懷牛膝】，且佐以川楝子、生麥芽、茵陳順肝條達之性。'
+      }
+    ];
+
+    // =========================================================================
+    // 4. 內建高頻深度理解考題庫
+    // =========================================================================
+    const BUILTIN_QUIZZES = [
+      {
+        subject: 'zhongji',
+        subjectName: '🌸 《中醫基礎理論》',
+        difficulty: '高頻必考 · 病機治則',
+        question: '患者長期熬夜耗傷腎陰，近日出現頭暈目眩、兩顴潮紅、五心煩熱、口燥咽乾、舌紅少苔、脈細數。根據《素問》及王冰註解的陰陽治則，下列哪項最為準確？',
+        options: [
+          'A. 屬於「陽勝則熱」，治宜「熱者寒之」，重用苦寒直折實火',
+          'B. 屬於「陰虛則熱」，治宜「陽病治陰」，即王冰所謂「壯水之主，以制陽光」',
+          'C. 屬於「陰虛則熱」，治宜「陰病治陽」，即王冰所謂「益火之源，以消陰翳」',
+          'D. 屬於「陰盛格陽」，治宜「熱因熱用」，以甘溫大熱之品引火歸原'
+        ],
+        answerIndex: 1,
+        explanation: '• **正確答案：B**\n• **五版教材依據**：腎陰虧虛不能制陽導致陽氣相對偏亢（虛熱證），不可用苦寒直折，而應滋陰以制陽，即「陽病治陰」，王冰註釋為「壯水之主，以制陽光」。'
+      },
+      {
+        subject: 'zhongji',
+        subjectName: '🌸 《中醫基礎理論》',
+        difficulty: '概念陷阱 · 五行治法',
+        question: '臨床上遇到脾腎陽虛、黎明前腹痛泄瀉（五更泄瀉）之證，運用五行相生規律確立「益火補土法」治療。按印會河主編《中醫基礎理論》五版教材之闡述，此處「益火」的真正涵義是？',
+        options: [
+          'A. 溫補心陽，以使心火下溫脾土',
+          'B. 溫補腎陽（命門之火），以溫煦脾陽',
+          'C. 疏達肝木，令木氣生發以助心火生脾土',
+          'D. 補益肺氣，透過子盜母氣原理反補脾土'
+        ],
+        answerIndex: 1,
+        explanation: '• **正確答案：B**\n• **五版教材依據**：從命門學說興起以來，臨床一般所說的「益火補土法」多是指**溫補命門之火（腎陽）以溫煦脾土**的脾腎陽虛之證（代表方如四神丸），而非補心火。'
+      },
+      {
+        subject: 'zhongzhen',
+        subjectName: '🔮 《中醫診斷學》',
+        difficulty: '脈診精義 · 相似脈鑑別',
+        question: '下列關於「芤脈」與「革脈」的鑑別要點，哪一項最符合《中醫診斷學》五版教材？',
+        options: [
+          'A. 芤脈沉細無力，革脈浮散無根',
+          'B. 芤脈浮大中空、如按蔥管（脈管柔軟），主失血傷陰；革脈浮而搏指、弦急中空、如按鼓皮（脈管較硬），主亡血失精半產漏下',
+          'C. 芤脈止有定數，革脈止無定數',
+          'D. 芤脈主陰寒內實癥瘕，革脈主邪閉厥證痛極'
+        ],
+        answerIndex: 1,
+        explanation: '• **正確答案：B**\n• **五版教材依據**：芤脈如按蔥管，脈管柔軟，主急性失血傷陰；革脈如按鼓皮，外堅中空，主精血大虧、虛陽外浮之亡血、失精、半產、漏下。'
+      },
+      {
+        subject: 'zhongyao',
+        subjectName: '🌿 《中藥學》',
+        difficulty: '配伍禁忌 · 十八反十九畏',
+        question: '根據凌一揆主編《中藥學》五版教材總論的「十八反」與「十九畏」歌訣，下列哪一組藥物配伍「不屬於」十八反或十九畏的禁忌範圍？',
+        options: [
+          'A. 甘草 配 海藻',
+          'B. 藜蘆 配 黨參',
+          'C. 丁香 配 鬱金',
+          'D. 人參 配 五靈脂'
+        ],
+        answerIndex: 1,
+        explanation: '• **正確答案：B**\n• **五版教材依據**：十八反歌訣「諸參辛芍叛藜蘆」中的「諸參」指人參、沙參、丹參、玄參（及苦參），**不包括黨參**！'
+      },
+      {
+        subject: 'fangji',
+        subjectName: '🪄 《方劑學》',
+        difficulty: '配伍精義 · 君臣佐使',
+        question: '《丹溪心法》左金丸僅由黃連六兩、吳茱萸一兩（6:1）組成，主治肝火犯胃之脅肋脹痛、嘈雜吞酸、嘔吐口苦。下列對本方配伍意義的理解，哪項最符合《方劑學》五版教材之方解？',
+        options: [
+          'A. 重用吳茱萸溫胃散寒為君，佐以黃連清熱燥濕',
+          'B. 黃連與吳茱萸等量相須為用，共奏寒熱平調之功',
+          'C. 重用黃連瀉心火以平肝木（「實則瀉其子」），少佐辛熱之吳茱萸為「反佐」，制黃連之寒並引熱下行、入肝降逆',
+          'D. 本方重在溫補脾胃虛寒，屬於「益火之源，以消陰翳」之代表方'
+        ],
+        answerIndex: 2,
+        explanation: '• **正確答案：C**\n• **五版教材依據**：左金丸以苦寒之黃連（六兩）為君直折肝胃之火（「實則瀉其子」），少佐辛熱之吳茱萸（一兩，6:1）為**反佐藥**，既制黃連大寒遏伏之弊，又入肝經疏肝降逆止嘔。'
+      }
+    ];
+
+    // =========================================================================
+    // 5. 跨科智能模糊檢索字典（繁簡互通 + 粵語同義詞聯想）
+    // =========================================================================
+    const SIMPLIFIED_MAP = {
+      '虚': '虛', '阴': '陰', '阳': '陽', '证': '證', '郁': '鬱', '呕': '嘔', '泻': '瀉',
+      '湿': '濕', '热': '熱', '药': '藥', '剂': '劑', '脉': '脈', '气': '氣', '脏': '臟',
+      '经': '經', '络': '絡', '肾': '腎', '胆': '膽', '肠': '腸', '黄': '黃', '连': '連',
+      '归': '歸', '参': '參', '术': '朮', '姜': '薑', '枣': '棗', '麦': '麥', '泽': '澤',
+      '乌': '烏', '细': '細', '栀': '梔', '龙': '龍', '龟': '龜', '鳖': '鱉', '银': '銀',
+      '翘': '翹', '蝉': '蟬', '蜕': '蛻', '贼': '賊', '紧': '緊', '涩': '澀', '数': '數',
+      '迟': '遲', '缓': '緩', '谵': '譫', '郑': '鄭', '哑': '啞', '鸣': '鳴', '饮': '飲',
+      '痈': '癰', '疮': '瘡', '痫': '癇', '癫': '癲', '痉': '痙', '疟': '瘧', '闭': '閉',
+      '带': '帶', '产': '產', '恶': '惡', '风': '風', '疫': '疫', '惊': '驚', '补': '補'
+    };
+
+    const SYNONYM_DICT = {
+      '失眠': ['不寐', '心腎不交', '天王補心丹', '酸棗仁湯', '瀉南補北'],
+      '瞓唔著': ['不寐', '心腎不交', '天王補心丹', '酸棗仁湯'],
+      '肚痛': ['腹痛', '痛瀉要方', '理中丸', '大承氣湯', '七沖門'],
+      '腹瀉': ['泄瀉', '痛瀉要方', '四神丸', '益火補土', '葛根芩連湯'],
+      '肚瀉': ['泄瀉', '痛瀉要方', '四神丸', '益火補土'],
+      '便秘': ['大承氣湯', '小承氣湯', '調胃承氣湯', '大黃', '七沖門'],
+      '頭痛': ['引經藥', '羌活', '白芷', '柴胡', '藁本', '吳茱萸'],
+      '口苦': ['少陽', '小柴胡湯', '龍膽瀉肝湯', '左金丸'],
+      '手腳凍': ['四逆湯', '當歸四逆湯', '四逆散', '通脈四逆湯'],
+      '出汗': ['汗', '自汗', '盜汗', '戰汗', '亡陰', '亡陽', '玉屏風散', '奪血者無汗'],
+      '感冒': ['解表', '麻黃湯', '桂枝湯', '銀翹散', '桑菊飲'],
+      '咳': ['麻杏甘石湯', '桑菊飲', '小青龍湯', '清燥救肺湯', '川貝', '浙貝'],
+      '水腫': ['五苓散', '真武湯', '甘遂', '大戟', '芫花', '水之上源'],
+      '中風': ['肝陽化風', '鎮肝熄風湯', '補陽還五湯', '安宮牛黃丸']
+    };
+
+    // =========================================================================
+    // 6. 應用程式狀態與核心渲染邏輯
+    // =========================================================================
+    let state = {
+      activeSubject: 'zhongji',
+      selectedChapter: 'all',
+      highYieldOnly: false,
+      clozeMode: false,
+      expandedCards: new Set(),
+      activeTopic: null,
+      chatHistory: [],
+      fcDeck: [],
+      fcQueue: [],
+      fcMasteredIds: new Set(),
+      fcFlipped: false,
+      currentQuiz: null,
+      quizAnswered: false,
+      quizCorrect: 0,
+      quizTotal: 0
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubjectTabs();
+      renderChapterPills();
+      renderCards();
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const input = document.getElementById('globalFuzzyInput');
+          input.focus();
+          handleGlobalFuzzySearch(input.value);
+        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          const input = document.getElementById('globalFuzzyInput');
+          input.focus();
+          handleGlobalFuzzySearch(input.value);
+        } else if (e.key === 'Escape') {
+          closeFuzzyDropdown();
+          closeFlashcardModal();
+          closeQuizModal();
+          closeAiDrawer();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('searchWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          closeFuzzyDropdown();
+        }
+      });
+    });
+
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectTabs');
+      container.innerHTML = SUBJECTS.map(sub => {
+        const isActive = state.activeSubject === sub.id;
+        return `
+          <button
+            onclick="selectSubject('${sub.id}')"
+            class="shrink-0 px-4 py-2 rounded-t-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer ${
+              isActive
+                ? 'bg-[#FFF8FB] text-pink-700 shadow-xs border-t-2 border-pink-400'
+                : 'bg-white/15 text-white hover:bg-white/25'
+            }"
+          >
+            <span>${sub.shortName}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubject(subjectId) {
+      state.activeSubject = subjectId;
+      state.selectedChapter = 'all';
+      const subObj = SUBJECTS.find(s => s.id === subjectId);
+      document.getElementById('subjectHeaderTitle').textContent = subObj.fullTitle;
+      renderSubjectTabs();
+      renderChapterPills();
+      renderCards();
+    }
+
+    function renderChapterPills() {
+      const container = document.getElementById('chapterPills');
+      const pills = CHAPTERS_BY_SUBJECT[state.activeSubject];
+      container.innerHTML = pills.map(p => {
+        const isActive = state.selectedChapter === p.id;
+        return `
+          <button
+            onclick="selectChapter('${p.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+              isActive
+                ? 'dreamy-btn shadow-xs'
+                : 'bg-white text-[#6E5980] hover:bg-pink-50 hover:text-pink-700 border border-pink-100'
+            }"
+          >
+            ${p.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(chId) {
+      state.selectedChapter = chId;
+      renderChapterPills();
+      renderCards();
+    }
+
+    function toggleHighYieldFilter() {
+      state.highYieldOnly = !state.highYieldOnly;
+      const btn = document.getElementById('highYieldFilterBtn');
+      btn.className = state.highYieldOnly
+        ? 'px-3 py-1 rounded-full text-xs font-bold border border-pink-500 bg-pink-100 text-pink-800 transition cursor-pointer'
+        : 'px-3 py-1 rounded-full text-xs font-bold border border-pink-200 bg-pink-50/70 text-[#6E5980] hover:border-pink-400 transition cursor-pointer';
+      renderCards();
+    }
+
+    function toggleClozeMode() {
+      state.clozeMode = !state.clozeMode;
+      const body = document.body;
+      const btn = document.getElementById('clozeToggleBtn');
+      const label = document.getElementById('clozeBtnLabel');
+
+      if (state.clozeMode) {
+        body.classList.add('cloze-active');
+        btn.className = 'px-3 py-1.5 rounded-2xl bg-amber-300 text-purple-950 border border-amber-400 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs';
+        label.textContent = '背誦遮罩：開（點灰格揭曉）';
+      } else {
+        body.classList.remove('cloze-active');
+        btn.className = 'px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer';
+        label.textContent = '背誦遮罩：關';
+        document.querySelectorAll('.cloze-token.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    }
+
+    function renderClozeText(rawStr) {
+      const escaped = escapeHtml(rawStr);
+      return escaped.replace(/\{\{(.*?)\}\}/g, (_, keyword) => {
+        return `<span class="cloze-token" onclick="if(document.body.classList.contains('cloze-active')){ event.stopPropagation(); this.classList.toggle('revealed'); }" title="點擊揭曉／遮蓋關鍵詞">${keyword}</span>`;
+      });
+    }
+
+    function toggleCardExpand(cardId) {
+      if (state.expandedCards.has(cardId)) {
+        state.expandedCards.delete(cardId);
+      } else {
+        state.expandedCards.add(cardId);
+      }
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const filtered = KNOWLEDGE_BASE.filter(item => {
+        if (item.subject !== state.activeSubject) return false;
+        if (state.selectedChapter !== 'all' && item.chapter !== state.selectedChapter) return false;
+        if (state.highYieldOnly && !item.highYield) return false;
+        return true;
+      });
+
+      document.getElementById('cardCountBadge').textContent = `${filtered.length} 張卡片`;
+
+      grid.innerHTML = filtered.map(item => {
+        const subObj = SUBJECTS.find(s => s.id === item.subject);
+        const isExpanded = state.expandedCards.has(item.id);
+        const svgHtml = item.svgKey && MEMORY_SVGS[item.svgKey] ? `<div class="pt-1">${MEMORY_SVGS[item.svgKey]}</div>` : '';
+
+        return `
+          <article id="card_${item.id}" class="glass-card rounded-3xl transition flex flex-col justify-between overflow-hidden">
+            <div class="p-5 space-y-3.5">
+              <!-- 頂部標籤與一鍵問 AI 導師 -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold text-purple-800 bg-purple-100/80 px-2.5 py-0.5 rounded-full">
+                    ${subObj.icon} ${item.section}
+                  </span>
+                  ${item.highYield ? `<span class="text-[10px] font-bold text-pink-700 bg-pink-100 px-2 py-0.5 rounded-full">🍓 必考</span>` : ''}
+                </div>
+
+                <button
+                  onclick="selectTopicForAi('${item.id}')"
+                  class="px-3 py-1 rounded-full dreamy-btn text-xs font-bold shrink-0 cursor-pointer"
+                >
+                  🐱 問 AI 導師
+                </button>
+              </div>
+
+              <!-- 卡片標題 -->
+              <h3 class="font-serif-tc font-bold text-base sm:text-lg text-[#3B284C] leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <!-- 極簡一行一重點短句列表（支援挖空遮罩） -->
+              <ul class="space-y-2.5 text-sm text-[#3B284C] leading-relaxed">
+                ${item.bullets.map(b => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-pink-500 font-bold mt-0.5 shrink-0">✿</span>
+                    <span>${renderClozeText(b)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <!-- 幫助記憶插圖圖解 -->
+              ${svgHtml}
+
+              <!-- 折疊抽屜內容：粵語生活化記憶法 + 考場陷阱 -->
+              ${isExpanded ? `
+                <div class="pt-3.5 mt-3 border-t border-dashed border-pink-200 space-y-2.5 text-xs sm:text-sm">
+                  <div class="p-3.5 rounded-2xl bg-[#FFF5FA] border border-pink-200 text-[#831843] leading-relaxed">
+                    <strong>🐰 粵語貼地記憶法：</strong> ${escapeHtml(item.oneLiner)}
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#F5F3FF] border border-purple-200 text-[#5B21B6] leading-relaxed">
+                    <strong>⚠️ 執業試考場陷阱：</strong> ${escapeHtml(item.examTrap)}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 底部折疊觸發列 -->
+            <button
+              onclick="toggleCardExpand('${item.id}')"
+              class="w-full px-5 py-2.5 bg-gradient-to-r from-pink-50/80 to-purple-50/80 hover:from-pink-100/80 hover:to-purple-100/80 border-t border-pink-100 text-xs font-bold text-purple-800 flex items-center justify-center gap-1.5 transition cursor-pointer"
+            >
+              <span>${isExpanded ? '🔼 收起白話記憶與考場陷阱' : '📖 展開白話記憶與考場陷阱'}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. 🔮 單一跨科智能模糊速查欄（無放大彈跳，平穩定位）
+    // =========================================================================
+    function normalizeText(raw) {
+      let s = raw.trim().toLowerCase();
+      Object.keys(SIMPLIFIED_MAP)
+        .sort((a, b) => b.length - a.length)
+        .forEach(k => {
+          s = s.split(k).join(SIMPLIFIED_MAP[k]);
+        });
+      return s;
+    }
+
+    function isSubsequence(needle, haystack) {
+      if (needle.length < 2) return false;
+      let j = 0;
+      for (let i = 0; i < haystack.length && j < needle.length; i++) {
+        if (haystack[i] === needle[j]) j++;
+      }
+      return j === needle.length;
+    }
+
+    function applyQuickTerm(term) {
+      const input = document.getElementById('globalFuzzyInput');
+      input.value = term;
+      input.focus();
+      handleGlobalFuzzySearch(term);
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('globalFuzzyInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      handleGlobalFuzzySearch('');
+    }
+
+    function closeFuzzyDropdown() {
+      document.getElementById('fuzzyDropdown').classList.add('hidden');
+    }
+
+    function handleGlobalFuzzySearch(rawVal) {
+      const dropdown = document.getElementById('fuzzyDropdown');
+      const listEl = document.getElementById('fuzzyDropdownList');
+      const statusEl = document.getElementById('fuzzyStatusText');
+      const countEl = document.getElementById('fuzzyMatchCount');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      dropdown.classList.remove('hidden');
+      const trimmed = rawVal.trim();
+
+      if (!trimmed) {
+        clearBtn.classList.add('hidden');
+        statusEl.textContent = '✨ 跨四科全庫索引（輸入任何字詞即時過濾）';
+        countEl.textContent = `共 ${KNOWLEDGE_BASE.length} 條`;
+        renderFuzzyDropdownList(KNOWLEDGE_BASE.slice(0, 8).map(item => ({ item, terms: [] })));
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      const normalized = normalizeText(trimmed);
+      const termsSet = new Set([trimmed.toLowerCase(), normalized]);
+
+      Object.entries(SYNONYM_DICT).forEach(([key, syns]) => {
+        if (normalized.includes(key) || key.includes(normalized)) {
+          syns.forEach(s => termsSet.add(s.toLowerCase()));
+        }
+      });
+
+      const terms = Array.from(termsSet).filter(Boolean);
+      const matches = [];
+
+      KNOWLEDGE_BASE.forEach(item => {
+        let score = 0;
+        const cleanBullets = item.bullets.join(' ').replace(/\{\{|\}\}/g, '');
+        const titleLow = item.title.toLowerCase();
+        const tagsLow = item.tags.join(' ').toLowerCase();
+        const bodyLow = (cleanBullets + ' ' + item.oneLiner + ' ' + item.examTrap).toLowerCase();
+
+        terms.forEach(t => {
+          const isMain = (t === normalized || t === trimmed.toLowerCase());
+          const weight = isMain ? 1 : 0.65;
+
+          if (titleLow.includes(t)) score += 60 * weight;
+          else if (isSubsequence(t, titleLow)) score += 30 * weight;
+
+          if (tagsLow.includes(t)) score += 40 * weight;
+
+          if (bodyLow.includes(t)) score += 20 * weight;
+          else if (isSubsequence(t, bodyLow)) score += 10 * weight;
+        });
+
+        if (score > 0) {
+          matches.push({ item, score, terms });
+        }
+      });
+
+      matches.sort((a, b) => b.score - a.score);
+
+      const extraSyns = terms.filter(t => t !== trimmed.toLowerCase() && t !== normalized);
+      statusEl.textContent = extraSyns.length > 0
+        ? `✨ 已聯想關聯詞：${extraSyns.slice(0, 4).join('、')}`
+        : `🔍 搜尋「${trimmed}」${normalized !== trimmed.toLowerCase() ? `（匹配：${normalized}）` : ''}`;
+      countEl.textContent = `${matches.length} 條命中`;
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center space-y-2.5">
+            <p class="text-xs font-bold text-[#3B284C]">暫未喺精煉卡片搵到「${escapeHtml(trimmed)}」</p>
+            <button
+              onclick="closeFuzzyDropdown(); askDirectQuestion('請根據五版教材，用香港廣東話詳細解釋「${escapeHtml(trimmed)}」嘅核心考點同記憶法！')"
+              class="px-4 py-1.5 rounded-full dreamy-btn text-xs font-bold cursor-pointer"
+            >
+              🐱 直接問小貓 AI 導師
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      renderFuzzyDropdownList(matches);
+    }
+
+    function renderFuzzyDropdownList(list) {
+      const listEl = document.getElementById('fuzzyDropdownList');
+      listEl.innerHTML = list.map(({ item, terms }) => {
+        const subObj = SUBJECTS.find(s => s.id === item.subject);
+        const previewLine = item.bullets[0].replace(/\{\{|\}\}/g, '');
+        return `
+          <div
+            onclick="locateAndHighlightCard('${item.id}')"
+            class="px-4 py-3 hover:bg-pink-50/70 cursor-pointer transition flex items-start justify-between gap-3"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-purple-100 text-purple-800">
+                  ${subObj.shortName}
+                </span>
+                <span class="text-[11px] text-purple-400 truncate">${item.section}</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-[#3B284C] truncate">
+                ${highlightMatches(item.title, terms)}
+              </div>
+              <div class="text-xs text-[#6E5980] truncate mt-0.5">
+                ${highlightMatches(previewLine, terms)}
+              </div>
+            </div>
+            <span class="text-xs font-bold text-pink-600 shrink-0 self-center">定位 →</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightMatches(rawText, terms) {
+      let safe = escapeHtml(rawText);
+      if (!terms || terms.length === 0) return safe;
+      terms.forEach(t => {
+        if (t.length < 1) return;
+        const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        safe = safe.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
+      });
+      return safe;
+    }
+
+    // 平穩原地跳轉並以柔和呼吸光框提示，絕不突然放大彈跳
+    function locateAndHighlightCard(itemId) {
+      const item = KNOWLEDGE_BASE.find(k => k.id === itemId);
+      if (!item) return;
+
+      closeFuzzyDropdown();
+      state.activeSubject = item.subject;
+      state.selectedChapter = 'all';
+      state.highYieldOnly = false;
+      state.expandedCards.add(item.id);
+
+      const subObj = SUBJECTS.find(s => s.id === item.subject);
+      document.getElementById('subjectHeaderTitle').textContent = subObj.fullTitle;
+      renderSubjectTabs();
+      renderChapterPills();
+      renderCards();
+
+      setTimeout(() => {
+        const el = document.getElementById(`card_${item.id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('card-soft-glow');
+          setTimeout(() => el.classList.remove('card-soft-glow'), 3400);
+        }
+      }, 60);
+    }
+
+    // =========================================================================
+    // 8. 🃏 知識點閃卡抽問模式 (Flashcards Study Modal)
+    // =========================================================================
+    function openFlashcardModal() {
+      document.getElementById('flashcardModal').classList.remove('hidden');
+      initFlashcardDeck();
+    }
+
+    function closeFlashcardModal() {
+      document.getElementById('flashcardModal').classList.add('hidden');
+    }
+
+    function initFlashcardDeck() {
+      const scope = document.getElementById('flashcardScopeSelect').value;
+      let pool = [];
+      if (scope === 'all') {
+        pool = [...KNOWLEDGE_BASE];
+      } else if (scope === 'current') {
+        pool = KNOWLEDGE_BASE.filter(k => k.subject === state.activeSubject);
+      } else {
+        pool = KNOWLEDGE_BASE.filter(k => k.subject === scope);
+      }
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      state.fcDeck = pool;
+      state.fcQueue = [...pool];
+      state.fcMasteredIds = new Set();
+      state.fcFlipped = false;
+      updateFlashcardProgress();
+      renderCurrentFlashcard();
+    }
+
+    function updateFlashcardProgress() {
+      const total = state.fcDeck.length;
+      const mastered = state.fcMasteredIds.size;
+      document.getElementById('fcMasteredText').textContent = mastered;
+      document.getElementById('fcTotalText').textContent = total;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      document.getElementById('fcProgressBar').style.width = `${pct}%`;
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      const inner = document.getElementById('fcCardInner');
+      if (inner) inner.classList.toggle('is-flipped', state.fcFlipped);
+    }
+
+    function markFlashcard(status) {
+      if (state.fcQueue.length === 0) return;
+      const current = state.fcQueue.shift();
+
+      if (status === 'mastered') {
+        state.fcMasteredIds.add(current.id);
+      } else {
+        const insertPos = Math.min(2, state.fcQueue.length);
+        state.fcQueue.splice(insertPos, 0, current);
+      }
+
+      state.fcFlipped = false;
+      updateFlashcardProgress();
+      renderCurrentFlashcard();
+    }
+
+    function renderCurrentFlashcard() {
+      const stage = document.getElementById('flashcardStage');
+
+      if (state.fcQueue.length === 0) {
+        stage.innerHTML = `
+          <div class="bg-white rounded-3xl border-2 border-pink-200 p-8 text-center space-y-4 shadow-sm">
+            <div class="text-5xl">🎉🌸</div>
+            <h4 class="font-serif-tc font-bold text-xl text-purple-900">太叻喇！本輪所有夢幻閃卡全部掌握！</h4>
+            <p class="text-sm text-[#6E5980]">你已經順利完成呢一組 ${state.fcDeck.length} 張執業試核心閃卡考驗。</p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="initFlashcardDeck()" class="px-5 py-2.5 rounded-full dreamy-btn text-sm font-bold cursor-pointer">
+                🔄 再抽一輪鞏固記憶
+              </button>
+              <button onclick="closeFlashcardModal()" class="px-5 py-2.5 rounded-full bg-purple-100 text-purple-800 text-sm font-bold cursor-pointer">
+                返回速查列表
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = state.fcQueue[0];
+      const subObj = SUBJECTS.find(s => s.id === card.subject);
+      const promptBullets = card.bullets.map(b =>
+        escapeHtml(b).replace(/\{\{(.*?)\}\}/g, '<span class="px-2 py-0.5 mx-0.5 rounded-md bg-pink-100 border border-pink-300 text-pink-700 font-bold">[ ？ ]</span>')
+      );
+      const fullBullets = card.bullets.map(b =>
+        escapeHtml(b).replace(/\{\{(.*?)\}\}/g, '<strong class="text-pink-700 bg-pink-50 px-1.5 py-0.5 rounded">$1</strong>')
+      );
+      const svgBack = card.svgKey && MEMORY_SVGS[card.svgKey] ? `<div>${MEMORY_SVGS[card.svgKey]}</div>` : '';
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs text-[#6E5980]">
+            <span>🐰 剩餘待複習：<strong>${state.fcQueue.length}</strong> 張</span>
+            <span>點擊卡片任何位置即可翻轉睇答案 ✨</span>
+          </div>
+
+          <div class="flashcard-perspective">
+            <div id="fcCardInner" onclick="flipFlashcard()" class="flashcard-inner relative w-full min-h-[320px] cursor-pointer">
+              
+              <!-- 正面 -->
+              <div class="flashcard-face bg-white rounded-3xl border-2 border-pink-200 hover:border-purple-400 p-6 shadow-md flex flex-col justify-between min-h-[320px]">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                      ${subObj.icon} ${subObj.name} · ${card.section}
+                    </span>
+                    <span class="text-[11px] font-bold text-pink-700 bg-pink-50 px-2.5 py-0.5 rounded-full">
+                      正面 · 考問記憶
+                    </span>
+                  </div>
+
+                  <h4 class="font-serif-tc font-bold text-lg sm:text-xl text-[#3B284C] mb-4">
+                    ${escapeHtml(card.title)}
+                  </h4>
+
+                  <ul class="space-y-2.5 text-sm text-[#3B284C] leading-relaxed">
+                    ${promptBullets.map(line => `
+                      <li class="flex items-start gap-2">
+                        <span class="text-pink-500 font-bold">✿</span>
+                        <span>${line}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-pink-100 text-center text-xs font-bold text-purple-700">
+                  👆 試喺心入面背出 [ ？ ] 內容，然後點擊翻轉核對答案
+                </div>
+              </div>
+
+              <!-- 背面 -->
+              <div class="flashcard-face flashcard-back absolute inset-0 bg-white rounded-3xl border-2 border-purple-400 p-6 shadow-lg flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-purple-800">✅ 背面 · 完整考點與記憶圖解</span>
+                    <button
+                      onclick="event.stopPropagation(); closeFlashcardModal(); selectTopicForAi('${card.id}');"
+                      class="px-3 py-1 rounded-full dreamy-btn text-xs font-bold cursor-pointer"
+                    >
+                      🐱 問 AI 導師
+                    </button>
+                  </div>
+
+                  <ul class="space-y-2 text-xs sm:text-sm text-[#3B284C] leading-relaxed bg-[#FFF9FC] p-3.5 rounded-2xl border border-pink-100">
+                    ${fullBullets.map(line => `<li>✿ ${line}</li>`).join('')}
+                  </ul>
+
+                  ${svgBack}
+
+                  <div class="p-3 rounded-2xl bg-[#FFF5FA] border border-pink-200 text-xs sm:text-sm text-[#831843]">
+                    <strong>🐰 粵語記憶：</strong> ${escapeHtml(card.oneLiner)}
+                  </div>
+
+                  <div class="p-3 rounded-2xl bg-[#F5F3FF] border border-purple-200 text-xs text-[#5B21B6]">
+                    <strong>⚠️ 考場陷阱：</strong> ${escapeHtml(card.examTrap)}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button
+              onclick="markFlashcard('review')"
+              class="py-3 rounded-2xl bg-pink-100 hover:bg-pink-200 border border-pink-300 text-pink-800 text-sm font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>🔄</span>
+              <span>未熟再抽</span>
+            </button>
+            <button
+              onclick="markFlashcard('mastered')"
+              class="py-3 rounded-2xl dreamy-btn text-sm font-extrabold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>✅</span>
+              <span>已掌握（下一張）</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. 🎯 隨機深度理解考測邏輯
+    // =========================================================================
+    function openQuizModal() {
+      document.getElementById('quizModal').classList.remove('hidden');
+      if (!state.currentQuiz) nextBuiltInQuestion();
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quizModal').classList.add('hidden');
+    }
+
+    function nextBuiltInQuestion() {
+      const subFilter = document.getElementById('quizSubjectSelect').value;
+      const pool = subFilter === 'all' ? BUILTIN_QUIZZES : BUILTIN_QUIZZES.filter(q => q.subject === subFilter);
+      const candidates = pool.length > 0 ? pool : BUILTIN_QUIZZES;
+      state.currentQuiz = candidates[Math.floor(Math.random() * candidates.length)];
+      state.quizAnswered = false;
+      renderQuizCard(state.currentQuiz);
+    }
+
+    function renderQuizCard(quiz) {
+      const body = document.getElementById('quizBody');
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+              ${quiz.subjectName} · ${quiz.difficulty}
+            </span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FFF5FA] border border-pink-200 text-base font-bold text-[#3B284C] leading-relaxed">
+            ${escapeHtml(quiz.question)}
+          </div>
+
+          <div class="space-y-2.5">
+            ${quiz.options.map((opt, idx) => `
+              <button
+                id="quizOptBtn_${idx}"
+                onclick="submitQuizAnswer(${idx})"
+                class="w-full text-left p-3.5 rounded-2xl border border-pink-200 bg-white hover:bg-pink-50 hover:border-purple-400 text-sm font-medium text-[#3B284C] transition flex items-start gap-2.5 cursor-pointer"
+              >
+                <span class="w-5 h-5 rounded-full bg-purple-100 text-purple-800 text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                  ${['A', 'B', 'C', 'D'][idx]}
+                </span>
+                <span>${escapeHtml(opt.replace(/^[A-D]\.\s*/, ''))}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#F5F3FF] border border-purple-200">
+            <label class="block text-xs font-bold text-purple-800 mb-1.5">
+              ✍️ 自我推論檢驗（選填）：試用自己嘅說話寫低推論思路，交俾小貓 AI 導師點評！
+            </label>
+            <div class="flex gap-2">
+              <input
+                type="text"
+                id="userReasoningInput"
+                placeholder="例：因為陰虛火旺屬於虛熱，唔可以用苦寒直折..."
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs focus:outline-none focus:border-pink-400"
+              />
+              <button
+                onclick="evaluateUserReasoning()"
+                id="evalReasoningBtn"
+                class="px-3 py-2 rounded-xl dreamy-btn text-xs font-bold shrink-0 cursor-pointer"
+              >
+                AI 點評
+              </button>
+            </div>
+            <div id="reasoningFeedbackBox" class="hidden mt-2.5 p-3 rounded-xl bg-white border border-purple-200 text-xs text-[#3B284C] ai-prose"></div>
+          </div>
+
+          <div id="quizExplanationBox" class="hidden p-4 rounded-2xl bg-[#FFF5FA] border border-pink-200 text-sm text-[#3B284C] ai-prose">
+            <div id="quizResultBanner" class="font-bold text-base mb-2"></div>
+            <div class="whitespace-pre-line leading-relaxed">${formatMarkdown(quiz.explanation)}</div>
+            <div class="mt-3 pt-3 border-t border-pink-100 flex justify-end gap-2">
+              <button onclick="askAiAboutCurrentQuiz()" class="px-3 py-1.5 rounded-xl bg-white border border-purple-300 text-purple-800 text-xs font-bold hover:bg-purple-50 cursor-pointer">
+                🐱 帶去問 AI 導師
+              </button>
+              <button onclick="nextBuiltInQuestion()" class="px-3.5 py-1.5 rounded-xl dreamy-btn text-xs font-bold cursor-pointer">
+                下一題 →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (state.quizAnswered || !state.currentQuiz) return;
+      state.quizAnswered = true;
+      state.quizTotal += 1;
+      const correctIdx = state.currentQuiz.answerIndex;
+      const isCorrect = selectedIdx === correctIdx;
+      if (isCorrect) state.quizCorrect += 1;
+
+      document.getElementById('quizCorrectCount').textContent = state.quizCorrect;
+      document.getElementById('quizTotalCount').textContent = state.quizTotal;
+      document.getElementById('quizScoreBadge').textContent = `${state.quizCorrect}/${state.quizTotal}`;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`quizOptBtn_${i}`);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === correctIdx) {
+          btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-900 flex items-start gap-2.5';
+        } else if (i === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-pink-500 bg-pink-50 text-sm font-bold text-pink-900 flex items-start gap-2.5';
+        } else {
+          btn.className = 'w-full text-left p-3.5 rounded-2xl border border-gray-200 bg-gray-50 text-sm text-gray-400 flex items-start gap-2.5';
+        }
+      }
+
+      const expBox = document.getElementById('quizExplanationBox');
+      const banner = document.getElementById('quizResultBanner');
+      banner.innerHTML = isCorrect
+        ? `<span class="text-emerald-700">🎉 答啱咗！你真正理解咗背後嘅中醫原理！</span>`
+        : `<span class="text-pink-700">🌸 差少少！正確答案係 ${['A', 'B', 'C', 'D'][correctIdx]}，睇下五版教材點拆解：</span>`;
+      expBox.classList.remove('hidden');
+    }
+
+    async function generateAiQuizQuestion() {
+      const btn = document.getElementById('aiGenerateQuizBtn');
+      const body = document.getElementById('quizBody');
+      const subSelect = document.getElementById('quizSubjectSelect');
+      const chosenSubject = subSelect.value === 'all'
+        ? '《中基》《中診》《中藥》《方劑》四大基礎跨科綜合'
+        : SUBJECTS.find(s => s.id === subSelect.value).name;
+
+      btn.disabled = true;
+      body.innerHTML = `
+        <div class="py-12 text-center space-y-3">
+          <div class="inline-block w-8 h-8 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
+          <p class="text-sm font-bold text-purple-900">🐱 小貓陳醫師正在為你設計香港中醫執業試深度理解題...</p>
+        </div>
+      `;
+
+      const prompt = `請針對「${chosenSubject}」（五版教材體系），隨機挑選一個高頻易混淆考點，設計 1 條香港中醫執業試水準的「深度理解單項選擇題」。`;
+      const sysInstruction = `你是香港中醫執業資格試出題專家。請嚴格輸出純 JSON 格式（不要包含 markdown 代碼塊），結構如下：
+{
+  "subjectName": "所屬學科名稱",
+  "difficulty": "✨ AI 即時深度考測",
+  "question": "題幹內容（繁體中文）",
+  "options": ["A. 選項一", "B. 選項二", "C. 選項三", "D. 選項四"],
+  "answerIndex": 0,
+  "explanation": "詳細解析（以香港廣東話與專業中醫術語結合，說明五版教材依據及為何其他選項錯誤）"
+}`;
+
+      try {
+        const rawText = await callGeminiRaw(sysInstruction, [{ role: 'user', parts: [{ text: prompt }] }], true);
+        const parsed = JSON.parse(rawText);
+        state.currentQuiz = parsed;
+        state.quizAnswered = false;
+        renderQuizCard(parsed);
+      } catch (e) {
+        nextBuiltInQuestion();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function evaluateUserReasoning() {
+      const input = document.getElementById('userReasoningInput');
+      const feedbackBox = document.getElementById('reasoningFeedbackBox');
+      const btn = document.getElementById('evalReasoningBtn');
+      const reasoning = input.value.trim();
+
+      if (!reasoning) {
+        feedbackBox.innerHTML = '<span class="text-pink-700">請先寫低你嘅推論思路，再撳點評！</span>';
+        feedbackBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      feedbackBox.innerHTML = '🐱 小貓陳醫師正在批改你嘅推論邏輯...';
+      feedbackBox.classList.remove('hidden');
+
+      const prompt = `題目：${state.currentQuiz.question}\n正確答案：${state.currentQuiz.options[state.currentQuiz.answerIndex]}\n考生的推論思路：「${reasoning}」\n請用親切溫柔的香港中醫導師廣東話口吻，點評這位考生的理解是否到位、邏輯有沒有盲點。`;
+
+      try {
+        const reply = await callGeminiRaw(
+          '你是香港中醫執業資格試金牌導師，善於用親切廣東話點評考生的中醫思維邏輯。',
+          [{ role: 'user', parts: [{ text: prompt }] }],
+          false
+        );
+        feedbackBox.innerHTML = formatMarkdown(reply);
+      } catch (e) {
+        feedbackBox.innerHTML = '暫時無法連線至 AI 導師，請參考下方標準解析。';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function askAiAboutCurrentQuiz() {
+      if (!state.currentQuiz) return;
+      const q = state.currentQuiz;
+      closeQuizModal();
+      openAiDrawer();
+      const text = `陳醫師，我想深入請教啱啱呢條考題：「${q.question}」（正確答案係 ${q.options[q.answerIndex]}）。可唔可以再用更淺白嘅廣東話同我剖析下點解咁揀？`;
+      sendMessageToAi(text, `我想請教啱啱條考題：「${q.question.slice(0, 30)}...」`);
+    }
+
+    // =========================================================================
+    // 10. 🐱 小貓 AI 解答導師對話 (Gemini API + 離線智能備援)
+    // =========================================================================
+    function openAiDrawer() {
+      document.getElementById('aiDrawer').classList.remove('hidden');
+    }
+
+    function closeAiDrawer() {
+      document.getElementById('aiDrawer').classList.add('hidden');
+    }
+
+    function selectTopicForAi(itemId) {
+      const item = KNOWLEDGE_BASE.find(k => k.id === itemId);
+      if (!item) return;
+      state.activeTopic = item;
+      const subObj = SUBJECTS.find(s => s.id === item.subject);
+      document.getElementById('activeTopicName').textContent = `📌 [${subObj.shortName}] ${item.title}`;
+      document.getElementById('activeTopicBar').classList.remove('hidden');
+      openAiDrawer();
+
+      const autoPrompt = `陳醫師，我想深入理解${subObj.name}五版教材嘅「${item.title}」。請用我聽得明嘅香港廣東話生活例子解釋佢嘅核心原理，並話我知香港中醫執業試最常點樣考！`;
+      sendMessageToAi(autoPrompt, `請幫我深入拆解「${item.title}」嘅核心原理同執業試考法！`);
+    }
+
+    function clearActiveTopic() {
+      state.activeTopic = null;
+      document.getElementById('activeTopicBar').classList.add('hidden');
+    }
+
+    function triggerQuickPrompt(type) {
+      if (!state.activeTopic) return;
+      const t = state.activeTopic.title;
+      if (type === 'simple') {
+        sendMessageToAi(`針對「${t}」，可唔可以用一個更貼地嘅香港日常生活比喻再講淺白啲？`, `🍓 用生活例子再講淺白啲（${t}）`);
+      } else if (type === 'exam') {
+        sendMessageToAi(`針對「${t}」，請模擬 1 條香港中醫執業試單項選擇題考下我，並附上詳細解析。`, `📝 執業試點樣出題？（${t}）`);
+      } else if (type === 'connect') {
+        sendMessageToAi(`針對「${t}」，請幫我將《中基》病機、《中診》辨證、《中藥》配伍同《方劑》代表方串連成一條完整嘅「理·法·方·藥」思維鏈！`, `🪄 串連理·法·方·藥（${t}）`);
+      }
+    }
+
+    function askDirectQuestion(text) {
+      openAiDrawer();
+      sendMessageToAi(text, text);
+    }
+
+    function handleInputKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleChatSubmit(e);
+      }
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendMessageToAi(text, text);
+    }
+
+    function resetAiChat() {
+      state.chatHistory = [];
+      clearActiveTopic();
+      document.getElementById('chatMessages').innerHTML = `
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🐱</div>
+          <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-[#3B284C] shadow-xs ai-prose">
+            <p>新對話已開啟！無論係《中基》、《中診》、《中藥》定《方劑》，隨時提出你想深入理解嘅難點，我用廣東話幫你拆解！</p>
+          </div>
+        </div>
+      `;
+    }
+
+    async function sendMessageToAi(apiPromptText, displayUserText) {
+      const chatBox = document.getElementById('chatMessages');
+      const sendBtn = document.getElementById('sendChatBtn');
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end';
+      userBubble.innerHTML = `
+        <div class="max-w-[85%] dreamy-btn rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm shadow-xs leading-relaxed">
+          ${escapeHtml(displayUserText)}
+        </div>
+      `;
+      chatBox.appendChild(userBubble);
+
+      const loadingId = 'ai-loading-' + Date.now();
+      const aiLoadingBubble = document.createElement('div');
+      aiLoadingBubble.id = loadingId;
+      aiLoadingBubble.className = 'flex items-start gap-2.5';
+      aiLoadingBubble.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🐱</div>
+        <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-[#6E5980] shadow-xs flex items-center gap-2">
+          <span class="inline-block w-2 h-2 bg-pink-500 rounded-full animate-bounce"></span>
+          <span class="inline-block w-2 h-2 bg-purple-500 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+          <span class="inline-block w-2 h-2 bg-pink-500 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+          <span class="text-xs ml-1">小貓陳醫師正在翻查五版教材...</span>
+        </div>
+      `;
+      chatBox.appendChild(aiLoadingBubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      sendBtn.disabled = true;
+
+      let contextAddition = '';
+      if (state.activeTopic) {
+        const subObj = SUBJECTS.find(s => s.id === state.activeTopic.subject);
+        const cleanBullets = state.activeTopic.bullets.join('；').replace(/\{\{|\}\}/g, '');
+        contextAddition = `\n【當前考生研習條目】：${subObj.name} - ${state.activeTopic.title}\n核心要點：${cleanBullets}\n白話記憶：${state.activeTopic.oneLiner}\n陷阱：${state.activeTopic.examTrap}\n`;
+      }
+
+      const systemPrompt = `你是一位資深的香港註冊中醫師兼「香港中醫執業資格試」金牌導師，精通全國高等醫藥院校五版經典教材：《中醫基礎理論》（印會河主編）、《中醫診斷學》（鄧鐵濤主編）、《中藥學》（凌一揆主編）、《方劑學》（許濟群主編）。
+教學要求：用親切、溫柔、生動易明的香港繁體中文（適度融合道地香港粵語口語如「唔使死背」、「即係話」、「好似...咁」，所有中醫專有名詞及原文引文必須使用標準繁體漢字），善用生活比喻拆解抽象古文，主動打通「理、法、方、藥」橫向聯繫。${contextAddition}`;
+
+      state.chatHistory.push({ role: 'user', parts: [{ text: apiPromptText }] });
+
+      try {
+        const replyText = await callGeminiRaw(systemPrompt, state.chatHistory, false);
+        state.chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) {
+          loadingEl.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🐱</div>
+            <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-[#3B284C] shadow-xs ai-prose max-w-[88%] overflow-x-auto">
+              ${formatMarkdown(replyText)}
+            </div>
+          `;
+        }
+      } catch (err) {
+        // 離線或 API 暫時無法連線時的智能備援回覆
+        const fallbackReply = state.activeTopic
+          ? `**【離線精華錦囊 · ${state.activeTopic.title}】**\n\n• **核心口訣**：${state.activeTopic.oneLiner}\n• **考場必防陷阱**：${state.activeTopic.examTrap}\n\n（目前網絡連線暫時繁忙，你可以先參考以上五版教材精華錦囊，稍後再試連線追問！）`
+          : `目前網絡連線暫時繁忙，你可以先使用頂部 **「🔮 跨四科智能速查」** 輸入關鍵字，或者使用 **「🃏 閃卡抽問」** 進行互動複習！`;
+
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) {
+          loadingEl.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">🐱</div>
+            <div class="bg-white border border-pink-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-[#3B284C] shadow-xs ai-prose max-w-[88%]">
+              ${formatMarkdown(fallbackReply)}
+            </div>
+          `;
+        }
+      } finally {
+        sendBtn.disabled = false;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    async function callGeminiRaw(systemPrompt, contentsHistory, expectJson = false) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: contentsHistory,
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+      if (expectJson) {
+        payload.generationConfig = { responseMimeType: "application/json" };
+      }
+
+      const delays = [1000, 2000, 4000, 8000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error('Empty response');
+        } catch (error) {
+          if (attempt === delays.length) throw error;
+          await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatMarkdown(md) {
+      let html = escapeHtml(md);
+      html = html.replace(/^### (.*$)/gim, '<h4 class="font-bold text-pink-700 mt-2">$1</h4>');
+      html = html.replace(/^## (.*$)/gim, '<h3 class="font-bold text-purple-800 mt-2">$1</h3>');
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/^\s*[\-\*•]\s+(.*)$/gim, '<li>$1</li>');
+      html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+      html = html.replace(/\n\n/g, '</p><p>');
+      html = html.replace(/\n/g, '<br/>');
+      return `<p>${html}</p>`;
+    }
+  </script>
+</body>
+</html>
