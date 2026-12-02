@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🌸 中醫四大基礎學科全庫速查與閃卡網 | 香港中醫執業試</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 柔和低飽和度莫蘭迪粉紫護眼色票 */
+      --bg-cream: #FAF6F8;
+      --rose-mist: #F5EAEE;
+      --rose-border: #E5CCD4;
+      --rose-accent: #C48B9F;
+      --rose-deep: #965D71;
+      --lilac-mist: #EFEBF5;
+      --lilac-border: #D6CEE3;
+      --lilac-accent: #9A86B5;
+      --lilac-deep: #685980;
+      --ink-main: #3F3747;
+      --ink-muted: #70667A;
+    }
+
+    body {
+      background: linear-gradient(155deg, #FAF6F8 0%, #F5EAEE 52%, #EFEBF5 100%);
+      color: var(--ink-main);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 莫蘭迪柔霧粉紫頂部導航 */
+    .morandi-header {
+      background: linear-gradient(125deg, #C997A8 0%, #B198BD 55%, #9A86B5 100%);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* 清爽卡片層次 */
+    .soft-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #EAE1EB;
+      box-shadow: 0 6px 20px -6px rgba(104, 89, 128, 0.09);
+    }
+
+    .morandi-btn {
+      background: linear-gradient(135deg, #C48B9F 0%, #9A86B5 100%);
+      color: #FFFFFF;
+      transition: opacity 0.2s ease;
+    }
+    .morandi-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* 挖空關鍵字背誦遮罩：{{關鍵詞}} */
+    .cloze-token {
+      display: inline-block;
+      padding: 0 5px;
+      margin: 0 1px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: #965D71;
+      background-color: #F5EAEE;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.cloze-active .cloze-token:not(.revealed) {
+      background: linear-gradient(135deg, #DFD6EB 0%, #ECD6DE 100%);
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border: 1px dashed #B5A6C9;
+    }
+
+    body.cloze-active .cloze-token:not(.revealed):hover {
+      background: linear-gradient(135deg, #D3C6E3 0%, #E4C6D1 100%);
+    }
+
+    body.cloze-active .cloze-token.revealed {
+      background-color: #F8F0E3;
+      color: #826238;
+      border: 1px solid #DEC7A1;
+      cursor: pointer;
+    }
+
+    /* 平穩原地呼吸高亮（零縮放、零跳動） */
+    @keyframes gentleGlow {
+      0%, 100% { box-shadow: 0 6px 20px -6px rgba(104, 89, 128, 0.09); border-color: #EAE1EB; }
+      30%, 70% { box-shadow: 0 0 0 5px rgba(196, 139, 159, 0.30); border-color: #C48B9F; background-color: #FDF8FA; }
+    }
+    .card-soft-glow {
+      animation: gentleGlow 1.6s ease-in-out 2;
+    }
+
+    mark.hl {
+      background-color: #F9EBB2;
+      color: #5C4B1B;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* 徹底鎖定搜尋框高度與 16px 字級，杜絕手機點擊自動放大 */
+    #globalFuzzyInput,
+    select {
+      font-size: 16px !important;
+      line-height: 1.4 !important;
+      transform: none !important;
+      zoom: 1 !important;
+    }
+
+    #globalFuzzyInput {
+      height: 44px !important;
+      padding: 0 3.8rem 0 2.4rem !important;
+      border-width: 1.5px !important;
+      box-sizing: border-box !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease !important;
+    }
+
+    #globalFuzzyInput:hover,
+    #globalFuzzyInput:focus,
+    #globalFuzzyInput:focus-visible {
+      height: 44px !important;
+      padding: 0 3.8rem 0 2.4rem !important;
+      border-width: 1.5px !important;
+      transform: none !important;
+    }
+
+    /* 閃卡 3D 翻轉動效 */
+    .flashcard-perspective {
+      perspective: 1200px;
+    }
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 展開詳解內的結構化分塊 */
+    .detail-subblock {
+      background-color: #FAF6F8;
+      border-left: 3px solid #C48B9F;
+      border-radius: 0 12px 12px 0;
+      padding: 10px 14px;
+    }
+    .detail-subblock.lilac {
+      background-color: #F4F1F8;
+      border-left-color: #9A86B5;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF6F8; }
+    ::-webkit-scrollbar-thumb { background: #D6CEE3; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8ACC9; }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- =======================================================================
+       LEVEL 1: 頂部莫蘭迪柔霧粉紫導航列（小貓藥師插畫 + 防放大速查 + 遮罩與閃卡）
+       ======================================================================= -->
+  <header class="morandi-header text-white sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-2.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/25">
+        
+        <!-- 左側：可愛莫蘭迪小貓藥師 SVG 插畫 + 標題 -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-white/95 p-1 shadow-xs border border-[#E5CCD4] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="36" fill="#F5EAEE"/>
+              <polygon points="18,32 23,14 35,25" fill="#FFFFFF" stroke="#B198BD" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="62,32 57,14 45,25" fill="#FFFFFF" stroke="#B198BD" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="21,29 24,18 32,25" fill="#ECD6DE"/>
+              <polygon points="59,29 56,18 48,25" fill="#ECD6DE"/>
+              <ellipse cx="40" cy="42" rx="22" ry="18" fill="#FFFFFF" stroke="#B198BD" stroke-width="2.5"/>
+              <circle cx="40" cy="29" r="3" fill="#C997A8"/>
+              <circle cx="36.5" cy="31" r="2" fill="#ECD6DE"/>
+              <circle cx="43.5" cy="31" r="2" fill="#ECD6DE"/>
+              <circle cx="31" cy="41" r="2.4" fill="#3F3747"/>
+              <circle cx="31.8" cy="40.2" r="0.8" fill="#FFFFFF"/>
+              <circle cx="49" cy="41" r="2.4" fill="#3F3747"/>
+              <circle cx="49.8" cy="40.2" r="0.8" fill="#FFFFFF"/>
+              <ellipse cx="25" cy="45" rx="3.5" ry="2" fill="#E5CCD4" opacity="0.85"/>
+              <ellipse cx="55" cy="45" rx="3.5" ry="2" fill="#E5CCD4" opacity="0.85"/>
+              <path d="M36 46 Q40 49 40 46 Q40 49 44 46" fill="none" stroke="#C48B9F" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="64" cy="56" r="4.8" fill="#B198BD"/>
+              <circle cx="64" cy="64" r="6.8" fill="#9A86B5"/>
+              <path d="M60 58 L68 58" stroke="#F5EAEE" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-serif-tc text-base sm:text-lg font-bold tracking-wide text-white">
+                🌸 中醫四大基礎學科全庫速查與閃卡網
+              </h1>
+              <span class="text-[10px] bg-white/25 border border-white/35 text-white font-semibold px-2 py-0.5 rounded-full">
+                香港中醫執業試 · 五版全書
+              </span>
+            </div>
+            <p class="text-[11px] text-white/90 mt-0.5 hidden sm:block">
+              《中基》印會河 · 《中診》鄧鐵濤 · 《中藥》凌一揆 · 《方劑》許濟群
+            </p>
+          </div>
+        </div>
+
+        <!-- 中央：單一防放大跨科智能模糊速查欄 -->
+        <div class="relative flex-1 max-w-xl" id="searchWrapper">
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-white/90 text-sm pointer-events-none">🔮</span>
+            <input
+              type="text"
+              id="globalFuzzyInput"
+              autocomplete="off"
+              oninput="handleGlobalFuzzySearch(this.value)"
+              onfocus="handleGlobalFuzzySearch(this.value)"
+              placeholder="跨四科智能速查：藥名、方名、脈象、證型、原文..."
+              class="w-full rounded-2xl bg-white/20 hover:bg-white/25 focus:bg-white focus:text-[#3F3747] placeholder-white/85 focus:placeholder-[#9A86B5] border-white/35 focus:border-[#D6CEE3] focus:outline-none"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearGlobalSearch()"
+              class="hidden absolute right-8 text-[#9A86B5] hover:text-[#3F3747] text-sm font-bold px-1.5 py-1 cursor-pointer"
+              title="清除搜尋"
+            >
+              ✕
+            </button>
+            <kbd class="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 text-[11px] bg-white/20 text-white rounded-md border border-white/25 pointer-events-none">
+              /
+            </kbd>
+          </div>
+
+          <!-- 即時下拉模糊搜尋結果面板 -->
+          <div
+            id="fuzzyDropdown"
+            class="hidden absolute left-0 right-0 mt-2 bg-white text-[#3F3747] rounded-2xl border border-[#D6CEE3] shadow-xl overflow-hidden z-50"
+          >
+            <div class="px-3.5 py-2 bg-[#FAF6F8] border-b border-[#EAE1EB] flex items-center justify-between text-[11px] text-[#70667A]">
+              <span id="fuzzyStatusText">✨ 輸入關鍵字即時跨四科全庫檢索（點擊直達並自動展開詳解）</span>
+              <div class="flex items-center gap-2">
+                <span id="fuzzyMatchCount" class="font-bold text-[#965D71]">0 條</span>
+                <button onclick="closeFuzzyDropdown()" class="text-[#9A86B5] hover:text-[#3F3747] font-bold cursor-pointer">關閉</button>
+              </div>
+            </div>
+            <!-- 快捷熱搜標籤 -->
+            <div class="px-3.5 py-2 bg-white border-b border-[#F5EAEE] flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-[#9A86B5]">🐰 試查：</span>
+              <button onclick="applyQuickTerm('命門')" class="px-2.5 py-0.5 rounded-full bg-[#F5EAEE] text-[#965D71] hover:bg-[#ECD6DE] font-medium cursor-pointer">命門</button>
+              <button onclick="applyQuickTerm('七絕脈')" class="px-2.5 py-0.5 rounded-full bg-[#EFEBF5] text-[#685980] hover:bg-[#DFD6EB] font-medium cursor-pointer">七絕脈</button>
+              <button onclick="applyQuickTerm('十八反')" class="px-2.5 py-0.5 rounded-full bg-[#F5EAEE] text-[#965D71] hover:bg-[#ECD6DE] font-medium cursor-pointer">十八反</button>
+              <button onclick="applyQuickTerm('麻黃')" class="px-2.5 py-0.5 rounded-full bg-[#EFEBF5] text-[#685980] hover:bg-[#DFD6EB] font-medium cursor-pointer">麻黃</button>
+              <button onclick="applyQuickTerm('大承氣湯')" class="px-2.5 py-0.5 rounded-full bg-[#F5EAEE] text-[#965D71] hover:bg-[#ECD6DE] font-medium cursor-pointer">大承氣湯</button>
+              <button onclick="applyQuickTerm('失眠')" class="px-2.5 py-0.5 rounded-full bg-[#EFEBF5] text-[#685980] hover:bg-[#DFD6EB] font-medium cursor-pointer">失眠</button>
+            </div>
+            <div id="fuzzyDropdownList" class="max-h-80 overflow-y-auto divide-y divide-[#F5EAEE]"></div>
+          </div>
+        </div>
+
+        <!-- 右側：挖空背誦遮罩 & 閃卡抽問 -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="clozeToggleBtn"
+            onclick="toggleClozeMode()"
+            class="px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            title="只遮蓋核心關鍵詞，逐個點擊揭曉"
+          >
+            <span>🙈</span>
+            <span id="clozeBtnLabel">挖空背誦遮罩：關</span>
+          </button>
+
+          <button
+            onclick="openFlashcardModal()"
+            class="px-3.5 py-1.5 rounded-2xl bg-white text-[#965D71] hover:bg-[#FAF6F8] text-xs font-extrabold shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🃏</span>
+            <span>閃卡抽問</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LEVEL 2 (Part A): 四大基礎學科分頁標籤 -->
+      <nav id="subjectTabs" class="flex items-center gap-2 pt-2.5 overflow-x-auto pb-0.5"></nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       LEVEL 2 (Part B) & LEVEL 3: 寬敞留白主工作區（分章篩選 + 精煉摘要與折疊詳解卡片）
+       ======================================================================= -->
+  <main class="max-w-7xl w-full mx-auto flex-1 px-4 sm:px-6 py-6">
+    <!-- 學科簡介與章節膠囊列 -->
+    <div class="soft-card rounded-3xl p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[#F2EBF0]">
+        <div>
+          <h2 id="subjectHeaderTitle" class="font-serif-tc text-lg font-bold text-[#685980]">
+            🌸 《中醫基礎理論》· 印會河主編（五版全八章）
+          </h2>
+          <p id="subjectHeaderDesc" class="text-xs text-[#70667A] mt-0.5">
+            每張卡片預設只顯示「核心摘要徽章與 2–3 條精煉要點」，點擊「📖 展開完整教材詳解」可查看原文金句、全譜系藥物/方劑組成、記憶圖解與考場陷阱。
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button
+            id="expandAllBtn"
+            onclick="toggleExpandAllCurrent()"
+            class="px-3 py-1 rounded-full text-xs font-bold border border-[#D6CEE3] bg-[#EFEBF5] text-[#685980] hover:bg-[#E4DCF0] transition cursor-pointer"
+          >
+            📖 展開全部詳解
+          </button>
+          <button
+            id="highYieldFilterBtn"
+            onclick="toggleHighYieldFilter()"
+            class="px-3 py-1 rounded-full text-xs font-bold border border-[#E5CCD4] bg-[#FAF6F8] text-[#70667A] hover:border-[#C48B9F] transition cursor-pointer"
+          >
+            🍓 僅看高頻必考
+          </button>
+          <span id="cardCountBadge" class="text-xs font-extrabold text-[#965D71] bg-[#F5EAEE] px-3 py-1 rounded-full">
+            0 張卡片
+          </span>
+        </div>
+      </div>
+
+      <!-- 橫向章節篩選膠囊列 -->
+      <div id="chapterPills" class="flex items-center gap-2 pt-3 overflow-x-auto pb-1"></div>
+    </div>
+
+    <!-- LEVEL 3: 寬敞兩欄結構化卡片網格（預設精簡快覽 + 按需展開完整詳解） -->
+    <div id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start"></div>
+  </main>
+
+  <!-- =======================================================================
+       🃏 知識點閃卡抽問模式彈窗 (Flashcards Study Modal)
+       ======================================================================= -->
+  <div id="flashcardModal" class="fixed inset-0 z-50 hidden bg-[#3F3747]/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-[#FAF6F8] rounded-3xl border border-[#D6CEE3] max-w-2xl w-full flex flex-col shadow-2xl overflow-hidden max-h-[92vh]">
+      <div class="morandi-header text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🃏</span>
+          <div>
+            <h3 class="font-serif-tc font-bold text-base">✨ 全書知識點閃卡抽問模式</h3>
+            <p class="text-[11px] text-white/90">一題一卡專注記憶 · 未熟卡片自動排隊重抽</p>
+          </div>
+        </div>
+        <button onclick="closeFlashcardModal()" class="text-white/85 hover:text-white text-xl leading-none cursor-pointer">✕</button>
+      </div>
+
+      <div class="px-5 py-3 bg-white border-b border-[#EAE1EB] space-y-2.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <label for="flashcardScopeSelect" class="text-xs font-bold text-[#70667A]">抽問範圍：</label>
+            <select
+              id="flashcardScopeSelect"
+              onchange="initFlashcardDeck()"
+              class="text-xs rounded-xl border border-[#D6CEE3] bg-[#FAF6F8] px-3 py-1.5 font-bold text-[#685980] focus:outline-none"
+            >
+              <option value="all">🌈 全四科全庫隨機抽問</option>
+              <option value="current">📑 淨抽當前學科／章節</option>
+              <option value="zhongji">🌸 《中醫基礎理論》</option>
+              <option value="zhongzhen">🔮 《中醫診斷學》</option>
+              <option value="zhongyao">🌿 《中藥學》</option>
+              <option value="fangji">📜 《方劑學》</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-[#70667A]">已掌握：<strong id="fcMasteredText" class="text-[#965D71]">0</strong> / <strong id="fcTotalText">0</strong></span>
+            <button onclick="initFlashcardDeck()" class="text-xs text-[#685980] underline font-bold cursor-pointer">重新洗牌</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-[#F5EAEE] rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-gradient-to-r from-[#C997A8] to-[#9A86B5] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="flashcardStage" class="p-5 sm:p-6 flex-1 overflow-y-auto flex flex-col justify-center"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 柔和莫蘭迪「幫助記憶視覺插圖（SVG 圖解庫）」
+    // =========================================================================
+    const MEMORY_SVGS = {
+      wuxing: `
+        <svg viewBox="0 0 320 128" class="w-full h-32 rounded-2xl bg-[#FAF6F8] border border-[#EAE1EB] p-1">
+          <defs>
+            <marker id="arrowRose" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#C48B9F"/>
+            </marker>
+            <marker id="arrowLilac" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#9A86B5"/>
+            </marker>
+          </defs>
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#685980">✨ 五行相生（外圈柔粉）與相剋（內星煙紫）八大治法圖解</text>
+          <circle cx="155" cy="34" r="14" fill="#F5EAEE" stroke="#C48B9F" stroke-width="1.6"/>
+          <text x="155" y="38" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#965D71">火·心</text>
+          <circle cx="212" cy="62" r="14" fill="#F8F0E3" stroke="#C9A87C" stroke-width="1.6"/>
+          <text x="212" y="66" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#826238">土·脾</text>
+          <circle cx="190" cy="106" r="14" fill="#EFEBF5" stroke="#9A86B5" stroke-width="1.6"/>
+          <text x="190" y="110" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#685980">金·肺</text>
+          <circle cx="120" cy="106" r="14" fill="#E9EEF5" stroke="#899BB5" stroke-width="1.6"/>
+          <text x="120" y="110" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#4A5B75">水·腎</text>
+          <circle cx="98" cy="62" r="14" fill="#EAF3EE" stroke="#85B09A" stroke-width="1.6"/>
+          <text x="98" y="66" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#466E59">木·肝</text>
+          <path d="M111 53 L140 39" stroke="#C48B9F" stroke-width="1.4" marker-end="url(#arrowRose)"/>
+          <path d="M169 40 L198 54" stroke="#C48B9F" stroke-width="1.4" marker-end="url(#arrowRose)"/>
+          <path d="M207 76 L197 92" stroke="#C48B9F" stroke-width="1.4" marker-end="url(#arrowRose)"/>
+          <path d="M175 106 L136 106" stroke="#C48B9F" stroke-width="1.4" marker-end="url(#arrowRose)"/>
+          <path d="M113 92 L103 76" stroke="#C48B9F" stroke-width="1.4" marker-end="url(#arrowRose)"/>
+          <path d="M133 98 L197 68" stroke="#9A86B5" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrowLilac)"/>
+          <text x="236" y="42" font-size="8.8" fill="#965D71" font-weight="bold">• 滋水涵木：補腎養肝</text>
+          <text x="236" y="59" font-size="8.8" fill="#685980" font-weight="bold">• 益火補土：溫腎暖脾</text>
+          <text x="236" y="76" font-size="8.8" fill="#965D71" font-weight="bold">• 瀉南補北：瀉心滋腎</text>
+          <text x="236" y="93" font-size="8.8" fill="#685980" font-weight="bold">• 佐金平木：清肺抑肝</text>
+          <text x="236" y="110" font-size="8.8" fill="#826238" font-weight="bold">• 培土生金 / 培土制水</text>
+        </svg>
+      `,
+      zangfu: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-2xl bg-[#FAF6F8] border border-[#EAE1EB] p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#965D71">🌸 五臟化五液 & 《難經》消化道「七沖門」順序記憶</text>
+          <rect x="12" y="25" width="54" height="33" rx="8" fill="#F5EAEE" stroke="#E5CCD4"/>
+          <text x="39" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#965D71">心 → 汗</text>
+          <text x="39" y="51" text-anchor="middle" font-size="8.2" fill="#70667A">汗血同源</text>
+          <rect x="72" y="25" width="54" height="33" rx="8" fill="#EFEBF5" stroke="#D6CEE3"/>
+          <text x="99" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#685980">肺 → 涕</text>
+          <text x="99" y="51" text-anchor="middle" font-size="8.2" fill="#70667A">開竅於鼻</text>
+          <rect x="132" y="25" width="54" height="33" rx="8" fill="#EAF3EE" stroke="#C3DDD0"/>
+          <text x="159" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#466E59">肝 → 淚</text>
+          <text x="159" y="51" text-anchor="middle" font-size="8.2" fill="#70667A">開竅於目</text>
+          <rect x="192" y="25" width="56" height="33" rx="8" fill="#F8F0E3" stroke="#E5D3B3"/>
+          <text x="220" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#826238">脾 → 涎</text>
+          <text x="220" y="51" text-anchor="middle" font-size="8.2" fill="#70667A">清稀口水</text>
+          <rect x="254" y="25" width="56" height="33" rx="8" fill="#E9EEF5" stroke="#C7D3E3"/>
+          <text x="282" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#4A5B75">腎 → 唾</text>
+          <text x="282" y="51" text-anchor="middle" font-size="8.2" fill="#70667A">稠厚養精</text>
+          <rect x="12" y="66" width="298" height="38" rx="10" fill="#FFFFFF" stroke="#D6CEE3"/>
+          <text x="20" y="81" font-size="9.5" font-weight="bold" fill="#685980">🚪 七沖門：</text>
+          <text x="76" y="81" font-size="9.5" fill="#3F3747">唇(飛) → 齒(戶) → 會厭(吸) → 胃上(賁) → 胃下(幽)</text>
+          <text x="76" y="97" font-size="9.5" font-weight="bold" fill="#965D71">→ 大小腸交界(闌門・遮攔精微) → 肛門(魄門)</text>
+        </svg>
+      `,
+      jingluo: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-2xl bg-[#FAF6F8] border border-[#EAE1EB] p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#685980">🪄 頭痛分經「引經報使藥」頭部定位記憶圖</text>
+          <circle cx="72" cy="64" r="33" fill="#FFFFFF" stroke="#B198BD" stroke-width="1.8"/>
+          <circle cx="72" cy="31" r="4.5" fill="#C48B9F"/>
+          <text x="72" y="24" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#965D71">厥陰(巔頂)</text>
+          <circle cx="42" cy="54" r="4.5" fill="#C9A87C"/>
+          <text x="24" y="47" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#826238">陽明(前額)</text>
+          <circle cx="72" cy="62" r="4.5" fill="#9A86B5"/>
+          <text x="72" y="76" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#685980">少陽(兩側)</text>
+          <circle cx="102" cy="74" r="4.5" fill="#899BB5"/>
+          <text x="108" y="92" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#4A5B75">太陽(後項)</text>
+          <rect x="136" y="25" width="174" height="78" rx="10" fill="#FFFFFF" stroke="#E5CCD4"/>
+          <text x="146" y="41" font-size="10" font-weight="bold" fill="#965D71">• 巔頂痛（足厥陰）：藁本、吳茱萸</text>
+          <text x="146" y="58" font-size="10" font-weight="bold" fill="#826238">• 前額眉棱骨（陽明）：白芷、葛根</text>
+          <text x="146" y="75" font-size="10" font-weight="bold" fill="#685980">• 兩側太陽穴（少陽）：柴胡、川芎</text>
+          <text x="146" y="92" font-size="10" font-weight="bold" fill="#4A5B75">• 後尾枕連頸（太陽）：羌活、蔓荊子</text>
+        </svg>
+      `,
+      pulse: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-2xl bg-[#FAF6F8] border border-[#EAE1EB] p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#685980">🔮 二十八脈相似脈指感波形圖（芤vs革 & 結代促）</text>
+          <rect x="12" y="24" width="144" height="80" rx="10" fill="#FFFFFF" stroke="#E5CCD4"/>
+          <text x="20" y="39" font-size="10" font-weight="bold" fill="#965D71">🧅 芤脈（如按蔥管）</text>
+          <text x="20" y="53" font-size="9" fill="#70667A">浮大中空・脈管柔軟（失血傷陰）</text>
+          <line x1="20" y1="62" x2="146" y2="62" stroke="#E5CCD4" stroke-dasharray="2,2"/>
+          <text x="20" y="77" font-size="10" font-weight="bold" fill="#685980">🥁 革脈（如按鼓皮）</text>
+          <text x="20" y="91" font-size="9" fill="#70667A">弦急中空・外堅內空（亡血失精）</text>
+          <rect x="164" y="24" width="146" height="80" rx="10" fill="#FFFFFF" stroke="#D6CEE3"/>
+          <text x="172" y="39" font-size="9.5" font-weight="bold" fill="#965D71">⚡ 促脈：數而時一止（無定數）</text>
+          <path d="M172 47 L178 41 L182 47 L188 41 L192 47 L206 47 L212 41 L216 47" fill="none" stroke="#C48B9F" stroke-width="1.6"/>
+          <text x="172" y="63" font-size="9.5" font-weight="bold" fill="#685980">❄️ 結脈：緩而時一止（無定數）</text>
+          <path d="M172 71 L180 65 L186 71 L206 71 L214 65 L220 71" fill="none" stroke="#9A86B5" stroke-width="1.6"/>
+          <text x="172" y="88" font-size="9.5" font-weight="bold" fill="#826238">⏱️ 代脈：止有定數・良久方來</text>
+          <path d="M172 96 L178 90 L184 96 L190 90 L196 96 L216 96 L222 90 L228 96" fill="none" stroke="#C9A87C" stroke-width="1.6"/>
+        </svg>
+      `,
+      decoction: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-2xl bg-[#FAF6F8] border border-[#EAE1EB] p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#965D71">🌿 中藥煎煮先後順序「魔法藥煲」記憶圖</text>
+          <ellipse cx="64" cy="72" rx="34" ry="22" fill="#B198BD"/>
+          <rect x="42" y="46" width="44" height="12" rx="6" fill="#9A86B5"/>
+          <path d="M96 64 Q112 64 108 76 Q104 82 94 78" fill="none" stroke="#85749E" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 38 Q48 28 54 22" fill="none" stroke="#C997A8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M66 36 Q62 26 68 20" fill="none" stroke="#C997A8" stroke-width="2" stroke-linecap="round"/>
+          <text x="64" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">先武後文</text>
+          <rect x="122" y="24" width="90" height="38" rx="8" fill="#FFFFFF" stroke="#E5CCD4"/>
+          <text x="128" y="38" font-size="9.5" font-weight="bold" fill="#965D71">1️⃣ 先煎（石殼毒）</text>
+          <text x="128" y="52" font-size="8.5" fill="#70667A">石膏、龜鱉、附子</text>
+          <rect x="218" y="24" width="92" height="38" rx="8" fill="#FFFFFF" stroke="#D6CEE3"/>
+          <text x="224" y="38" font-size="9.5" font-weight="bold" fill="#685980">2️⃣ 後下（芳香易揮）</text>
+          <text x="224" y="52" font-size="8.5" fill="#70667A">薄荷、砂仁、鉤藤、大黃</text>
+          <rect x="122" y="68" width="90" height="38" rx="8" fill="#FFFFFF" stroke="#D6CEE3"/>
+          <text x="128" y="82" font-size="9.5" font-weight="bold" fill="#685980">3️⃣ 包煎（粉子毛）</text>
+          <text x="128" y="96" font-size="8.5" fill="#70667A">滑石、車前子、旋覆花</text>
+          <rect x="218" y="68" width="92" height="38" rx="8" fill="#FFFFFF" stroke="#E5CCD4"/>
+          <text x="224" y="82" font-size="9.5" font-weight="bold" fill="#965D71">4️⃣ 烊化（膠質粘）</text>
+          <text x="224" y="96" font-size="8.5" fill="#70667A">阿膠、鹿角膠、龜板膠</text>
+        </svg>
+      `,
+      junchen: `
+        <svg viewBox="0 0 320 112" class="w-full h-28 rounded-2xl bg-[#FAF6F8] border border-[#EAE1EB] p-1">
+          <text x="12" y="17" font-size="10" font-weight="bold" fill="#685980">📜 《方劑學》組方原則「君・臣・佐・使」角色分工圖</text>
+          <rect x="12" y="24" width="70" height="80" rx="10" fill="#F5EAEE" stroke="#C48B9F" stroke-width="1.4"/>
+          <text x="47" y="40" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#965D71">👑 君藥</text>
+          <text x="47" y="56" text-anchor="middle" font-size="8.8" fill="#3F3747">針對主病主證</text>
+          <text x="47" y="71" text-anchor="middle" font-size="8.8" fill="#3F3747">起主要治療作用</text>
+          <text x="47" y="92" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#965D71">方中不可或缺</text>
+          <rect x="88" y="24" width="70" height="80" rx="10" fill="#EFEBF5" stroke="#9A86B5" stroke-width="1.4"/>
+          <text x="123" y="40" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#685980">🛡️ 臣藥</text>
+          <text x="123" y="56" text-anchor="middle" font-size="8.8" fill="#3F3747">① 輔助君藥增效</text>
+          <text x="123" y="71" text-anchor="middle" font-size="8.8" fill="#3F3747">② 針對兼病兼證</text>
+          <text x="123" y="92" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#685980">藥力較君藥次</text>
+          <rect x="164" y="24" width="72" height="80" rx="10" fill="#F8F0E3" stroke="#C9A87C" stroke-width="1.4"/>
+          <text x="200" y="40" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#826238">⚖️ 佐藥三義</text>
+          <text x="200" y="55" text-anchor="middle" font-size="8.3" fill="#3F3747">① 佐助（配合君臣）</text>
+          <text x="200" y="69" text-anchor="middle" font-size="8.3" fill="#3F3747">② 佐制（減毒制峻）</text>
+          <text x="200" y="83" text-anchor="middle" font-size="8.3" fill="#3F3747">③ 反佐（防格拒）</text>
+          <text x="200" y="97" text-anchor="middle" font-size="8" font-weight="bold" fill="#826238">如左金丸吳茱萸</text>
+          <rect x="242" y="24" width="68" height="80" rx="10" fill="#EAF3EE" stroke="#85B09A" stroke-width="1.4"/>
+          <text x="276" y="40" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#466E59">🧭 使藥二義</text>
+          <text x="276" y="56" text-anchor="middle" font-size="8.8" fill="#3F3747">① 引經報使</text>
+          <text x="276" y="71" text-anchor="middle" font-size="8.8" fill="#3F3747">② 調和諸藥</text>
+          <text x="276" y="92" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#466E59">如桔梗、甘草</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. 四大基礎學科與章節結構
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'zhongji', name: '《中醫基礎理論》', shortName: '🌸 中醫基礎理論', fullTitle: '🌸 《中醫基礎理論》· 印會河主編（五版全八章）', icon: '🌸' },
+      { id: 'zhongzhen', name: '《中醫診斷學》', shortName: '🔮 中醫診斷學', fullTitle: '🔮 《中醫診斷學》· 鄧鐵濤主編（五版全系統）', icon: '🔮' },
+      { id: 'zhongyao', name: '《中藥學》', shortName: '🌿 中藥學', fullTitle: '🌿 《中藥學》· 凌一揆主編（五版總論＋二十大類）', icon: '🌿' },
+      { id: 'fangji', name: '《方劑學》', shortName: '📜 方劑學', fullTitle: '📜 《方劑學》· 許濟群主編（五版總論＋二十一大類）', icon: '📜' }
+    ];
+
+    const CHAPTERS_BY_SUBJECT = {
+      zhongji: [
+        { id: 'all', label: '✨ 全部' },
+        { id: 'zj-1', label: '1. 緒論與整體辨證' },
+        { id: 'zj-2', label: '2. 陰陽與五行學說' },
+        { id: 'zj-3', label: '3. 藏象五臟六腑奇恆' },
+        { id: 'zj-4', label: '4. 氣血津液學說' },
+        { id: 'zj-5', label: '5. 經絡學說' },
+        { id: 'zj-6', label: '6. 病因與發病' },
+        { id: 'zj-7', label: '7. 病機與防治原則' }
+      ],
+      zhongzhen: [
+        { id: 'all', label: '✨ 全部' },
+        { id: 'zz-1', label: '1. 望診神色形官指紋' },
+        { id: 'zz-2', label: '2. 舌診全解（質與苔）' },
+        { id: 'zz-3', label: '3. 聞診與問診十問歌' },
+        { id: 'zz-4', label: '4. 切診28脈與按診' },
+        { id: 'zz-5', label: '5. 八綱與氣血病因辨證' },
+        { id: 'zz-6', label: '6. 臟腑及兼證辨證' },
+        { id: 'zz-7', label: '7. 六經衛氣營血三焦' }
+      ],
+      zhongyao: [
+        { id: 'all', label: '✨ 全部' },
+        { id: 'zy-0', label: '總論：炮製配伍禁忌煎法' },
+        { id: 'zy-1', label: '1. 解表藥（辛溫/辛涼）' },
+        { id: 'zy-2', label: '2. 清熱藥（五小類全）' },
+        { id: 'zy-3', label: '3. 瀉下・祛風濕・祛濕藥' },
+        { id: 'zy-4', label: '4. 溫里・理氣・消食驅蟲' },
+        { id: 'zy-5', label: '5. 止血・活血祛瘀藥' },
+        { id: 'zy-6', label: '6. 化痰止咳・安神息風開竅' },
+        { id: 'zy-7', label: '7. 補虛・收澀・湧吐外用' }
+      ],
+      fangji: [
+        { id: 'all', label: '✨ 全部' },
+        { id: 'fj-0', label: '總論：八法君臣佐使變化' },
+        { id: 'fj-1', label: '1. 解表・瀉下・和解劑' },
+        { id: 'fj-2', label: '2. 清熱・祛暑劑' },
+        { id: 'fj-3', label: '3. 溫里・表里雙解劑' },
+        { id: 'fj-4', label: '4. 補益・安神・開竅・固澀' },
+        { id: 'fj-5', label: '5. 理氣・理血・治風・治燥' },
+        { id: 'fj-6', label: '6. 祛濕・祛痰・消導驅蟲癰瘍' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. 四大基礎全書全庫資料（層次化結構：精煉摘要快覽 + 可折疊完整教材詳解）
+    //    使用 {{關鍵詞}} 標記，支援一鍵挖空背誦遮罩與閃卡抽問
+    // =========================================================================
+    const KNOWLEDGE_BASE = [
+      // ==================== 一、《中醫基礎理論》（印會河五版） ====================
+      {
+        id: 'zj-101',
+        subject: 'zhongji',
+        chapter: 'zj-1',
+        section: '第一章 緒論',
+        title: '四大經典、金元四大家與「同病異治 / 異病同治」',
+        highYield: true,
+        svgKey: null,
+        badges: ['經典奠基', '金元四大家', '整體觀念', '辨證論治'],
+        summaryPoints: [
+          '金元四大家：劉完素（{{寒涼派}}）、張從正（{{攻下派}}）、李杲（{{補土派}}）、朱丹溪（{{養陰派}}）。',
+          '晝夜病情變化：《靈樞》「夫百病者，多以{{旦慧、晝安、夕加、夜甚}}」。',
+          '辨證論治實質：「{{證同治亦同，證異治亦異}}」（如久痢脫肛、子宮下垂皆屬{{中氣下陷證}}，同用補中益氣湯）。'
+        ],
+        details: [
+          {
+            title: '📜 四大經典與歷代名家學派',
+            body: '• 《黃帝內經》（《素問》《靈樞》）：現存最早醫學典籍，奠定中醫理論體系基礎。\n• 《難經》（秦越人）：補充《內經》，提出{{命門}}、三焦、奇經八脈及{{獨取寸口}}脈法。\n• 《傷寒雜病論》（東漢·張仲景）：確立{{辨證論治}}原則，將理法方藥融為一體。\n• 《神農本草經》：載藥{{365種}}，分上、中、下三品，提出{{七情和合}}與四氣五味。\n• 金元四大家：劉完素（河間·寒涼派，倡「六氣皆從火化」）；張從正（子和·攻下派，善用{{汗、吐、下}}三法）；李杲（東垣·補土派，《脾胃論》「內傷脾胃，百病由生」）；朱丹溪（震亨·養陰派，倡「相火論」、「陽常有餘，陰常不足」）。\n• 明清創新：明·吳又可《溫疫論》立「{{疠氣}}」說（邪從口鼻而入）；清·葉天士立「{{衛氣營血辨證}}」；清·吳鞠通立「{{三焦辨證}}」；清·王清任《醫林改錯》發展瘀血理論。'
+          },
+          {
+            title: '🌐 整體觀念與辨證論治核心邏輯',
+            body: '• 人體有機整體：以{{五臟}}為中心，通過{{經絡}}系統聯絡全身，體現「五臟一體觀」與「形神合一」。\n• 人與自然統一：四時脈象「春弦、夏洪、秋毛、冬石」；晝夜晨昏（早晨陽氣生則慧，日中陽氣隆則安，黃昏陽氣衰則加，半夜陽氣入內臟則甚）。\n• 病、症、證區別：「證」是疾病過程中某一階段的病理概括（含病位、病因、病性、邪正關係）。同病異治（如風寒感冒用麻黃湯、風熱感冒用銀翹散）與異病同治（不同病出現相同病機則同治）。'
+          }
+        ],
+        oneLiner: '口訣：「劉寒張攻李補土，朱氏養陰相火論」；宋·陳無擇《三因極一病證方論》提出三因學說。',
+        examTrap: '《脈經》（晉·王叔和）為最早脈學專著；《諸病源候論》（隋·巢元方）為第一部病因病機證候學專著。'
+      },
+      {
+        id: 'zj-201',
+        subject: 'zhongji',
+        chapter: 'zj-2',
+        section: '第二章 陰陽與五行學說',
+        title: '陰陽四大基本內容、病機治則及五行生克乘侮八大治法',
+        highYield: true,
+        svgKey: 'wuxing',
+        badges: ['對立互根消長轉化', '壯水之主/益火之源', '滋水涵木/益火補土', '瀉南補北/佐金平木'],
+        summaryPoints: [
+          '陰虛（虛熱）：王冰注「{{壯水之主，以制陽光}}」（《內經》{{陽病治陰}}）；陽虛（虛寒）：「{{益火之源，以消陰翳}}」（{{陰病治陽}}）。',
+          '相生治則「{{虛則補其母，實則瀉其子}}」：{{滋水涵木}}、{{益火補土}}（溫腎陽補脾陽）、{{培土生金}}、{{金水相生}}。',
+          '相克治則「{{抑強扶弱}}」：{{抑木扶土}}、{{培土制水}}、{{佐金平木}}（清肺平肝）、{{瀉南補北}}（瀉心火滋腎水）。'
+        ],
+        details: [
+          {
+            title: '☯️ 陰陽四大基本關係與經典原文',
+            body: '• ①{{對立制約}}：「動極者鎮之以靜，陰亢者勝之以陽」。\n• ②{{互根互用}}：「陰在內，陽之守也；陽在外，陰之使也」、「無陽則陰無以生，無陰則陽無以化」。張景岳：「善補陽者，必於{{陰中求陽}}；善補陰者，必於{{陽中求陰}}。」\n• ③{{消長平衡}}：陰消陽長、陽消陰長，維持動態平衡。\n• ④{{相互轉化}}：「重陰必陽，重陽必陰」、「寒極生熱，熱極生寒」。'
+          },
+          {
+            title: '✨ 五行歸類表與病理傳變輕重規律',
+            body: '• 五音：角(木)徵(火)宮(土)商(金)羽(水)；五化：生(木)長(火)化(土)收(金)藏(水)；五變動：握(肝)憂(心)噦(脾)咳(肺)栗(腎)。\n• 病理傳變輕重：相生傳變中，{{母病及子}}（如水不涵木）病輕；{{子病犯母}}（子盜母氣）病重。相克傳變中，{{相乘}}（過度克制，賊邪）病重；{{相侮}}（反向克制，微邪）病輕。'
+          }
+        ],
+        oneLiner: '五版教材特別強調：「益火補土法」喺臨床係指補「腎陽（命門之火）」溫脾陽（如四神丸），唔係補心火！',
+        examTrap: '「陰在內，陽之守也；陽在外，陰之使也」體現陰陽【互根互用】，考試常設陷阱誤作對立制約。'
+      },
+      {
+        id: 'zj-301',
+        subject: 'zhongji',
+        chapter: 'zj-3',
+        section: '第三章 藏象（五臟・六腑・奇恆之腑）',
+        title: '五臟核心功能與五液五華、命門四說、七沖門及臟腑關係',
+        highYield: true,
+        svgKey: 'zangfu',
+        badges: ['五臟滿而不實', '五液汗涕淚涎唾', '命門四說', '《難經》七沖門', '三焦如霧如漚如瀆'],
+        summaryPoints: [
+          '五臟「{{藏精氣而不瀉，故滿而不能實}}」；六腑「{{傳化物而不藏，故實而不能滿}}」，以降為順、以通為用。',
+          '五臟化五液：心為{{汗}}（汗血同源）、肺為{{涕}}、肝為{{淚}}、脾為{{涎}}（清稀）、腎為{{唾}}（稠厚）。',
+          '命門四說：《難經》{{右腎為命門}}；張景岳{{兩腎俱稱命門}}；趙獻可{{兩腎之間真火}}；孫一奎{{腎間動氣（非水非火）}}。'
+        ],
+        details: [
+          {
+            title: '🫀 五臟生理功能與系統聯繫全表',
+            body: '• {{心}}（君主之官）：主血脈（前提：心氣充沛、血液充盈、脈道通利）、主神志（「所以任物者謂之心」）。在志為喜，在液為汗，合脈其華在{{面}}，開竅於{{舌}}。心包絡代心受邪。\n• {{肺}}（相傅之官、華蓋、嬌臟）：主氣司呼吸、主宣發肅降、通調水道（「{{水之上源}}」）、朝百脈主治節（呼吸、氣機、行血、津液）。在志為憂，在液為涕，合皮其華在{{毛}}，開竅於{{鼻}}（汗孔稱「氣門」）。\n• {{脾}}（後天之本、倉廩之官）：主運化（水谷與水液，「脾為生痰之源」）、主{{升清}}、主{{統血}}。在志為思，在液為涎，合肌肉主四肢，其華在{{唇}}，開竅於{{口}}。\n• {{肝}}（將軍之官、罷極之本）：主疏泄（調暢氣機、促進脾胃運化及膽汁排泄、調暢情志）、主藏血（「人臥血歸於肝」）、肝藏魂。在志為怒，在液為淚，合筋其華在{{爪}}，開竅於{{目}}。\n• {{腎}}（先天之本、作強之官）：藏精主生長發育生殖（「{{天癸}}」為促進性腺發育成熟物質）、主水（「腎者，胃之關也」）、主納氣（「{{肺為氣之主，腎為氣之根}}」）。在志為恐，在液為唾，主骨生髓（「腦為髓之海」、「齒為骨之余」），其華在{{髮}}，開竅於{{耳及二陰}}。'
+          },
+          {
+            title: '🚪 六腑七沖門、三焦、奇恆之腑與臟腑關係',
+            body: '• 《難經》七沖門：唇為{{飛門}} → 齒為{{戶門}} → 會厭為{{吸門}} → 胃上口為{{賁門}} → 胃下口為{{幽門}} → 大腸小腸會為{{闌門}} → 肛門為{{魄門}}。\n• 六腑要點：膽（中正之官，主決斷，亦屬奇恆之腑）；小腸（受盛化物、{{泌別清濁}}，「小腸主液」）；大腸（傳導糟粕，「大腸主津」）；三焦（決瀆之官，原氣之別使，《靈樞》「{{上焦如霧、中焦如漚、下焦如瀆}}」）。\n• 奇恆之腑（腦、髓、骨、脈、膽、女子胞）：形態似腑、功能似臟。女子胞生理與{{腎中精氣（天癸）}}、{{沖任二脈}}及{{心、肝、脾}}相關。\n• 重要臟腑關係：心腎相交（水火既濟）；肝腎「{{精血同源（乙癸同源）}}」；肝肺氣機「{{肝升肺降}}」；脾胃「{{脾宜升則健，胃宜降則和}}」。'
+          }
+        ],
+        oneLiner: '小腸主液、大腸主津，所以水瀉時用「利小便即所以實大便」（五苓散）；清稀口水「涎」屬脾，稠厚口水「唾」屬腎！',
+        examTrap: '五臟藏神分工：心藏【神】、肺藏【魄】、肝藏【魂】、脾藏【意】、腎藏【志】。大小腸交界處係【闌門】，肛門係【魄門】。'
+      },
+      {
+        id: 'zj-401',
+        subject: 'zhongji',
+        chapter: 'zj-4',
+        section: '第四章 氣・血・津液學說',
+        title: '氣的五大功能、元宗營衛四氣及「氣為血帥・津血同源」',
+        highYield: true,
+        svgKey: null,
+        badges: ['元宗營衛四氣', '虛里診宗氣', '氣為血之帥', '血為氣之母', '奪血者無汗'],
+        summaryPoints: [
+          '宗氣積於胸中（{{膻中/氣海}}），走息道行呼吸、貫心脈行氣血（診左乳下「{{虛里}}」）。',
+          '「{{氣為血之帥}}」（生血、行血、攝血）；「{{血為氣之母}}」（載氣、養氣，大出血致{{氣隨血脫}}）。',
+          '津血同源：《靈樞》「{{奪血者無汗，奪汗者無血}}」，《傷寒論》「{{衄家不可發汗}}」。'
+        ],
+        details: [
+          {
+            title: '💨 氣的五大功能與「元・宗・營・衛」四氣對比',
+            body: '• 五大功能：①{{推動作用}}（生長發育、臟腑活動、血行、津液輸布）；②{{溫煦作用}}（維持體溫、溫養臟腑）；③{{防禦作用}}（護衛肌表、抗禦外邪）；④{{固攝作用}}（固攝血、汗、尿、唾、精液及內臟位置）；⑤{{氣化作用}}（精氣血津液相互轉化及汗尿排泄）。\n• {{元氣}}：根於腎，賴後天水谷培育，通過{{三焦}}流行全身（「三焦者，原氣之別使也」）。\n• {{宗氣}}：肺吸入清氣＋脾胃水谷精氣結合而成，積於胸中氣海。\n• {{營氣}}：行於脈中，屬陰，化生血液、營養全身。\n• {{衛氣}}：行於脈外，屬陽，性「{{慓疾滑利}}」，護衛肌表、溫養臟腑、司腠理開合（晝行於陽二十五度，夜行於陰二十五度）。'
+          },
+          {
+            title: '💧 津與液的區別及氣血津液病理聯繫',
+            body: '• 津 vs 液：清稀、流動性大、布散於體表皮膚肌肉孔竅起滋潤作用者為「{{津}}」；稠厚、流動性小、灌注於骨節臟腑腦髓起濡養作用者為「{{液}}」。\n• 津能載氣：大汗、大吐、大瀉導致津液大量流失時，氣無所依附而隨津外脫（「{{吐下之余，定無完氣}}」）。'
+          }
+        ],
+        oneLiner: '血同汗共用一個水庫（「津血同源」），流血過多禁發汗，大汗脫水禁破血；大出血搶救要「益氣固脫」（獨參湯）！',
+        examTrap: '【氣滯】為局部氣機阻滯；【氣逆】多見於肺、胃、肝（肺胃宜降反升，肝氣升發太過）；【氣陷】多見於脾氣虛不能升清。'
+      },
+      {
+        id: 'zj-501',
+        subject: 'zhongji',
+        chapter: 'zj-5',
+        section: '第五章 經絡學說',
+        title: '十二經脈走向交接流注、奇經八脈、十二經別與引經藥',
+        highYield: true,
+        svgKey: 'jingluo',
+        badges: ['十二經脈流注', '一源三歧', '十二經別離合出入', '十五別絡', '頭痛引經藥'],
+        summaryPoints: [
+          '走向：「手之三陰，{{從臟走手}}；手之三陽，{{從手走頭}}；足之三陽，{{從頭走足}}；足之三陰，{{從足走腹}}。」',
+          '奇經八脈：督脈「{{陽脈之海}}」、任脈「{{陰脈之海}}」、沖脈「{{十二經脈之海/血海}}」（三脈{{一源三歧}}，同起於胞中）。',
+          '頭痛引經：太陽（後項）{{羌活}}；陽明（前額）{{白芷}}；少陽（兩側）{{柴胡}}；厥陰（巔頂）{{藁本、吳茱萸}}。'
+        ],
+        details: [
+          {
+            title: '🧭 十二經脈交接規律、分布特例與流注次序',
+            body: '• 交接規律：①相表里陰陽經在{{四肢末端}}交接；②同名手足陽經在{{頭面部}}交接；③手足陰經在{{胸部}}交接（足太陰脾交手少陰心於{{心中}}、足少陰腎交手厥陰心包於{{胸中}}、足厥陰肝交手太陰肺於{{肺中}}）。\n• 分布特例：下肢內踝上八寸以下，{{足厥陰肝經在前緣、足太陰脾經在中線}}；內踝上八寸交叉後，{{脾經在前緣、肝經在中線}}。腹面經脈自內向外：腎經(0.5寸)→胃經(2寸)→脾經(4寸)→肝經。\n• 流注次序（起於中焦肺經）：肺→大腸→胃→脾→心→小腸→膀胱→腎→心包→三焦→膽→肝→復注於肺。'
+          },
+          {
+            title: '🌀 十二經別、十五別絡、十二經筋與皮部',
+            body: '• {{十二經別}}：循行特點「{{離、合、出、入}}」六合，使六條陰經經別合入陽經經別而上達頭面。\n• {{十五別絡}}：十二經脈別絡 + 任脈別絡（{{鳩尾}}） + 督脈別絡（{{長強}}） + 脾之大絡（{{大包}}）。\n• {{十二經筋}}：循行均從四肢末端走向頭身（向心性），不入內臟，結聚於關節骨骼；{{十二皮部}}為經脈功能反映於體表的部位。'
+          }
+        ],
+        oneLiner: '陰經正經本來唔上頭面，全靠「十二經別（離、合、出、入）」合入陽經，所以肝火、心火先衝得上頭面同舌尖！',
+        examTrap: '下肢內踝上八寸以下，【肝經在前、脾經在中】；過內踝上八寸交叉後才變為脾經在前、肝經在中。'
+      },
+      {
+        id: 'zj-601',
+        subject: 'zhongji',
+        chapter: 'zj-6',
+        section: '第六章 病因與發病',
+        title: '六淫疠氣、七情氣機、痰飲瘀血與發病基本原理',
+        highYield: true,
+        svgKey: null,
+        badges: ['六淫性質', '暑無內暑', '七情氣機', '瘀血刺定拒夜', '正氣存內邪不可干'],
+        summaryPoints: [
+          '六淫：風為{{百病之長}}；寒性{{凝滯收引}}；暑為純外邪（{{無內暑}}）、升散多挾濕；濕重濁粘滯困脾；燥易傷肺；火易{{生風動血}}。',
+          '七情氣機：「{{怒則氣上}}，{{喜則氣緩}}，{{悲則氣消}}，{{恐則氣下}}，{{驚則氣亂}}，{{思則氣結}}。」',
+          '瘀血疼痛特點：{{刺痛、痛處固定不移、拒按、夜間痛甚}}；出血紫暗夾血塊；舌紫暗瘀斑脈細澀。'
+        ],
+        details: [
+          {
+            title: '🌪️ 六淫各自致病特點與疠氣',
+            body: '• 風邪（陽邪）：輕揚開泄、易襲陽位、善行而數變（游走痛、風疹塊）、主動（眩暈抽搐）。\n• 寒邪（陰邪）：易傷陽氣、凝滯阻痛、收引拘急無汗。\n• 暑邪（陽邪）：炎熱、升散耗氣傷津（突然昏倒）、多挾濕。\n• 濕邪（陰邪）：重濁（頭重如裹）、粘滯（纏綿難愈）、趨下（下肢水腫）、阻遏氣機困脾。\n• 燥邪（陽邪）：乾澀傷津、易傷肺（分溫燥與涼燥）。\n• 火邪（陽邪）：炎上、傷津耗氣（「壯火食氣」）、生風動血、易致瘡癰（肉腐成膿）。\n• 疠氣（疫氣）：傳染性強、易於流行、發病急驟危重、一氣一病症狀相似（吳又可《溫疫論》）。'
+          },
+          {
+            title: '💔 五勞所傷、痰飲四飲與發病類型',
+            body: '• 五勞所傷：《素問》「{{久視傷血}}，{{久臥傷氣}}，{{久坐傷肉}}，{{久立傷骨}}，{{久行傷筋}}」。\n• 痰飲四飲：痰飲（腸胃）、懸飲（脅下）、溢飲（四肢）、支飲（胸肺）；致病特點「{{百病多由痰作祟}}」。\n• 發病原理：{{正氣不足}}是疾病發生的內在根據（「正氣存內，邪不可干」、「邪之所湊，其氣必虛」）；邪氣是重要條件。'
+          }
+        ],
+        oneLiner: '瘀血疼痛四個字：「刺、定、拒、夜」（刺痛、固定不移、拒按、夜晚痛甚）；六淫中唯獨「暑邪」純屬外邪無內暑！',
+        examTrap: '飲食偏嗜致病：《素問》「多食咸則脈凝泣而變色；多食苦則皮槁而毛拔；多食辛則筋急而爪枯；多食酸則肉胝䐢而唇揭；多食甘則骨痛而髮落。」'
+      },
+      {
+        id: 'zj-701',
+        subject: 'zhongji',
+        chapter: 'zj-7',
+        section: '第七章 病機 & 第八章 防治原則',
+        title: '虛實真假、陰陽格拒亡失、內生五邪與「正治反治」治則',
+        highYield: true,
+        svgKey: null,
+        badges: ['大實有羸狀', '至虛有盛候', '陰盛格陽/陽盛格陰', '塞因塞用/通因通用', '三因制宜'],
+        summaryPoints: [
+          '虛實真假：「{{大實有羸狀}}」為{{真實假虛}}；「{{至虛有盛候}}」為{{真虛假實}}。',
+          '陰陽格拒：{{陰盛格陽}}（真寒假熱，戴陽證）；{{陽盛格陰}}（真熱假寒，「熱深厥亦深」）。',
+          '反治四法：①{{熱因熱用}}；②{{寒因寒用}}；③{{塞因塞用}}（以補開塞，治脾虛腹脹）；④{{通因通用}}（以通治通，治食積瀉、熱結旁流、瘀血崩漏）。'
+        ],
+        details: [
+          {
+            title: '🔥 內生五邪與肝風內動四證',
+            body: '• 肝風內動四證：①{{肝陽化風}}（肝腎陰虛、肝陽上亢）；②{{熱極生風}}（高熱神昏抽搐角弓反張）；③{{陰虛風動}}（溫病後期手足蠕動瘛瘲、舌絳少苔）；④{{血虛生風}}（肢體麻木震顫、面色淡白）。\n• 寒從中生（脾腎陽虛）；濕濁內生（脾失健運）；津傷化燥；火熱內生（少火生氣、壯火食氣）。'
+          },
+          {
+            title: '🛡️ 治未病、標本緩急、扶正祛邪與三因制宜',
+            body: '• 治未病：未病先防＋{{既病防變}}（《難經》「{{見肝之病，知肝當傳之與脾，故先實其脾氣}}」）。\n• 標本緩急：急則治其標（大出血、高熱抽搐、二便不通）、緩則治其本、標本兼治。\n• 扶正祛邪：總原則「{{扶正不留邪，祛邪不傷正}}」。\n• 三因制宜：「{{用寒遠寒，用涼遠涼，用溫遠溫，用熱遠熱}}」；「{{西北之氣，散而寒之；東南之氣，收而溫之}}」。'
+          }
+        ],
+        oneLiner: '熱結旁流（腸道燥屎塞住，只滲出臭水肚瀉）本質係燥屎阻塞（實），用大承氣湯瀉下燥屎就止瀉，就係「通因通用」！',
+        examTrap: '【五志化火】與【六氣化火】均屬實火（壯火食氣）；【陰虛火旺】屬虛火，切勿混為一談。'
+      },
+
+      // ==================== 二、《中醫診斷學》（鄧鐵濤五版） ====================
+      {
+        id: 'zz-101',
+        subject: 'zhongzhen',
+        chapter: 'zz-1',
+        section: '望診（神、色、形、五官、指紋）',
+        title: '得神失神假神、五色主病、病色交錯、五輪與小兒三關指紋',
+        highYield: true,
+        svgKey: null,
+        badges: ['假神殘燈復明', '五色主病', '病色交錯順逆', '目部五輪', '小兒指紋三關'],
+        summaryPoints: [
+          '假神：久病失神突然精神轉佳、面色「{{顴赤如妝}}」（{{戴陽證}}，真寒假熱）、忽然食慾增強（「殘燈復明」，陰陽離絕危候）。',
+          '目部五輪：瞳人屬腎（{{水輪}}）、黑珠屬肝（{{風輪}}）、血絡屬心（{{血輪}}）、白珠屬肺（{{氣輪}}）、眼胞屬脾（{{肉輪}}）。',
+          '小兒指紋（3歲以下）：{{風關}}（病輕）、{{氣關}}（病重）、{{命關}}（危重）、{{透關射甲}}（凶險）。'
+        ],
+        details: [
+          {
+            title: '✨ 望神四類與五色主病全訣',
+            body: '• 得神（目光精彩、神志清楚、面色榮潤）；失神（目暗睛迷、神昏譫語或循衣摸床、撮空理線）；假神（回光返照）；神亂（{{癲}}為痰氣郁結淡漠哭笑；{{狂}}為痰火擾心登高棄衣；{{癇}}為肝風挾痰突然仆倒抽搐吐涎）。\n• 常色：「{{紅黃隱隱，明潤含蓄}}」。\n• 五色主病：{{青}}主寒痛瘀驚風；{{赤}}主熱（滿面通紅實熱；兩顴潮紅陰虛；蒼白泛紅如妝游移不定為{{戴陽證}}）；{{黃}}主虛濕（萎黃脾氣虛；黃胖脾虛濕蘊；陽黃鮮明如橘子，陰黃晦暗如煙熏）；{{白}}主虛寒脫血奪氣；{{黑}}主腎虛寒痛水飲瘀血。'
+          },
+          {
+            title: '🎨 病色交錯順逆與小兒指紋診法',
+            body: '• 病色交錯：相生為順（{{色生病}}為吉中之順，{{病生色}}為吉中小逆）；相克為逆（{{病克色}}為凶中之順，{{色克病}}為凶中之逆）。\n• 小兒指紋口訣：「{{浮沉分表里，紅紫辨寒熱，淡滯定虛實，三關測輕重}}」。推擦方向：從指端向指根（命關→氣關→風關）。'
+          }
+        ],
+        oneLiner: '垂危病人突然雙眼發光、顴紅如妝、想食一大碗飯，係臨終前兆「假神」！小兒指紋記住：「風輕、氣重、命危、射甲凶」。',
+        examTrap: '望鼻端「山根」青主小兒驚風；鼻翼煽動主肺熱壅盛或肺腎精氣將絕；咽喉有偽膜（白腐）擦之不去為白喉。'
+      },
+      {
+        id: 'zz-201',
+        subject: 'zhongzhen',
+        chapter: 'zz-2',
+        section: '望診（第八節 望舌全解）',
+        title: '舌質（色・形・態）與舌苔（苔色・苔質・真假）綜合診察',
+        highYield: true,
+        svgKey: null,
+        badges: ['辨質訣五臟', '視苔察六淫', '積粉苔主毒熱', '腐苔vs膩苔', '有根無根苔'],
+        summaryPoints: [
+          '「{{辨舌質，可訣五臟之虛實；視舌苔，可察六淫之淺深}}」；正常舌象：「{{淡紅舌，薄白苔}}」。',
+          '積粉苔（滿布白苔如白粉堆積，捫之不燥）：主{{外感穢濁不正之氣，毒熱內盛}}（白苔主熱證特例！）。',
+          '腐苔（如豆腐渣揩之可去，食積痰濁）vs 膩苔（顆粒細膩刮之不脫，濕濁內蘊）；{{有根苔}}（有胃氣）vs {{無根苔}}（胃氣匱乏）。'
+        ],
+        details: [
+          {
+            title: '👅 望舌質（舌色・舌形・舌態）完整解析',
+            body: '• 臟腑分部：舌尖屬心肺、舌中屬脾胃、舌邊屬肝膽（左肝右膽）、舌根屬腎。\n• 舌色：①{{淡白舌}}（虛證、寒證、氣血兩虧，淡白胖嫩為陽虛寒濕，淡白瘦薄為氣血兩虧）；②{{紅舌}}（熱證，舌尖紅心火上炎，舌邊紅肝膽有熱）；③{{絳舌}}（外感為{{熱入營血}}，內傷為{{陰虛火旺}}，絳而少苔津潤多為血瘀）；④{{紫舌}}（絳紫干枯少津為熱盛傷津血瘀；淡紫或青紫濕潤為寒凝血瘀）。\n• 舌形與舌態：{{胖大舌}}（脾腎陽虛水濕內停）；{{齒痕舌}}（脾虛濕盛）；{{芒刺舌}}（邪熱亢盛）；{{裂紋舌}}（紅絳裂紋為熱盛傷陰/陰虛液涸，淡白裂紋為血虛不潤）；{{鏡面舌}}（胃陰枯竭、胃氣大傷）；{{歪斜舌}}（中風或中風先兆）；{{吐弄舌}}（心脾有熱、動風先兆）；{{短縮舌}}（危重之象）。'
+          },
+          {
+            title: '❄️ 望舌苔（苔色・苔質・剝落・染苔）完整解析',
+            body: '• 苔色：白苔（表證、寒證，特例為{{積粉苔}}主瘟疫毒熱內盛）；黃苔（里證、熱證）；灰黑苔（濕潤為陰寒極盛，乾燥焦黑起刺為里熱熾盛）。\n• 剝落苔：{{花剝苔}}（胃之氣陰兩傷）；地圖舌；{{類剝苔}}（久病氣血不續）。\n• 染苔鑑別：食橄欖、烏梅、鐵劑使舌苔變黑；飲牛奶、豆漿使舌苔白厚；食橘子、蛋黃使舌苔變黃，均與脈症不符，揩之易去。'
+          }
+        ],
+        oneLiner: '舌苔白到好似鋪咗層白色麵粉（「積粉苔」），係瘟疫毒熱內盛嘅實熱證，千祈唔好見到白苔就當寒證！',
+        examTrap: '危重舌象記憶：【鏡面舌】（胃陰枯竭）、【豬腰舌】（氣血胃氣俱衰）、【霉醬苔】（紅中帶黑兼黃，濕熱久郁或宿食積熱）。'
+      },
+      {
+        id: 'zz-301',
+        subject: 'zhongzhen',
+        chapter: 'zz-3',
+        section: '聞診 & 問診（景岳十問歌）',
+        title: '金實不鳴vs金破不鳴、譫語鄭聲、三種潮熱與「渴不多飲」',
+        highYield: true,
+        svgKey: null,
+        badges: ['金實不鳴/金破不鳴', '譫語vs鄭聲', '三種潮熱', '自汗盜汗戰汗', '渴不多飲四證'],
+        summaryPoints: [
+          '失音：新病音啞屬實證（外感或痰壅），稱「{{金實不鳴}}」；久病音啞屬虛證（肺腎陰虛），稱「{{金破不鳴}}」。',
+          '潮熱三型：①{{陽明潮熱}}（日晡熱甚）；②{{濕溫潮熱}}（{{身熱不揚}}，午後熱甚）；③{{陰虛潮熱}}（骨蒸顴紅盜汗）。',
+          '渴不多飲四證：陰虛（口干不欲飲）、濕熱（渴飲不多）、痰飲（水入即吐）、瘀血（{{但欲漱水而不欲咽}}）。'
+        ],
+        details: [
+          {
+            title: '👂 聞診聲音、語言、呼吸與病室氣味',
+            body: '• 語言錯亂：{{譫語}}（神識不清、語無倫次、聲高有力，實熱）；{{鄭聲}}（語言重複、時斷時續、聲音低弱，心氣大傷虛證）；{{獨語}}（自言自語、見人則止）；{{錯語}}（語言錯亂、說後自知）；{{語言謇澀}}（中風先兆）。\n• 喘與哮：「{{喘促喉中如水雞聲者謂之哮，氣促而連續不能以息者謂之喘}}」。{{短氣}}（呼吸急促而短，有實有虛）；{{少氣}}（呼吸微弱聲低，氣虛）。\n• 病室氣味：{{爛蘋果樣氣味}}（酮症）見於消渴病危重期；{{尿臊味}}（氨味）見於水腫病晚期。'
+          },
+          {
+            title: '📋 問寒熱、問汗、問痛、問眠與二便要點',
+            body: '• 問寒熱：惡寒重發熱輕（表寒）；發熱重惡寒輕（表熱）；寒熱往來無定時（少陽病）、有定時（瘧疾）。\n• 問汗：{{自汗}}（日間汗出動則尤甚，氣虛陽虛）；{{盜汗}}（睡時汗出醒則汗止，陰虛）；{{戰汗}}（邪正劇爭轉折點）；{{但頭汗出}}（上焦邪熱、中焦濕熱上蒸或虛陽上越）；{{半身汗出}}（風痰風濕阻滯，中風先兆）。\n• 問痛：脹痛（氣滯）、刺痛（瘀血）、冷痛（寒邪陽虛）、灼痛（火熱陰虛）、重痛（濕邪）、隱痛（虛痛）。\n• 問眠與二便：{{不寐}}（心腎不交、心脾兩虛、膽郁痰擾、胃不和則卧不安）；{{五更泄}}（脾腎陽虛）；{{里急後重}}（濕熱痢疾）。'
+          }
+        ],
+        oneLiner: '口乾但係含一啖水漱口又吐返出嚟（「但欲漱水而不欲咽」），係體內有「瘀血」阻礙津液上承嘅經典特徵！',
+        examTrap: '【呃逆】（胃氣上逆動膈，喉間呃呃連聲）vs【噯氣】（打飽嗝）vs【太息】（情志不遂嘆氣，屬肝氣郁結）。'
+      },
+      {
+        id: 'zz-401',
+        subject: 'zhongzhen',
+        chapter: 'zz-4',
+        section: '切診（寸口脈法・二十八脈・按診）',
+        title: '寸口分候、平脈胃神根、二十八脈相似脈鑑別與按診',
+        highYield: true,
+        svgKey: 'pulse',
+        badges: ['胃神根三特點', '芤脈vs革脈', '結代促三脈', '七絕怪脈', '舍脈從症/舍症從脈'],
+        summaryPoints: [
+          '平脈：一息四至（72-80次/分），三大特點：「{{有胃}}（從容和緩）、{{有神}}（柔和有力）、{{有根}}（尺脈沉取有力）」。',
+          '芤脈「{{浮大中空，如按蔥管}}」（失血傷陰）vs 革脈「{{浮而搏指，中空外堅，如按鼓皮}}」（亡血失精半產漏下）。',
+          '促脈（{{數而時一止，止無定數}}）；結脈（{{緩而時一止，止無定數}}）；代脈（{{止有定數，良久方來}}，臟氣衰微）。'
+        ],
+        details: [
+          {
+            title: '💓 二十八脈六大類與高頻脈象主病全表',
+            body: '• 寸口分候：左寸候{{心/膻中}}、左關候{{肝膽/膈}}、左尺候{{腎/小腹}}；右寸候{{肺/胸中}}、右關候{{脾胃}}、右尺候{{腎(命門)/小腹}}。\n• 1. 浮脈類（6）：浮、洪（來盛去衰）、濡（浮細軟，虛證濕困）、散（浮散無根，元氣離散）、{{芤}}、{{革}}。\n• 2. 沉脈類（4）：沉、伏（推筋按骨始得，邪閉厥證痛極）、牢（沉按實大弦長堅牢不移，陰寒內實疝氣癥瘕）、弱（沉細軟，陽氣虛衰氣血俱虛）。\n• 3. 遲脈類（4）：遲、緩（4至怠緩，濕病脾胃虛弱）、澀（如輕刀刮竹，氣滯血瘀精傷血少）、{{結}}。\n• 4. 數脈類（4）：數、{{促}}、疾（7-8至，陽極陰竭）、動（短如豆滑數有力，痛與驚）。\n• 5. 虛脈類（5）：虛、微（極細極軟似有似無）、細（如線應指明顯）、{{代}}、短（不及本位）。\n• 6. 實脈類（5）：實、滑（如珠走盤，痰飲食積實熱、孕婦常脈）、緊（如牽繩轉索，寒痛宿食）、長（超過本位，肝陽有余）、弦（如按琴弦，肝膽病諸痛痰飲瘧疾）。'
+          },
+          {
+            title: '⚠️ 七絕怪脈、脈症從捨與按診要點',
+            body: '• {{七絕怪脈}}（無胃神根）：釜沸、魚翔、蝦游、屋漏、雀啄、解索、彈石。\n• {{脈症從捨}}：症真脈假則「{{舍脈從症}}」（如陽明腑實熱結見遲細脈）；症假脈真則「{{舍症從脈}}」（如陽盛格陰見四肢厥冷而脈滑數有力）。\n• {{按診重點}}：按{{虛里}}（左乳下心尖搏動處，候宗氣盛衰）；「{{積}}」痛有定處、有形不移（屬血分），「{{聚}}」痛無定處、聚散不定（屬氣分）；{{水臌}}按之如囊裹水、有波動感，{{氣臌}}叩之如鼓、無波動感。'
+          }
+        ],
+        oneLiner: '結脈同促脈都係「無規律停頓（止無定數）」，唯有「代脈」係「有規律停頓（止有定數）」而且停好耐先跳返！',
+        examTrap: '【滑脈】與【動脈】均有滑象，但動脈「短如豆、厥厥動搖、無頭無尾」；【微脈】（似有似無）與【細脈】（如絲線應指明顯）要分清。'
+      },
+      {
+        id: 'zz-501',
+        subject: 'zhongzhen',
+        chapter: 'zz-5',
+        section: '第三章 八綱 & 第四章 氣血津液辨證',
+        title: '八綱錯雜轉化真假、亡陰亡陽與氣血津液辨證全規律',
+        highYield: true,
+        svgKey: null,
+        badges: ['表里出入', '寒熱錯雜', '亡陰vs亡陽', '氣血四證', '津液虧虛'],
+        summaryPoints: [
+          '亡陰見{{汗熱味咸、如珠如油}}、四肢溫和、舌紅干；亡陽見{{汗冷味淡、冷汗淋漓}}、四肢厥冷、脈微欲絕。',
+          '真假辨別總訣：「{{假象多在四肢、皮膚、面色，而臟腑、氣血、舌象、脈象（重按）反映本質}}」。',
+          '氣病四證（氣虛、氣陷、氣滯、氣逆）；血病四證（血虛、血瘀、血熱、血寒）。'
+        ],
+        details: [
+          {
+            title: '🧭 八綱相兼、錯雜、轉化與真假鑑別',
+            body: '• 表里出入：由表入里（病情加重）；由里出表（邪有出路、向愈之兆，如麻疹透發）。\n• 寒熱錯雜：①{{上熱下寒}}（胸中煩熱口舌生瘡＋腹痛喜暖便溏，黃連湯證）；②{{上寒下熱}}（胃脘冷痛嘔吐清涎＋小便短赤尿痛）；③{{表寒里熱}}（大青龍湯、麻杏甘石湯證）；④{{表熱里寒}}。\n• 寒熱轉化：寒證化熱（陽氣仍盛、邪氣亢奮）；熱證轉寒（高熱汗出後突然體溫驟降、四肢厥冷、脈微欲絕，邪盛正衰亡陽危候）。'
+          },
+          {
+            title: '🩸 氣血津液辨證核心臨床表現',
+            body: '• 氣陷證：頭暈眼花、脘腹重墜、久瀉脫肛、內臟下垂。\n• 血寒證：手足或少腹冷痛、得溫痛減、月經衍期紫暗夾血塊、舌淡紫苔白、脈沉遲澀。\n• 津液虧虛證：口燥咽干、唇裂皮膚乾燥、小便短少、大便干結、舌紅少津脈細數。'
+          }
+        ],
+        oneLiner: '【表虛證】（太陽中風證，惡風、汗出、脈浮緩）vs【表實證】（太陽傷寒證，惡寒、無汗、脈浮緊），皆屬外感表證！',
+        examTrap: '辨別真寒假熱與真熱假寒時，最重要看【胸腹灼熱與否、口渴喜冷飲或喜熱飲、舌質紅絳或淡白、脈沉數有力或浮大無力】。'
+      },
+      {
+        id: 'zz-601',
+        subject: 'zhongzhen',
+        chapter: 'zz-6',
+        section: '第四章 臟腑辨證及臟腑兼證',
+        title: '心・肺・脾・肝・腎臟腑辨證與十大臟腑兼證鑑別要點',
+        highYield: true,
+        svgKey: null,
+        badges: ['心腎不交', '心脾兩虛', '肝火犯肺', '肝郁脾虛', '肝胃不和', '脾腎陽虛', '肝腎陰虛'],
+        summaryPoints: [
+          '{{肝陽上亢}}屬「本虛標實（上盛下虛）」，必有{{腰膝酸軟、頭重足輕}}；{{肝火上炎}}屬純實熱證，無下虛見症。',
+          '{{心腎不交}}（心煩失眠＋腰痠耳鳴五心煩熱）；{{心脾兩虛}}（心悸失眠＋食少腹脹便溏面色萎黃）。',
+          '{{肝郁脾虛}}（胸脅脹痛太息＋腹痛欲瀉瀉後痛減）；{{脾腎陽虛}}（五更泄瀉、完谷不化、面浮肢腫、畏寒肢冷）。'
+        ],
+        details: [
+          {
+            title: '🫀 心、肺、脾、肝、腎本臟高頻證型對比',
+            body: '• 心病：心氣虛、心陽虛、心陽暴脫（冷汗淋漓、四肢厥冷、脈微欲絕）；心血虛 vs 心陰虛（陰虛有五心煩熱盜汗舌紅少苔）；心火亢盛（口舌生瘡、小便赤澀灼痛）；痰迷心竅（神識癡呆抑鬱）vs 痰火擾心（狂躁譫語）。\n• 肺病：肺氣虛、肺陰虛（乾咳無痰或痰少粘、五心煩熱）；風寒犯肺 vs 風熱犯肺 vs 燥邪犯肺；痰熱壅肺（咳吐黃稠膿痰、胸痛、壯熱）。\n• 脾病四虛：脾氣虛（食少腹脹便溏）；脾陽虛（加腹痛喜溫喜按、畏寒肢冷、浮腫）；脾虛氣陷（脘腹重墜、脫肛子宮下垂）；脾不統血（便血尿血肌衄崩漏＋氣虛）。濕熱蘊脾（陽黃、身熱不揚）vs 寒濕困脾（陰黃、頭身困重）。\n• 肝病：肝氣郁結（胸脅脹痛、善太息、梅核氣、月經不調）；肝火上炎；肝陽上亢；肝風內動四證；寒滯肝脈（少腹牽引睪丸墜脹冷痛，得溫則減）。\n• 腎病：腎陽虛（腰膝酸冷、畏寒肢冷、陽痿宮寒、五更泄水腫）；腎陰虛（腰膝酸軟、五心煩熱、潮熱盜汗、遺精早泄）；腎精不足（小兒五遲五軟、成人早衰發脫齒搖健忘）；腎氣不固（滑精早泄、遺尿尿頻余瀝、帶下清稀、胎動易滑）；腎不納氣（久病咳喘、呼多吸少、氣不得續、動則喘甚）。'
+          },
+          {
+            title: '🔗 十大「臟腑兼證」核心組合速查',
+            body: '• {{心肺氣虛}}（心悸胸悶＋咳喘氣短）；{{心肝血虛}}（心悸失眠＋眩暈爪甲不榮肢麻）；{{脾肺氣虛}}（久咳痰多清稀＋食少便溏）；{{肝火犯肺}}（木火刑金：脅痛易怒＋陣咳痰中帶血）；{{肝胃不和}}（脅痛易怒＋胃脘脹痛噯氣吞酸呃逆）；{{肝腎陰虛}}（水不涵木：脅痛眩暈目澀＋腰痠五心煩熱）；{{肺腎陰虛}}（金水相生不足：乾咳聲嘶＋腰痠骨蒸盜汗）。'
+          }
+        ],
+        oneLiner: '臟腑兼證辨證秘訣：「兩臟主症相加」！睇到「心悸失眠（心）＋腹脹便溏（脾）＋舌淡脈細（血虛）」，即係「心脾兩虛證」（歸脾湯主治）！',
+        examTrap: '【心火亢盛證】（實熱：口舌生瘡、小便赤澀灼痛、舌尖紅絳）vs【心陰虛證】（虛熱：五心煩熱、潮熱盜汗、兩顴潮紅、舌紅少苔）。'
+      },
+      {
+        id: 'zz-701',
+        subject: 'zhongzhen',
+        chapter: 'zz-7',
+        section: '第四章 六經・衛氣營血・三焦辨證',
+        title: '傷寒六經辨證、溫病衛氣營血辨證與三焦辨證全規律',
+        highYield: true,
+        svgKey: 'wenbing',
+        badges: ['六經傳變', '太陽陽明少陽', '衛氣營血順逆傳', '營分證身熱夜甚', '三焦辨證'],
+        summaryPoints: [
+          '六經提綱：太陽（{{脈浮，頭項強痛而惡寒}}）；陽明（{{胃家實}}）；少陽（{{口苦，咽干，目眩}}）；少陰（{{脈微細，但欲寐}}）。',
+          '衛氣營血（葉天士）：順傳（衛→氣→營→血）；{{逆傳心包}}（肺衛直接內陷心包，高熱神昏譫語）。',
+          '營分證辨證要點：「{{身熱夜甚，口不甚渴或不渴，心煩不寐，斑疹隱隱，舌質紅絳，脈細數}}」。'
+        ],
+        details: [
+          {
+            title: '📜 《傷寒論》六經辨證與傳變方式',
+            body: '• {{太陽病}}：①太陽中風證（表虛：發熱、汗出、惡風、脈浮緩，桂枝湯）；②太陽傷寒證（表實：惡寒、發熱、無汗而喘、頭身痛、脈浮緊，麻黃湯）。\n• {{陽明病}}：①陽明經證（無形邪熱瀰漫：大熱、大汗、大渴引飲、脈洪大，白虎湯）；②陽明腑證（燥屎內結：日晡潮熱、手足濈然汗出、腹滿硬痛拒按、大便秘結、脈沉實，大承氣湯）。\n• {{少陽病}}：往來寒熱、胸脅苦滿、默默不欲飲食、心煩喜嘔（小柴胡湯）。\n• {{太陰病}}：腹滿而吐、食不下、自利益甚、時腹自痛（理中丸）。\n• {{少陰病}}：①少陰寒化證（心腎陽虛：無熱惡寒、四肢厥冷、下利清谷、脈微細，四逆湯）；②少陰熱化證（陰虛火旺：心煩不得臥、舌尖紅絳、脈細數，黃連阿膠湯）。\n• {{厥陰病}}：上熱下寒、消渴、氣上撞心、心中疼熱、飢而不欲食、食則吐蛔（烏梅丸）。\n• 傳變方式：{{循經傳}}、{{越經傳}}、{{表里傳}}、{{直中}}（外邪不經三陽直接侵入三陰）、{{合病}}、{{並病}}。'
+          },
+          {
+            title: '🦋 溫病「衛氣營血」與吳鞠通「三焦辨證」',
+            body: '• 血分證（溫病最深重階段）：耗血動血、瘀熱內阻、肝風內動，見身熱夜甚、昏狂、{{斑疹透露色紫黑}}、吐血衄血便血、抽搐角弓反張、舌質深絳紫暗（犀角地黃湯、羚角鉤藤湯）。\n• 三焦辨證（吳鞠通《溫病條辨》）：{{上焦病證}}（手太陰肺衛、手厥陰心包）；{{中焦病證}}（足陽明胃燥熱、足太陰脾濕熱）；{{下焦病證}}（足少陰腎陰虛、足厥陰肝陰虛動風）。'
+          }
+        ],
+        oneLiner: '營分證見「口不甚渴或不渴」（因邪熱蒸騰營陰上潮於口，反不甚渴）；氣分證則見「大渴引飲」（津液大傷）！',
+        examTrap: '衛氣營血中見「斑疹隱隱」屬【營分證】；見「斑疹透露、吐血衄血」屬【血分證】。'
+      },
+
+      // ==================== 三、《中藥學》（凌一揆五版） ====================
+      {
+        id: 'zy-001',
+        subject: 'zhongyao',
+        chapter: 'zy-0',
+        section: '總論（炮製・藥性・配伍七情・禁忌・煎服法）',
+        title: '炮製五法、四氣五味升降浮沉、配伍七情、十八反十九畏與煎服法',
+        highYield: true,
+        svgKey: 'decoction',
+        badges: ['炮製五法', '配伍七情', '十八反十九畏', '六大特殊煎服法'],
+        summaryPoints: [
+          '十八反：烏頭反{{半夏、瓜蔞、貝母、白蔹、白及}}；甘草反{{海藻、大戟、甘遂、芫花}}；藜蘆反{{人參、沙參、丹參、玄參、細辛、芍藥}}。',
+          '十九畏：{{丁香畏鬱金}}、{{人參畏五靈脂}}、{{官桂畏赤石脂}}、硫黃畏朴硝、水銀畏砒霜、巴豆畏牽牛、川烏草烏畏犀角。',
+          '特殊煎法：{{先煎}}（石膏、龜鱉、附子）；{{後下}}（薄荷、砂仁、鉤藤、生大黃攻下）；{{包煎}}（滑石、旋覆花、車前子）；{{烊化}}（阿膠、鹿角膠）。'
+        ],
+        details: [
+          {
+            title: '⚗️ 炮製五大法與四氣五味升降浮沉特例',
+            body: '• 炮製五大類：①{{修制}}（純淨、粉碎、切制）；②{{水制}}（洗、漂、泡、潤、{{水飛}}如朱砂雄黃滑石）；③{{火制}}（炒、炙、煅、煨——生石膏清熱瀉火，煅石膏收濕生肌；生牡蠣平肝潛陽，煅牡蠣收斂固澀）；④{{水火共制}}（煮、蒸、潬、淬——醋淬自然銅、鱉甲、磁石增強散瘀止痛及易碎）；⑤{{其他制法}}（發酵神曲、發芽麥芽、制霜巴豆霜減毒）。\n• 五味功能：{{辛}}（發散、行氣、行血）；{{甘}}（補益、和中、調和藥性、緩急止痛）；{{酸}}（收斂、固澀）；{{苦}}（泄、燥、堅陰）；{{咸}}（軟堅散結、瀉下）；{{淡}}（滲濕、利尿）；{{澀}}（收斂固澀）。\n• 升降浮沉特例：{{旋覆花}}「諸花皆升，旋覆獨降」；{{蒼耳子}}「諸子皆降，蒼耳獨升」（蔓荊子、牛蒡子亦升散）。'
+          },
+          {
+            title: '🚫 配伍七情、妊娠禁忌與服藥食忌',
+            body: '• 配伍七情：單行、{{相須}}（同類增效，如石膏配知母）、{{相使}}（主輔增效，如黃芪配茯苓）、{{相畏}}（毒性被減輕，如半夏畏生薑）、{{相殺}}（減輕他藥毒性，如生薑殺半夏毒）、{{相惡}}（功效被削弱，如人參惡萊菔子、黃芩惡生薑）、{{相反}}（產生毒性或副作用）。\n• 另煎/另燉：貴重藥（人參、西洋參、羚羊角、犀角）；沖服：三七粉、牛黃、麝香、朱砂水飛、芒硝、竹瀝、薑汁。\n• 妊娠禁用藥：巴豆、牽牛、大戟、斑蝥、商陸、麝香、三棱、莪朮、水蛭、虻虫等劇毒或峻猛破血逐水藥。'
+          }
+        ],
+        oneLiner: '包煎記住「粉、子、毛」（滑石粉末、車前子細籽、旋覆花絨毛）；「十八反」諸參反藜蘆，但唔包括「黨參」！',
+        examTrap: '服藥食忌：服人參忌蘿蔔（萊菔子）；服鱉甲忌莧菜；服地黃、何首烏忌蔥、蒜、蘿蔔及鐵器；服蜂蜜忌生蔥；服茯苓忌醋。'
+      },
+      {
+        id: 'zy-101',
+        subject: 'zhongyao',
+        chapter: 'zy-1',
+        section: '各論 第一章 解表藥（辛溫解表・辛涼解表）',
+        title: '辛溫解表藥（麻黃桂枝紫蘇荊防羌白細）與辛涼解表藥（薄牛蟬桑菊葛柴）',
+        highYield: true,
+        svgKey: null,
+        badges: ['麻黃發汗平喘利水', '桂枝解肌溫經通陽', '羌活上半身', '桑葉vs菊花', '葛根vs柴胡'],
+        summaryPoints: [
+          '{{麻黃}}（辛微苦溫，肺膀胱）：發汗解表、宣肺平喘、利水消腫（表實無汗）；{{桂枝}}（辛甘溫）：發汗解肌、溫經通陽（表實表虛皆宜）。',
+          '{{羌活}}善治上半身風寒濕痹及太陽頭痛；{{白芷}}治陽明經頭痛、通鼻竅、消腫排膿；{{細辛}}（1~3g）散寒止痛、通竅、溫肺化飲。',
+          '{{桑葉}}疏風清熱、清肺潤燥、平肝明目 vs {{菊花}}疏風清熱、平抑肝陽、清肝明目、清熱解毒；{{葛根}}升陽止瀉 vs {{柴胡}}和解退熱、疏肝升陽。'
+        ],
+        details: [
+          {
+            title: '🍃 辛溫解表藥完整功效、應用與用法細節',
+            body: '• {{麻黃}}（3~10g）：生用發汗利水，蜜炙偏潤肺平喘（高血壓及心悸失眠者慎用）。\n• {{桂枝}}（3~10g）：配白芍調和營衛（桂枝湯）；配附子溫經散寒止痛；配茯苓白朮溫陽化氣利水（五苓散、苓桂朮甘湯）。\n• {{紫蘇葉}}（辛溫，肺脾）：發汗解表、行氣寬中、解魚蟹毒（蘇梗理氣安胎，蘇子降氣化痰平喘）；{{生薑}}：發汗解表、溫中止嘔（「嘔家聖藥」）、溫肺止咳、解半夏南星及魚蟹毒。\n• {{香薷}}（辛微溫，肺胃）：發汗解表、和中化濕、利水消腫（「{{夏月麻黃}}」，治陰暑證）。\n• {{荊芥}}（辛微溫，肺肝）：祛風解表、透疹消瘡、炒炭止血；{{防風}}（辛甘微溫，膀胱肝脾）：「{{風藥中之潤劑}}」，祛風解表、勝濕止痛、止痙（破傷風要藥）。\n• {{藁本}}（治厥陰巔頂頭痛）；{{蒼耳子}}（通鼻竅、祛風濕，有小毒）；{{辛夷}}（宣通鼻竅要藥，包煎）；{{蔥白}}（發汗解表、散寒通陽）。'
+          },
+          {
+            title: '🌿 辛涼解表藥完整功效、應用與鑑別',
+            body: '• {{薄荷}}（辛涼，肺肝）：疏散風熱、清利頭目、利咽透疹、疏肝行氣（後下）；{{牛蒡子}}（辛苦寒，肺胃）：疏散風熱、宣肺祛痰、利咽透疹、解毒消腫（滑腸便溏忌用）；{{蟬蛻}}（甘寒，肺肝）：疏散風熱、利咽開音、透疹、明目退翳、息風止痙。\n• {{淡豆豉}}（解表、除煩，配梔子治虛煩不眠）；{{蔓荊子}}（疏散風熱、清利頭目，治風熱頭痛目赤）。\n• {{葛根}}（甘辛涼，脾胃）：解肌退熱、透疹、生津止渴、升陽止瀉（項背強痛、麻疹不透、熱病口渴、濕熱瀉痢及脾虛泄瀉，煨用止瀉）。\n• {{柴胡}}（辛苦微寒，肝膽）：解表退熱、疏肝解郁、升舉陽氣（少陽寒熱往來、肝郁氣滯月經不調、中氣下陷脫肛子宮下垂，醋炙增強疏肝止痛）。\n• {{升麻}}（辛微甘微寒，肺脾胃大腸）：發表透疹、清熱解毒、升舉陽氣（善治陽明頭痛、牙齦腫痛、咽喉腫痛及中氣下陷）。'
+          }
+        ],
+        oneLiner: '同具「升舉陽氣」之功嘅三味藥：【柴胡】（偏升肝膽清陽）、【升麻】（偏升脾胃清陽，兼清熱解毒）、【葛根】（偏升脾胃清陽止瀉生津）！',
+        examTrap: '【香薷】專治夏月乘涼飲冷、外感風寒內傷暑濕之「陰暑」，素有「夏月麻黃」之稱。'
+      },
+      {
+        id: 'zy-201',
+        subject: 'zhongyao',
+        chapter: 'zy-2',
+        section: '各論 第二章 清熱藥（瀉火・燥濕・涼血・解毒・清虛熱）',
+        title: '清熱藥五大分類核心單味藥（石膏知母、三黃、地玄丹赤、銀翹青蒿）',
+        highYield: true,
+        svgKey: null,
+        badges: ['石膏vs知母', '黃芩黃連黃柏', '生地玄參丹皮赤芍', '銀花連翹蒲公英魚腥草', '青蒿地骨皮'],
+        summaryPoints: [
+          '{{石膏}}（辛甘大寒，先煎）生用清熱瀉火除煩止渴，煅用收濕生肌；{{知母}}（苦甘寒）清熱瀉火、滋陰潤燥。',
+          '三黃分工：{{黃芩}}清上焦肺熱（兼涼血安胎）；{{黃連}}清中焦心胃濕熱（治瀉痢嘔吐）；{{黃柏}}清下焦濕熱（退虛熱制相火）。',
+          '{{青蒿}}（苦辛寒，後下）清透虛熱、涼血除蒸、解暑截瘧；{{白頭翁}}治熱毒血痢；{{魚腥草}}治肺癰吐膿血；{{蒲公英}}治乳癰。'
+        ],
+        details: [
+          {
+            title: '❄️ 1.清熱瀉火藥 & 2.清熱燥濕藥全覽',
+            body: '• 清熱瀉火：{{石膏}}（15~60g先煎）；{{知母}}（6~12g）；{{蘆根}}（清熱瀉火、生津止渴、除煩、止嘔、利尿，治胃熱嘔吐及肺熱咳嗽肺癰）；{{天花粉}}（清熱瀉火、生津止渴、消腫排膿，反烏頭）；{{梔子}}（瀉火除煩、清熱利濕、涼血解毒，焦梔子涼血止血，善清三焦之火）；{{夏枯草}}（清肝瀉火、明目、散結消腫，治肝火目赤夜痛尤甚及瘰疬癭瘤）；{{淡竹葉}}（清熱瀉火、除煩、利尿）。\n• 清熱燥濕：{{黃芩}}、{{黃連}}、{{黃柏}}；{{龍膽草}}（苦寒，肝膽：清熱燥濕、瀉肝膽實火）；{{苦參}}（苦寒，心肝胃大腸膀胱：清熱燥濕、殺蟲、利尿，治濕熱瀉痢、黃疸、帶下陰癢、濕疹疥癬，反藜蘆）。'
+          },
+          {
+            title: '🌺 3.清熱涼血藥、4.清熱解毒藥 & 5.清虛熱藥全覽',
+            body: '• 清熱涼血：{{水牛角}}（咸寒，代犀角，清熱涼血、解毒、定驚，先煎15~30g）；{{生地黃}}（甘苦寒，心肝腎：清熱涼血、養陰生津）；{{玄參}}（甘苦咸微寒，肺胃腎：清熱涼血、滋陰降火、解毒散結，治咽喉腫痛、瘰疬痰核、溫毒發斑）；{{牡丹皮}}（辛苦微寒，心肝腎：清熱涼血、活血化瘀，治無汗骨蒸及血瘀痛經癥瘕）；{{赤芍}}（苦微寒，肝：清熱涼血、散瘀止痛）；{{紫草}}（涼血活血、解毒透疹，滑腸便溏忌用）。\n• 清熱解毒：{{金銀花}}（甘寒：清熱解毒、疏散風熱，炒炭治熱毒血痢）；{{連翹}}（苦微寒：清熱解毒、消癰散結「{{瘡家聖藥}}」、疏散風熱，連翹心清心火）；{{蒲公英}}（清熱解毒、消腫散結、利濕通淋，乳癰要藥）；{{紫花地丁}}（清熱解毒、涼血消腫，疔瘡要藥）；{{大青葉/板藍根}}（清熱解毒、涼血利咽消斑）；{{青黛}}（清熱解毒、涼血消斑、瀉火定驚，難溶於水宜入丸散或沖服）；{{重樓/蚤休}}（清熱解毒、消腫止痛、涼肝定驚，毒蛇咬傷及痄腮喉痹）；{{魚腥草}}（清熱解毒、消癰排膿、利尿通淋，肺癰要藥，不宜久煎）；{{射干}}（清熱解毒、消痰、利咽，咽喉腫痛痰盛要藥）；{{山豆根}}（清熱解毒、利咽消腫，有毒過量易致嘔吐腹瀉）；{{白頭翁}}（清熱解毒、涼血止痢）；{{秦皮}}（清熱燥濕、收澀止痢、止帶、明目）；{{紅藤/敗醬草}}（腸癰要藥，敗醬草兼祛瘀排膿）；{{白花蛇舌草}}（清熱解毒、利濕通淋、抗癌消癰）。\n• 清虛熱藥：{{青蒿}}（后下）；{{白薇}}（清熱涼血、利尿通淋、解毒療瘡，治陰虛發熱、產後虛熱及熱淋血淋）；{{地骨皮}}（甘寒，肺肝腎：涼血除蒸、清肺降火，治有汗骨蒸及肺熱咳喘）；{{銀柴胡}}（清虛熱、除疳熱，治陰虛發熱及小兒疳熱）；{{胡黃連}}（退虛熱、除疳熱、清濕熱）。'
+          }
+        ],
+        oneLiner: '地骨皮 vs 牡丹皮一秒分清：兩者皆退骨蒸虛熱，【地骨皮】甘寒治「有汗骨蒸」（兼清肺降火）；【牡丹皮】辛苦微寒治「無汗骨蒸」（兼活血化瘀）！',
+        examTrap: '【魚腥草】含揮發油，【不宜久煎】；【青黛】難溶於水，宜入丸散或作散劑沖服。'
+      },
+      {
+        id: 'zy-301',
+        subject: 'zhongyao',
+        chapter: 'zy-3',
+        section: '各論（3-6章：瀉下・祛風濕・芳香化濕・利水滲濕藥）',
+        title: '大黃芒硝、甘遂大戟芫花巴豆、獨活寄生、蒼朮厚朴與茯苓茵陳金錢草',
+        highYield: true,
+        svgKey: null,
+        badges: ['大黃四用法', '峻下逐水四藥', '獨活桑寄生五加皮', '蒼朮vs白朮', '茵陳金錢草通淋藥'],
+        summaryPoints: [
+          '{{大黃}}（苦寒）：生用瀉下力強（攻下宜{{後下}}）、酒制活血力佳、熟大黃緩下、大黃炭止血；{{芒硝}}（沖服）潤燥軟堅、外用回乳。',
+          '峻下逐水：{{甘遂}}（行經隧水濕）、{{大戟}}（泄臟腑水濕）、{{芫花}}（消胸脅伏飲），均反{{甘草}}；{{巴豆}}（制霜0.1~0.3g，瀉不止食{{冷粥}}止之）。',
+          '{{茵陳蒿}}為退黃疸第一要藥；{{金錢草}}為肝膽及泌尿結石要藥；{{石韋}}治血淋、{{海金沙}}治諸淋痛、{{萆薢}}治膏淋白濁。'
+        ],
+        details: [
+          {
+            title: '⚡ 第三章 瀉下藥 & 第四章 祛風濕藥全覽',
+            body: '• 攻下藥：{{大黃}}、{{芒硝}}；{{番瀉葉}}（甘苦寒，瀉熱行滯、通便、利水，開水泡服或後下1.5~6g）；{{蘆薈}}（瀉下通便、清肝瀉火、殺蟲療疳，入丸散1~2g）。\n• 潤下藥：{{火麻仁}}（甘平，潤腸通便）；{{郁李仁}}（辛苦甘平，潤腸通便、下氣利水）。\n• 祛風濕藥：{{獨活}}（下半身風寒濕痹及少陰頭痛）；{{威靈仙}}（祛風濕、通經絡、消骨鯁）；{{防己}}（祛風止痛、利水消腫）；{{秦艽}}（祛風濕、通絡止痛、退虛熱、清濕熱）；{{豨薟草}}（祛風濕、利關節、解毒，生用偏清熱解毒，酒蒸偏祛風濕補肝腎）；{{木瓜}}（酸溫：舒筋活絡、和胃化濕，治濕痹拘攣及吐瀉轉筋）；{{桑枝}}（祛風濕、利關節，善治上肢肩臂關節痛）；{{桑寄生}}（祛風濕、補肝腎、強筋骨、安胎）；{{五加皮}}（祛風濕、補益肝腎、強筋骨、利水，治小兒行遲）；{{白花蛇/烏梢蛇}}（祛風、通絡、止痙，善治風濕頑痹及中風口眼喎斜）。'
+          },
+          {
+            title: '💧 第五章 芳香化濕藥 & 第六章 利水滲濕藥全覽',
+            body: '• 芳香化濕：{{蒼朮}}（燥濕健脾、祛風散寒、明目治夜盲）；{{厚朴}}（燥濕消痰、下氣除滿，濕阻中焦脘腹脹滿要藥）；{{藿香}}（芳香化濁、和中止嘔、發表解暑）；{{佩蘭}}（芳香化濕、醒脾開胃、發表解暑，治脾經濕熱「脾癉」口中甜膩）；{{砂仁}}（化濕開胃、溫脾止瀉、理氣安胎，後下）；{{白豆蔻}}（化濕行氣、溫中止嘔，後下）；{{草果}}（燥濕溫中、截瘧除痰）。\n• 利水消腫：{{茯苓}}（利水滲濕、健脾、寧心）；{{豬苓}}（專於利水，力強於茯苓）；{{澤瀉}}（利水滲濕、泄熱，善泄腎與膀胱之熱）；{{薏苡仁}}（利水滲濕、健脾止瀉、除痹、清熱排膿，健脾炒用、利濕清熱生用）。\n• 利尿通淋與退黃：{{車前子}}（清熱利尿通淋、滲濕止瀉、明目、祛痰，包煎）；{{滑石}}（利尿通淋、清解暑熱、外用祛濕斂瘡，包煎）；{{木通}}（利尿通淋、清心除煩、通經下乳）；{{通草}}（清熱利尿、通氣下乳）；{{金錢草}}、{{海金沙}}（包煎）、{{石韋}}、{{萆薢}}、{{茵陳蒿}}。'
+          }
+        ],
+        oneLiner: '【蒼朮】偏苦溫燥烈（燥濕健脾、祛風濕）；【白朮】偏甘苦溫補（補氣健脾、燥濕利水、止汗安胎）！',
+        examTrap: '【五加皮】補肝腎強筋骨兼【利水消腫】（治水腫腳氣）；【桑寄生】補肝腎強筋骨兼【安胎】（治胎動不安）。'
+      },
+      {
+        id: 'zy-401',
+        subject: 'zhongyao',
+        chapter: 'zy-4',
+        section: '各論（7-10章：溫里・理氣・消食・驅蟲藥）',
+        title: '附子乾薑肉桂吳茱萸、橘皮青皮枳實香附及消食驅蟲藥全精要',
+        highYield: true,
+        svgKey: null,
+        badges: ['附子回陽救逆', '肉桂引火歸原', '香附女科主帥', '川楝子寒性理氣', '山楂麥芽萊菔子', '雷丸不入煎劑'],
+        summaryPoints: [
+          '{{附子}}（回陽救逆第一要藥，先煎）；{{乾薑}}（溫中回陽、溫肺化飲）；{{肉桂}}（補火助陽、{{引火歸原}}）；{{吳茱萸}}（散寒止痛、疏肝降逆，治{{厥陰頭痛}}）。',
+          '{{陳皮}}理氣健脾燥濕化痰 vs {{青皮}}疏肝破氣消積；{{香附}}為「{{氣病之總司，女科之主帥}}」；{{川楝子}}為唯一{{寒性}}理氣藥。',
+          '{{山楂}}消肉食散瘀；{{麥芽}}消米麵回乳；{{萊菔子}}消麵食降氣化痰；{{雷丸}}殺絛蟲含蛋白酶，{{只宜入丸散，不宜入煎劑}}。'
+        ],
+        details: [
+          {
+            title: '🔥 第七章 溫里藥 & 第八章 理氣藥全覽',
+            body: '• 溫里藥：{{附子}}（辛甘大熱有毒，先煎30~60分，反半夏瓜蔞貝母白蔹白及）；{{乾薑}}（炮薑溫經止血、溫中止瀉）；{{肉桂}}（后下或沖服1~4.5g，畏赤石脂）；{{吳茱萸}}（治寒疝腹痛、肝胃虛寒嘔吐吞酸、五更泄瀉）；{{丁香}}（溫中降逆、散寒止痛、溫腎助陽，畏鬱金）；{{小茴香}}（散寒止痛、理氣和胃，寒疝腹痛要藥）；{{花椒}}（溫中止痛、殺蟲止癢）；{{高良薑}}（溫胃散寒、消食止痛）。\n• 理氣藥：{{陳皮}} vs {{青皮}}；{{枳實}}（破氣消積、化痰散痞，治胃下垂脫肛子宮下垂配補氣藥）vs {{枳殼}}（力較緩，偏理氣寬中）；{{佛手/香櫞}}（疏肝理氣、和胃止痛、燥濕化痰）；{{木香}}（行氣止痛、健脾消食，煨木香實腸止瀉治里急後重）；{{香附}}；{{烏藥}}（行氣止痛、溫腎散寒，治寒凝氣滯胸腹痛及下元虛冷尿頻遺尿）；{{沉香}}（行氣止痛、溫中止嘔、納氣平喘，後下或沖服）；{{川楝子}}（苦寒有小毒，疏肝泄熱、行氣止痛、殺蟲）；{{薤白}}（通陽散結、行氣導滯，胸痹要藥）。'
+          },
+          {
+            title: '🌾 第九章 消食藥 & 第十章 驅蟲藥全覽',
+            body: '• 消食藥：{{山楂}}（消油膩肉食積滯、行氣散瘀、化濁降脂）；{{神曲}}（消酒食陳腐、和胃解表）；{{麥芽}}（生麥芽疏肝行氣，炒麥芽消食回乳，大劑量60~120g回乳）；{{萊菔子}}（消食除脹、降氣化痰，惡人參）；{{雞內金}}（健胃消食、澀精止遺、{{通淋化石}}，研末沖服效佳）。\n• 驅蟲藥（宜空腹服）：{{使君子}}（治蛔蟲、蟯蟲，炒香嚼服，小兒每日每歲1~1.5粒，總量不超過20粒，忌飲熱茶以免呃逆）；{{苦楝皮}}（苦寒有毒，殺蟲療癬）；{{檳榔}}（殺蟲消積、行氣、利水、截瘧，諸蟲皆效）；{{南瓜子}}（殺絛蟲，配檳榔效佳）；{{鶴草芽}}（殺絛蟲，研粉吞服）；{{雷丸}}（殺絛蟲，加熱即破壞，只入丸散）。'
+          }
+        ],
+        oneLiner: '附子「走而不守」救急回陽；肉桂「守而不走」引火歸原；【雞內金】既消一切食積，又能澀精止遺、通淋化石！',
+        examTrap: '【使君子】過量或服時飲熱茶易引起【呃逆（打嗝）】、眩暈嘔吐；【烏藥】既行氣止痛，又溫腎散寒縮尿（縮泉丸主藥）。'
+      },
+      {
+        id: 'zy-501',
+        subject: 'zhongyao',
+        chapter: 'zy-5',
+        section: '各論（11-12章：止血藥・活血祛瘀藥）',
+        title: '止血藥（四小類）與活血祛瘀藥（川芎延胡鬱金丹參牛膝水蛭）',
+        highYield: true,
+        svgKey: null,
+        badges: ['小薊地榆白及艾葉', '三七化瘀止血', '蒲黃生用vs炒炭', '鬱金寒性活血', '懷牛膝vs川牛膝'],
+        summaryPoints: [
+          '{{三七}}（化瘀止血、活血定痛，「{{止血不留瘀，化瘀不傷正}}」）；{{蒲黃}}（{{生用}}活血利尿、{{炒炭}}收澀止血，包煎）。',
+          '{{白及}}（收斂止血、消腫生肌，肺胃出血要藥，反烏頭）；{{地榆/槐花}}治便血痔血；{{小薊}}治尿血血淋；{{艾葉}}溫經止血治虛寒崩漏。',
+          '{{川芎}}為「{{血中之氣藥}}」；{{鬱金}}為唯一{{寒性}}活血藥（畏丁香）；{{懷牛膝}}補肝腎強筋骨，{{川牛膝}}活血通利關節。'
+        ],
+        details: [
+          {
+            title: '🩸 第十一章 止血藥四大分類全覽',
+            body: '• 涼血止血：{{大薊/小薊}}（涼血止血、散瘀解毒消癰，小薊尤善治尿血、血淋）；{{地榆}}（涼血止血、解毒斂瘡，善治下焦便血痔血及水火燙傷）；{{槐花}}（涼血止血、清肝瀉火）；{{側柏葉}}（涼血止血、化痰止咳、生髮烏髮）；{{白茅根}}（涼血止血、清熱利尿、清肺胃熱）。\n• 化瘀止血：{{三七}}（研末吞服1~3g）；{{茜草}}（涼血、祛瘀、止血、通經）；{{蒲黃}}（包煎）。\n• 收斂止血：{{白及}}（反烏頭）；{{仙鶴草}}（收斂止血、截瘧、止痢、解毒、補虛「脫力草」）；{{灶心土}}（溫中止血、止嘔、止瀉，先煎30~60g）。\n• 溫經止血：{{艾葉}}（溫經止血、散寒止痛、外用祛濕止癢）；{{炮薑}}（溫經止血、溫中止痛）。'
+          },
+          {
+            title: '🌺 第十二章 活血祛瘀藥四大分類全覽',
+            body: '• 活血止痛：{{川芎}}（上行頭目治諸般頭痛，下行血海治痛經閉經）；{{延胡索}}（「能行血中氣滯，氣中血滯，故專治一身上下諸痛」，醋制止痛力倍增）；{{鬱金}}（活血止痛、行氣解郁、清心涼血、利膽退黃，畏丁香）；{{薑黃}}（破血行氣、通經止痛，善治風濕肩臂疼痛）；{{乳香}}（偏行氣伸筋止痛）與{{沒藥}}（偏散血化瘀止痛）。\n• 活血調經：{{丹參}}（活血祛瘀、通經止痛、清心除煩、涼血消癰，一味丹參功同四物，反藜蘆）；{{紅花}}（少用和血，多用破血）；{{桃仁}}（活血祛瘀、潤腸通便、止咳平喘）；{{益母草}}（活血調經、利尿消腫、清熱解毒）；{{雞血藤}}（活血補血、調經止痛、舒筋活絡）；{{五靈脂}}（活血止痛、化瘀止血，畏人參）；{{牛膝}}（引血下行）。\n• 活血療傷與破血消癥：{{土鱉蟲}}（破血逐瘀、續筋接骨）；{{自然銅}}（醋淬用）；{{骨碎補}}（療傷止痛、補腎強骨）；{{穿山甲}}（活血消癥、通經下乳、消腫排膿）；{{莪朮}}（偏破血行氣消積）與{{三棱}}（偏破血行氣止痛，三棱畏牙硝）；{{水蛭}}（破血通經、逐瘀消癥，研末吞服1~1.5g）。'
+          }
+        ],
+        oneLiner: '【桃仁】與【杏仁】對比：桃仁善活血祛瘀、潤腸通便、兼止咳平喘；杏仁善降氣止咳平喘、兼潤腸通便（無活血之功）！',
+        examTrap: '【五靈脂】炒用止血、生用活血止痛，且【人參畏五靈脂】（十九畏），組方時切勿同用（失笑散主藥為蒲黃、五靈脂）。'
+      },
+      {
+        id: 'zy-601',
+        subject: 'zhongyao',
+        chapter: 'zy-6',
+        section: '各論（13-16章：化痰止咳平喘・安神・息風・開竅藥）',
+        title: '半夏南星、川貝浙貝、安神藥、平肝息風藥與開竅四藥全精要',
+        highYield: true,
+        svgKey: null,
+        badges: ['半夏vs天南星', '川貝vs浙貝', '朱砂忌火煅', '鉤藤後下羚羊角另煎', '開竅四藥'],
+        summaryPoints: [
+          '{{半夏}}（燥濕化痰、降逆止嘔、消痞散結，反烏頭）；{{川貝母}}（甘微寒，潤肺化痰止咳）vs {{浙貝母}}（苦寒，清熱化痰散結）。',
+          '{{朱砂}}（重鎮安神，{{水飛沖服，忌火煅}}）；{{鉤藤}}（息風定驚清熱平肝，{{後下}}勿久煎）；{{羚羊角}}（{{另煎}}2小時或磨汁沖服）。',
+          '開竅四藥：{{麝香}}（溫開通經，孕婦禁用）、{{冰片}}（涼開清熱）、{{蘇合香}}（溫開寒閉）、{{石菖蒲}}（唯一可入煎劑，化濕豁痰）。'
+        ],
+        details: [
+          {
+            title: '🫁 第十三章 化痰止咳平喘藥全覽',
+            body: '• 溫化寒痰：{{半夏}}（法半夏偏燥濕，薑半夏偏止嘔，竹瀝半夏偏清熱化痰）；{{天南星}}（燥濕化痰、祛風止痙；膽南星苦涼，清熱化痰、息風定驚）；{{禹白附}}（祛風痰、定驚搐、解毒散結，治頭面部風痰）；{{白芥子}}（溫肺豁痰利氣、散結通絡止痛，治「{{皮里膜外之痰}}」及陰疽流注）；{{旋覆花}}（降氣、消痰、行水、止嘔，包煎）。\n• 清化熱痰：{{川貝母}} vs {{浙貝母}}（均反烏頭）；{{瓜蔞}}（清熱滌痰、寬胸散結、潤燥滑腸，反烏頭）；{{竹茹}}（清熱化痰、除煩止嘔，胃熱嘔吐要藥）；{{礞石}}（墜痰下氣、平肝鎮驚，先煎）；{{海藻/昆布}}（消痰軟堅散結、利水消腫，海藻反甘草）；{{桔梗}}（宣肺、利咽、祛痰、排膿，載藥上行「舟楫之劑」）。\n• 止咳平喘：{{苦杏仁}}、{{紫蘇子}}、{{百部}}（潤肺下氣止咳、殺蟲滅虱）；{{紫菀}}（偏化痰止咳）與{{款冬花}}（偏止咳下氣）；{{桑白皮}}（瀉肺平喘、利水消腫）vs {{葶藶子}}（力更峻猛，包煎）；{{枇杷葉}}（清肺止咳、降逆止嘔）；{{白果}}（斂肺定喘、止帶縮尿，有小毒）。'
+          },
+          {
+            title: '🌙 第十四至十六章 安神・平肝息風・開竅藥全覽',
+            body: '• 安神藥：{{朱砂}}（水飛0.1~0.5g，忌火煅）；{{磁石}}（鎮驚安神、平肝潛陽、聰耳明目、納氣平喘，先煎）；{{龍骨}}（鎮驚安神、平肝潛陽、收斂固澀，先煎）；{{琥珀}}（鎮驚安神、活血散瘀、利尿通淋，入丸散1.5~3g）；{{酸棗仁}}（養心補肝、寧心安神、斂汗、生津）；{{柏子仁}}（養心安神、潤腸通便、止汗）；{{遠志}}（安神益智、交通心腎、祛痰、消腫）；{{合歡皮}}（解郁安神、活血消腫）。\n• 平肝潛陽息風：{{石決明}}（平肝潛陽、清肝明目，先煎）；{{牡蠣}}（重鎮安神、潛陽補陰、軟堅散結，先煎，煅用收斂固澀制酸）；{{代赭石}}（平肝潛陽、重鎮降逆、涼血止血，先煎）；{{羚羊角}}（0.3~0.6g另煎）；{{牛黃}}（清心、豁痰、開竅、涼肝、息風、解毒，入丸散0.15~0.35g，孕婦禁用）；{{鉤藤}}（後下）；{{天麻}}（息風止痙、平抑肝陽、祛風通絡，治一切內外風眩暈頭痛要藥）；{{全蝎/蜈蚣}}（息風鎮痙、攻毒散結、通絡止痛，研末吞服）；{{地龍}}（清熱定驚、通絡、平喘、利尿）；{{僵蠶}}（息風止痙、祛風止痛、化痰散結）。'
+          }
+        ],
+        oneLiner: '【白果】斂肺定喘、止帶縮尿（收澀平喘）；【葶藶子/桑白皮】瀉肺平喘、利水消腫（苦寒瀉肺實喘）！',
+        examTrap: '【龍骨】與【牡蠣】均能重鎮安神、平肝潛陽、收斂固澀，但牡蠣咸寒更能【軟堅散結】（治瘰疬痰核癥瘕）。'
+      },
+      {
+        id: 'zy-701',
+        subject: 'zhongyao',
+        chapter: 'zy-7',
+        section: '各論（17-20章：補虛・收澀・湧吐・外用藥）',
+        title: '補虛藥（補氣・補陽・補血・補陰）與收澀藥核心鑑別全精要',
+        highYield: true,
+        svgKey: null,
+        badges: ['參芪朮草', '鹿茸杜仲補骨脂', '熟地當歸白芍首烏', '龜板vs鱉甲', '五味子山茱萸'],
+        summaryPoints: [
+          '{{人參}}（大補元氣、復脈固脫，反藜蘆畏五靈脂）；{{西洋參}}（補氣養陰、清熱生津）；{{黨參}}（無固脫之功）；{{黃芪}}（補氣升陽、固表止汗、利水托毒）。',
+          '{{熟地黃}}（補血滋陰、益精填髓）；{{當歸}}（歸頭止血、歸身補血、歸尾破血）；{{龜板}}（偏補心腎強筋骨）vs {{鱉甲}}（偏退骨蒸虛熱、軟堅散結）。',
+          '{{五味子}}（收斂固澀、益氣生津、補腎寧心）；{{山茱萸}}（補益肝腎、收斂固澀，既補陰又助陽）；{{烏梅}}（斂肺、澀腸、生津、安蛔）。'
+        ],
+        details: [
+          {
+            title: '👑 第十七章 補虛藥（補氣・補陽・補血・補陰）全覽',
+            body: '• 補氣藥：{{人參}}（另煎）；{{西洋參}}；{{黨參}}；{{太子參}}（益氣健脾、生津潤肺「清補之品」）；{{黃芪}}（生用固表利水托毒，炙用補中益氣）；{{白朮}}（健脾益氣、燥濕利水、止汗、安胎）；{{山藥}}（補脾養胃、生津益肺、補腎澀精）；{{甘草}}（補脾益氣、清熱解毒、祛痰止咳、緩急止痛、調和諸藥，反海藻大戟甘遂芫花）。\n• 補陽藥：{{鹿茸}}（壯腎陽、益精血、強筋骨、調沖任、托瘡毒，研末吞服1~2g）；{{淫羊藿/巴戟天}}（補腎陽、強筋骨、祛風濕）；{{杜仲}}（補肝腎、強筋骨、安胎）；{{續斷}}（補肝腎、強筋骨、續折傷、止崩漏，補而不滯）；{{補骨脂}}（補腎壯陽、固精縮尿、溫脾止瀉、納氣平喘，五更泄要藥）；{{益智仁}}（暖腎固精縮尿、溫脾止瀉攝唾）；{{菟絲子}}（補益肝腎、固精縮尿、安胎、明目、止瀉，陰陽並補）；{{冬蟲夏草}}（補腎益肺、止血化痰）；{{蛤蚧}}（補肺益腎、納氣平喘、助陽益精，研末吞服）。\n• 補血藥：{{熟地黃}}（配砂仁陳皮防滋膩礙胃）；{{當歸}}；{{白芍}}（養血調經、斂陰止汗、柔肝止痛、平抑肝陽，反藜蘆）；{{阿膠}}（補血滋陰、潤燥、止血，烊化3~9g）；{{何首烏}}（制用補肝腎益精血烏鬚髮，生用解毒消癰截瘧潤腸通便，忌鐵器）；{{龍眼肉}}（補益心脾、養血安神）。\n• 補陰藥：{{北沙參/南沙參}}（養陰清肺、益胃生津，反藜蘆）；{{麥冬}}（養陰生津、潤肺清心）vs {{天冬}}（養陰潤燥、清肺生津，寒潤力更強）；{{石斛}}（益胃生津、滋陰清熱，先煎）；{{玉竹}}（養陰潤燥、生津止渴，滋陰而不戀邪）；{{黃精}}（補氣養陰、健脾、潤肺、益腎）；{{百合}}（養陰潤肺、清心安神）；{{枸杞子}}（滋補肝腎、益精明目）；{{女貞子}}（滋補肝腎、明目烏髮）；{{龜板}}（先煎）vs {{鱉甲}}（先煎）。'
+          },
+          {
+            title: '🔒 第十八至二十章 收澀藥・湧吐藥・外用藥全覽',
+            body: '• 收澀藥：{{五味子}}；{{烏梅}}；{{五倍子}}（斂肺降火、澀腸止瀉、斂汗、止血、收濕斂瘡）；{{浮小麥}}（固表止汗、益氣、除熱，治自汗盜汗）；{{麻黃根}}（專於止汗）；{{訶子}}（澀腸止瀉、斂肺利咽開音，煨用止瀉、生用利咽開音）；{{肉豆蔻}}（澀腸止瀉、溫中行氣，煨用去油）；{{赤石脂}}（澀腸止瀉、收斂止血、斂瘡生肌，畏官桂）；{{蓮子}}（補脾止瀉、止帶、益腎澀精、養心安神）vs {{芡實}}（益腎固精、補脾止瀉、除濕止帶）；{{山茱萸}}；{{金櫻子}}（固精縮尿、固崩止帶、澀腸止瀉）；{{桑螵蛸}}（固精縮尿、補腎助陽）；{{覆盆子}}（益腎固精縮尿、養肝明目）；{{海螵蛸}}（收斂止血、澀精止帶、制酸止痛、收濕斂瘡）。\n• 湧吐與外用：{{瓜蒂/常山}}（湧吐痰食，常山兼截瘧）；{{硫黃}}（外用解毒殺蟲療瘡，內服補火助陽通便）；{{雄黃}}（解毒殺蟲、燥濕祛痰，內服0.05~0.1g忌火煅）；{{白礬}}（外用解毒殺蟲燥濕止癢，內服止血止瀉祛風痰）。'
+          }
+        ],
+        oneLiner: '【龜板】與【鱉甲】對比：龜板偏補心腎（養血補心、強筋骨、固經止崩）；鱉甲偏入肝經（退骨蒸虛熱、軟堅散結消癥瘕）！',
+        examTrap: '【訶子】煨用偏澀腸止瀉，生用偏斂肺利咽開音；【黃精】為氣陰雙補之品，既補脾氣又滋肺腎之陰。'
+      },
+
+      // ==================== 四、《方劑學》（許濟群五版） ====================
+      {
+        id: 'fj-001',
+        subject: 'fangji',
+        chapter: 'fj-0',
+        section: '上篇總論（八法・七方十劑・君臣佐使・組成變化）',
+        title: '程鍾齡八法、組方原則「君臣佐使」與方劑組成變化三種形式',
+        highYield: true,
+        svgKey: 'junchen',
+        badges: ['八法汗吐下和溫清消補', '君臣佐使', '藥味加減', '藥量加減', '劑型更換'],
+        summaryPoints: [
+          '清代程鍾齡《醫學心悟》歸納「{{汗、和、下、消、吐、清、溫、補}}」八法。',
+          '佐藥三義：①{{佐助藥}}（配合君臣）；②{{佐制約}}（減毒制峻）；③{{反佐藥}}（病重邪甚防寒熱格拒）。',
+          '組成變化三形式：①{{藥味加減}}；②{{藥量加減}}（如小承氣湯與厚朴三物湯）；③{{劑型更換}}（如理中丸與人參湯）。'
+        ],
+        details: [
+          {
+            title: '📜 七方十劑、君臣佐使與組成變化經典例證',
+            body: '• 七方（首見於《內經》）：大方、小方、緩方、急方、奇方、偶方、復方。\n• 十劑（北齊徐之才《藥對》）：宣、通、補、泄、輕、重、滑、澀、燥、濕。\n• 藥量加減變化經典對比：藥物組成完全相同，僅用量比例改變使功用主治改變——{{小承氣湯}}（大黃四兩、厚朴二兩、枳實三枚，攻下熱結為主）vs {{厚朴三物湯}}（厚朴八兩、大黃四兩、枳實五枚，行氣除滿為主）；{{桂枝湯}}倍芍藥加飴糖即{{小建中湯}}；{{四逆湯}}加重附子乾薑即{{通脈四逆湯}}。'
+          }
+        ],
+        oneLiner: '使藥兩大任務：①引經報使（引諸藥直達病所，如桔梗載藥上行、牛膝引血下行）；②調和諸藥（如炙甘草）！',
+        examTrap: '【四逆散】（柴胡、枳實、芍藥、炙甘草）與【四逆湯】（生附子、乾薑、炙甘草）並非「劑型更換」，兩者組成與病機完全不同！'
+      },
+      {
+        id: 'fj-101',
+        subject: 'fangji',
+        chapter: 'fj-1',
+        section: '下篇（1-3章：解表劑・瀉下劑・和解劑）',
+        title: '麻黃桂枝、銀翹桑菊、三承氣湯、十棗湯、小柴胡與逍遙散全精解',
+        highYield: true,
+        svgKey: null,
+        badges: ['麻黃湯vs桂枝湯', '銀翹散vs桑菊飲', '三承氣湯對比', '小柴胡湯', '逍遙散/痛瀉要方'],
+        summaryPoints: [
+          '{{麻黃湯}}（麻桂杏炙草，辛溫發汗平喘，表實無汗）vs {{桂枝湯}}（桂芍姜棗炙草，解肌調和營衛，表虛有汗）。',
+          '{{大承氣湯}}（大黃後下、芒硝溶服、厚朴、枳實，治「{{痞、滿、燥、實}}」）；{{小承氣湯}}無芒硝；{{調胃承氣湯}}無枳實厚朴有甘草。',
+          '{{小柴胡湯}}（柴胡、黃芩、人參、半夏、炙草、姜、棗，和解少陽）；{{逍遙散}}（柴歸芍朮苓草薄荷燒薑，疏肝養血健脾）。'
+        ],
+        details: [
+          {
+            title: '🍃 第一章 解表劑全譜系名方（組成・功用・主治）',
+            body: '• {{麻黃湯}}：麻黃9g(君)、桂枝6g(臣)、杏仁6g(佐)、炙甘草3g(使)——發汗解表，宣肺平喘（外感風寒表實證）。\n• {{桂枝湯}}：桂枝9g(君)、芍藥9g(臣)、炙甘草6g(佐使)、生薑9g(佐)、大棗3枚(佐)——解肌發表，調和營衛（外感風寒表虛證，服後啜熱稀粥）。\n• {{九味羌活湯}}：羌活、防風、蒼朮、細辛、川芎、白芷、生地黃、黃芩、甘草——發汗祛濕，兼清里熱（外感風寒濕邪兼里熱口苦微渴）。\n• {{小青龍湯}}：麻黃、芍藥、細辛、乾薑、炙甘草、桂枝、半夏、五味子——解表散寒，溫肺化飲（外感風寒、水飲內停喘咳痰多清稀）。\n• {{銀翹散}}：連翹、銀花、桔梗、薄荷、竹葉、生甘草、荊芥穗、淡豆豉、牛蒡子——辛涼透表，清熱解毒（「{{辛涼平劑}}」）。\n• {{桑菊飲}}：桑葉、菊花、杏仁、連翹、薄荷、桔梗、甘草、葦根——疏風清熱，宣肺止咳（「{{辛涼輕劑}}」）。\n• {{麻杏甘石湯}}：麻黃6g、杏仁9g、炙甘草6g、石膏24g——辛涼宣泄，清肺平喘（邪熱壅肺喘咳，有汗無汗皆可用）。\n• {{柴葛解肌湯}}：柴胡、葛根、甘草、黃芩、羌活、白芷、芍藥、桔梗（加石膏生薑大棗）——解肌清熱，治太陽陽明合病（惡寒漸輕、身熱增盛、眼眶痛鼻干不眠）。\n• {{敗毒散}}：柴胡、前胡、川芎、枳殼、羌活、獨活、茯苓、桔梗、人參、甘草——散寒祛濕，益氣解表（喻昌用以治外邪陷里痢疾稱「{{逆流挽舟}}」）。\n• {{再造散}}（陽虛外感風寒，參芪桂附細羌防芎芍草姜棗）；{{加減葳蕤湯}}（陰虛外感風熱，玉竹蔥白桔梗白薇淡豆豉薄荷炙草紅棗）。'
+          },
+          {
+            title: '⚡ 第二章 瀉下劑 & 第三章 和解劑全譜系名方',
+            body: '• {{大承氣湯}}（大黃12g後下、厚朴24g、枳實12g、芒硝9g溶服）；{{小承氣湯}}；{{調胃承氣湯}}；{{大陷胸湯}}（大黃、芒硝、甘遂末，瀉熱逐水，治水熱互結結胸證）；{{大黃附子湯}}（大黃、附子、細辛，溫里散寒通便止痛，治寒積里實證）；{{溫脾湯}}（附子、大黃、芒硝、當歸、乾薑、人參、甘草，攻下冷積、溫補脾陽）；{{三物備急丸}}（大黃、乾薑、巴豆霜，攻逐寒積，治寒實冷積卒然心腹脹痛如錐刺）；{{麻子仁丸}}（脾約丸：麻子仁、芍藥、枳實、大黃、厚朴、杏仁，潤腸泄熱行氣通便）；{{濟川煎}}（當歸、牛膝、肉蓯蓉、澤瀉、升麻、枳殼，溫腎益精潤腸通便）；{{十棗湯}}（芫花、甘遂、大戟等分為末，大棗十枚煎湯清晨空腹送服，攻逐水飲治懸飲實水）；{{新加黃龍湯}}（瀉熱通便、滋陰益氣，治熱結里實兼氣陰兩虛）；{{增液承氣湯}}（玄參、麥冬、生地＋大黃、芒硝，「{{增水行舟}}」）。\n• {{小柴胡湯}}（柴胡12g、黃芩9g、人參6g、半夏9g、炙甘草6g、生薑9g、大棗4枚）；{{蒿芩清膽湯}}（青蒿、竹茹、半夏、赤茯苓、黃芩、枳殼、陳皮、碧玉散——清膽利濕、和胃化痰，治少陽濕熱痰濁證）；{{達原飲}}（檳榔、厚朴、草果、知母、芍藥、黃芩、甘草——開達膜原、辟穢化濁，治瘟疫或瘧疾邪伏膜原）；{{四逆散}}（柴胡、枳實、芍藥、炙甘草——透邪解郁、疏肝理脾）；{{逍遙散}}（加丹皮、梔子為加味逍遙散）；{{痛瀉要方}}（白朮9g君、白芍6g、陳皮4.5g、防風3g）；{{半夏瀉心湯}}（半夏、黃芩、乾薑、人參、炙甘草、黃連、大棗——寒熱平調、消痞散結）。'
+          }
+        ],
+        oneLiner: '三承氣湯記法：大承氣「痞滿燥實」全包；小承氣無芒硝（唔燥）；調胃承氣無枳朴（唔脹）！',
+        examTrap: '【痛瀉要方】君藥係【白朮】（燥濕健脾），臣藥白芍，佐藥陳皮，使藥防風；【十棗湯】用大棗十枚煎湯送服，意在【益氣護胃，緩和甘遂大戟芫花峻烈毒性】。'
+      },
+      {
+        id: 'fj-201',
+        subject: 'fangji',
+        chapter: 'fj-2',
+        section: '下篇（4-5章：清熱劑・祛暑劑）',
+        title: '白虎、清營犀角、黃連解毒、普濟消毒、龍膽瀉肝、左金丸、芍藥湯與青蒿鱉甲',
+        highYield: true,
+        svgKey: null,
+        badges: ['白虎湯', '清營透熱轉氣', '犀角涼血散血', '左金丸6:1', '青蒿鱉甲先入後出'],
+        summaryPoints: [
+          '{{白虎湯}}（石膏30g、知母9g、炙甘草3g、粳米9g，清熱生津）；{{清營湯}}（配銀花連翹竹葉促「{{透熱轉氣}}」）；{{犀角地黃湯}}（{{涼血散血}}）。',
+          '{{左金丸}}（黃連:吳茱萸 = {{6:1}}，清肝瀉火、降逆止嘔，「{{實則瀉其子}}」兼反佐）；{{龍膽瀉肝湯}}（清瀉肝膽實火、清利肝經濕熱）。',
+          '{{青蒿鱉甲湯}}（青蒿、鱉甲、生地、知母、丹皮，「{{先入後出}}」，治溫病後期「{{夜熱早涼，熱退無汗}}」）。'
+        ],
+        details: [
+          {
+            title: '❄️ 第四章 清熱劑（氣分・營血・清熱解毒・臟腑・清虛熱）全譜系',
+            body: '• 清氣分熱：{{白虎湯}}；{{竹葉石膏湯}}（竹葉、石膏、半夏、麥冬、人參、甘草、粳米——清熱生津、益氣和胃，治傷寒溫病余熱未清、氣津兩傷）。\n• 清營涼血：{{清營湯}}；{{犀角地黃湯}}（犀角、生地、芍藥、丹皮）。\n• 清熱解毒：{{黃連解毒湯}}（黃連、黃芩、黃柏、梔子，瀉火解毒治三焦火毒）；{{涼膈散}}（大黃、朴硝、甘草、山梔子、薄荷、黃芩、連翹、竹葉，瀉火通便、清上泄下）；{{普濟消毒飲}}（黃芩、黃連、陳皮、甘草、玄參、柴胡、桔梗、連翹、板藍根、馬勃、牛蒡子、薄荷、僵蠶、升麻——疏風散邪、清熱解毒，治大頭瘟）；{{清瘟敗毒飲}}（白虎湯＋犀角地黃湯＋黃連解毒湯加減，大清氣血兩燔）。\n• 清臟腑熱：{{導赤散}}（生地黃、木通、生甘草梢、竹葉——清心利水養陰，治心經火熱或心移熱於小腸）；{{龍膽瀉肝湯}}（龍膽草、黃芩、梔子、澤瀉、木通、車前子、當歸、生地、柴胡、甘草）；{{左金丸}}；{{瀉白散}}（桑白皮、地骨皮、炙甘草、粳米——清瀉肺熱、止咳平喘，治肺熱喘咳「培土生金」）；{{清胃散}}（生地、當歸、丹皮、黃連、升麻，治胃火牙痛）；{{瀉黃散}}（藿香、梔子、石膏、甘草、防風，瀉脾胃伏火）；{{玉女煎}}（石膏、熟地、麥冬、知母、牛膝——清胃熱、滋腎陰，治胃熱陰虛牙痛消渴）；{{芍藥湯}}（芍藥重用、當歸、黃連、檳榔、木香、甘草、大黃、黃芩、官桂——清熱燥濕、調氣和血，治濕熱痢疾，「{{行血則便膿自愈，調氣則後重自除}}」）；{{白頭翁湯}}（白頭翁、黃柏、黃連、秦皮——清熱解毒、涼血止痢，治熱毒血痢）。\n• 清虛熱：{{青蒿鱉甲湯}}；{{清骨散}}（銀柴胡、胡黃連、秦艽、鱉甲、地骨皮、青蒿、知母、甘草——清虛熱、退骨蒸）；{{當歸六黃湯}}（當歸、生地、熟地、黃連、黃芩、黃柏、黃芪——滋陰瀉火、固表止汗，治陰虛火旺盜汗）。'
+          },
+          {
+            title: '☀️ 第五章 祛暑劑全譜系名方',
+            body: '• {{清絡飲}}（鮮荷葉邊、鮮銀花、西瓜翠衣、鮮扁豆花、絲瓜皮、鮮竹葉心——祛暑清熱，治暑熱傷肺輕證）。\n• {{新加香薷飲}}（香薷、銀花、鮮扁豆花、厚朴、連翹——祛暑解表、清熱化濕，治夏月感寒飲冷陰暑證）。\n• {{六一散}}（滑石18g、甘草3g，比例 {{6:1}}——清暑利濕；加辰砂為益元散、加薄荷為雞蘇散、加青黛為碧玉散）。\n• {{王氏清暑益氣湯}}（西洋參、石斛、麥冬、黃連、竹葉、荷梗、知母、甘草、粳米、西瓜翠衣——清暑益氣、養陰生津）。'
+          }
+        ],
+        oneLiner: '三條治痢名方分清：濕熱痢疾（膿血相兼、里急後重）用【芍藥湯】；熱毒血痢（赤多白少）用【白頭翁湯】；外邪陷里（表證未解下利）用【葛根芩連湯】！',
+        examTrap: '【青蒿鱉甲湯】治「夜熱早涼，熱退【無汗】」；若陰虛盜汗（有汗）則非所宜（盜汗有火宜當歸六黃湯）。'
+      },
+      {
+        id: 'fj-301',
+        subject: 'fangji',
+        chapter: 'fj-3',
+        section: '下篇（6-7章：溫里劑・表里雙解劑）',
+        title: '理中丸、吳茱萸湯、小建中湯、四逆湯類方及大柴胡・葛根芩連湯',
+        highYield: true,
+        svgKey: null,
+        badges: ['理中丸', '吳茱萸湯重用生薑', '小建中湯', '四條四逆方鑑別', '大柴胡湯/葛根芩連'],
+        summaryPoints: [
+          '{{理中丸}}（人參、乾薑、炙甘草、白朮，溫中祛寒補氣健脾）；{{吳茱萸湯}}（吳茱萸、人參、重用{{生薑18g}}、大棗，溫中補虛降逆止嘔）。',
+          '四條「四逆」方：{{四逆湯}}（回陽救逆）；{{通脈四逆湯}}（陰盛格陽）；{{當歸四逆湯}}（溫經散寒養血通脈）；{{四逆散}}（透邪解郁疏肝理脾）。',
+          '{{大柴胡湯}}（小柴胡湯去人參甘草，加大黃、枳實、芍藥——和解少陽，內瀉熱結）；{{葛根黃芩黃連湯}}（解表清里治協熱下利）。'
+        ],
+        details: [
+          {
+            title: '🔥 第六章 溫里劑（溫中祛寒・回陽救逆・溫經散寒）全譜系',
+            body: '• {{理中丸}}（加附子為附子理中丸）；{{吳茱萸湯}}（治食谷欲嘔、厥陰巔頂頭痛、少陰吐利手足逆冷）；{{小建中湯}}（桂枝湯倍芍藥加飴糖30g——溫中補虛、和里緩急，治中焦虛寒肝脾不和腹痛喜溫喜按）；{{大建中湯}}（蜀椒、乾薑、人參、飴糖——溫中補虛、降逆止痛，治中陽衰弱陰寒內盛腹痛嘔吐不能食）。\n• {{四逆湯}}（生附子5~10g先煎、乾薑6~9g、炙甘草6g）；{{回陽救急湯}}（四逆湯＋六君子湯＋肉桂、五味子、麝香——回陽固脫、益氣生脈，治寒邪直中三陰真陽衰微）。\n• {{當歸四逆湯}}（當歸12g、桂枝9g、芍藥9g、細辛3g、炙甘草6g、通草6g、大棗8枚——治血虛寒凝經脈之手足厥寒、脈細欲絕）。'
+          },
+          {
+            title: '⚖️ 第七章 表里雙解劑全譜系',
+            body: '• {{大柴胡湯}}（柴胡15g、黃芩9g、芍藥9g、半夏9g、生薑15g、枳實9g、大棗4枚、大黃6g——治少陽陽明合病）。\n• {{防風通聖散}}（防風、荊芥、麻黃、薄荷、大黃、芒硝、滑石、梔子、石膏、黃芩、連翹、桔梗、川芎、當歸、白芍、白朮、甘草——疏風解表、瀉熱通便，汗下清三法並用）。\n• {{葛根黃芩黃連湯}}（葛根15g先煎、炙甘草6g、黃芩9g、黃連9g——解表清里，治太陽病桂枝證醫反下之利遂不止、脈促喘而汗出之協熱下利）。'
+          }
+        ],
+        oneLiner: '四條「四逆」方：四逆湯「回陽救逆」，通脈四逆「格陽危證」，當歸四逆「血虛凍瘡」，四逆散「肝郁手腳凍」！',
+        examTrap: '【吳茱萸湯】中用量最大嘅係【生薑18g】（一斤），溫胃散寒、降逆止嘔；【葛根芩連湯】重用【葛根】為君（先煎），既解表又升陽止瀉。'
+      },
+      {
+        id: 'fj-401',
+        subject: 'fangji',
+        chapter: 'fj-4',
+        section: '下篇（8-11章：補益劑・安神劑・開竅劑・固澀劑）',
+        title: '補中益氣、當歸補血、歸脾、炙甘草、六味腎氣、涼開三寶及玉屏風',
+        highYield: true,
+        svgKey: null,
+        badges: ['補中益氣甘溫除大熱', '當歸補血5:1', '炙甘草湯生地一斤', '六味三補三瀉', '涼開三寶', '玉屏風散/四神丸'],
+        summaryPoints: [
+          '{{補中益氣湯}}（重用黃芪配參朮草歸陳升柴，升陽舉陷、甘溫除大熱）；{{當歸補血湯}}（黃芪:當歸 = {{5:1}}，補氣生血）。',
+          '{{六味地黃丸}}（{{三補三瀉}}：熟地8、山茱萸4、山藥4；澤瀉3、茯苓3、丹皮3）；加桂枝附子即{{腎氣丸}}（「{{陰中求陽}}」）。',
+          '涼開三寶：{{安宮牛黃丸}}（最涼清熱解毒）；{{紫雪}}（長於息風止痙）；{{至寶丹}}（長於芳香開竅、化濁解毒）。'
+        ],
+        details: [
+          {
+            title: '👑 第八章 補益劑（補氣・補血・氣血雙補・補陰・補陽）全譜系',
+            body: '• 補氣：{{四君子湯}}（人參、白朮、茯苓、炙甘草）；{{參苓白朮散}}（四君子加山藥、蓮子、白扁豆、薏苡仁、砂仁、桔梗——益氣健脾、滲濕止瀉「培土生金」）；{{補中益氣湯}}；{{生脈散}}（人參9g、麥冬9g、五味子6g——益氣生津、斂陰止汗）。\n• 補血與雙補：{{四物湯}}（熟地12g、當歸9g、白芍9g、川芎6g）；{{當歸補血湯}}（黃芪30g、當歸6g）；{{歸脾湯}}（白朮、茯神、黃芪、龍眼肉、酸棗仁、人參、木香、炙甘草、當歸、遠志、生薑、大棗——益氣補血、健脾養心，治心脾兩虛及脾不統血出血）；{{炙甘草湯/復脈湯}}（炙甘草12g、生薑9g、人參6g、{{生地黃30g最大量}}、桂枝9g、阿膠6g、麥冬10g、麻仁10g、大棗10枚，清酒水煎——益氣滋陰、通陽復脈，治脈結代心動悸）；{{八珍湯}}（四君＋四物，加黃芪肉桂即十全大補湯）。\n• 補陰：{{六味地黃丸}}；{{左歸丸}}（純補無瀉：熟地、山藥、枸杞、山茱萸、川牛膝、菟絲子、鹿角膠、龜板膠）；{{大補陰丸}}（熟地、龜板、黃柏、知母，豬脊髓蜂蜜為丸——滋陰降火）；{{一貫煎}}（北沙參、麥冬、當歸、生地黃、枸杞子、川楝子——滋陰疏肝，治肝腎陰虛肝氣郁滯胸脘脅痛吞酸）。\n• 補陽：{{腎氣丸}}（干地黃、山藥、山茱萸、澤瀉、茯苓、丹皮、桂枝、附子）；{{右歸丸}}（熟地、山藥、山茱萸、枸杞、鹿角膠、菟絲子、杜仲、當歸、肉桂、附子）。'
+          },
+          {
+            title: '🌙 第九至十一章 安神劑・開竅劑・固澀劑全譜系',
+            body: '• 安神劑：{{朱砂安神丸}}（朱砂、黃連、炙甘草、生地黃、當歸——鎮心安神、清熱養血）；{{酸棗仁湯}}（酸棗仁15g、甘草3g、知母6g、茯苓6g、川芎6g——養血安神、清熱除煩，治肝血不足虛煩不眠）；{{天王補心丹}}（生地為君配二冬玄參丹參當歸人參茯苓五味子遠志二仁桔梗朱砂——滋陰養血、補心安神，治心腎不交失眠）；{{甘麥大棗湯}}（甘草、小麥、大棗——養心安神、和中緩急，治婦人臟躁）。\n• 開竅劑：涼開三寶（{{安宮牛黃丸}}、{{紫雪}}、{{至寶丹}}）；溫開（{{蘇合香丸}}——芳香開竅、行氣止痛，治寒閉神昏）。\n• 固澀劑：{{玉屏風散}}（黃芪18g、白朮6g、防風6g——益氣固表止汗）；{{牡蠣散}}（煅牡蠣、黃芪、麻黃根、浮小麥——斂陰止汗、益氣固表）；{{真人養臟湯}}（罌粟殼、肉豆蔻、訶子、肉桂、人參、白朮、當歸、白芍、木香、炙甘草——澀腸固脫、溫補脾腎）；{{四神丸}}（補骨脂12g、肉豆蔻6g、五味子6g、吳茱萸3g、生薑、大棗——溫腎暖脾、固腸止瀉，治五更泄）；{{金鎖固精丸}}（沙苑子、芡實、蓮須、龍骨、牡蠣，蓮子粉糊丸——澀精止遺）；{{桑螵蛸散}}（調補心腎、澀精止遺）；{{固沖湯}}（白朮、黃芪、龍骨、牡蠣、山茱萸、白芍、海螵蛸、茜草、棕櫚炭、五倍子——固沖攝血、益氣健脾）；{{完帶湯}}（白朮30g、山藥30g、人參、白芍、車前子、蒼朮、甘草、陳皮、黑芥穗、柴胡——補脾疏肝、化濕止帶）。'
+          }
+        ],
+        oneLiner: '涼開三寶口訣：「安宮最涼解毒強，紫雪鎮痙治抽搐，至寶化濁開竅香」；當歸補血湯黃芪係當歸嘅 5 倍！',
+        examTrap: '【左歸丸】與【右歸丸】均無「三瀉」（茯苓、澤瀉、丹皮），純補無瀉；【炙甘草湯】中用量最大嘅係【生地黃（一斤）】。'
+      },
+      {
+        id: 'fj-501',
+        subject: 'fangji',
+        chapter: 'fj-5',
+        section: '下篇（12-15章：理氣劑・理血劑・治風劑・治燥劑）',
+        title: '越鞠丸、半夏厚朴、血府逐瘀、補陽還五、鎮肝熄風與清燥救肺湯',
+        highYield: true,
+        svgKey: null,
+        badges: ['越鞠丸治六郁', '血府逐瘀一升一降', '補陽還五生黃芪四兩', '鎮肝熄風懷牛膝', '清燥救肺湯'],
+        summaryPoints: [
+          '{{血府逐瘀湯}}（桃紅四物合四逆散加桔梗、牛膝——活血祛瘀行氣止痛，桔梗載藥上行、牛膝引血下行）；{{補陽還五湯}}（重用{{生黃芪120g}}為君）。',
+          '{{鎮肝熄風湯}}（重用{{懷牛膝30g}}為君引血下行，妙佐{{川楝子、生麥芽、茵陳}}清泄肝陽、條達肝氣）；{{羚角鉤藤湯}}涼肝息風。',
+          '外燥三方：{{杏蘇散}}（涼燥）；{{桑杏湯}}（溫燥輕證）；{{清燥救肺湯}}（溫燥重證）；內燥：{{麥門冬湯}}（麥冬:半夏=7:1）、{{百合固金湯}}。'
+        ],
+        details: [
+          {
+            title: '🌬️ 第十二章 理氣劑 & 第十三章 理血劑全譜系',
+            body: '• 理氣劑：{{越鞠丸}}（蒼朮、香附、川芎、神曲、梔子——行氣解郁治六郁，無治寒郁藥）；{{半夏厚朴湯}}（半夏、厚朴、茯苓、生薑、蘇葉——治梅核氣）；{{枳實薤白桂枝湯}}（通陽散結、祛痰下氣，治胸痹）；{{天台烏藥散}}（行氣疏肝、散寒止痛，治小腸疝氣）；{{蘇子降氣湯}}（降氣平喘、祛痰止咳，治上實下虛喘咳）；{{定喘湯}}（白果、麻黃、蘇子、甘草、款冬花、杏仁、桑白皮、黃芩、半夏——宣肺降氣、清熱化痰）；{{旋覆代赭湯}}（降逆化痰、益氣和胃）；{{橘皮竹茹湯}}（降逆止嘔、益氣清熱）。\n• 活血祛瘀：{{桃核承氣湯}}（桃仁、大黃、桂枝、炙甘草、芒硝——破血下瘀，治下焦蓄血證）；{{血府逐瘀湯}}；{{補陽還五湯}}；{{復元活血湯}}（柴胡、瓜蔞根、當歸、紅花、甘草、穿山甲、大黃、桃仁——活血祛瘀、疏肝通絡，治跌打損傷瘀血留於脅下）；{{溫經湯}}（吳茱萸、當歸、芍藥、川芎、人參、桂枝、阿膠、丹皮、生薑、甘草、半夏、麥冬——溫經散寒、養血祛瘀）；{{生化湯}}（全當歸24g、川芎9g、桃仁6g、炮薑1.5g、炙甘草1.5g，黃酒童便煎——養血祛瘀、溫經止痛）；{{桂枝茯苓丸}}（桂枝、茯苓、牡丹皮、桃仁、芍藥等分——活血化瘀、緩消癥塊）。\n• 止血劑：{{十灰散}}（大薊、小薊、荷葉、側柏葉、白茅根、茜草、山梔、大黃、牡丹皮、棕櫚皮燒灰存性——涼血止血，治血熱妄行上部出血）；{{咳血方}}（青黛、瓜蔞仁、海粉、梔子、訶子——清肝寧肺、涼血止血「佐金平木」）；{{小薊飲子}}（涼血止血、利水通淋，治熱結下焦血淋尿血）；{{黃土湯}}（灶心土30g先煎、甘草、干地黃、白朮、附子、阿膠、黃芩——溫陽健脾、養血止血，治陽虛便血遠血）。'
+          },
+          {
+            title: '🍃 第十四章 治風劑 & 第十五章 治燥劑全譜系',
+            body: '• 疏散外風：{{川芎茶調散}}（薄荷用量最大，清茶調服，疏風止痛治外感頭痛）；{{牽正散}}（白附子、僵蠶、全蝎等分熱酒調服，治風痰阻絡口眼喎斜）；{{玉真散}}（祛風化痰、定搐止痙，治破傷風）；{{消風散}}（疏風養血、清熱除濕，治風疹濕疹）。\n• 平息內風：{{羚角鉤藤湯}}；{{鎮肝熄風湯}}；{{天麻鉤藤飲}}（天麻、鉤藤、石決明、梔子、黃芩、川牛膝、杜仲、益母草、桑寄生、夜交藤、朱茯神——平肝息風、清熱活血、補益肝腎）；{{大定風珠}}（生白芍、阿膠、生龜板、干地黃、麻仁、五味子、生牡蠣、麥冬、炙甘草、雞子黃、鱉甲——滋陰息風，治溫病後期真陰大虧虛風內動）。\n• 治燥劑：{{杏蘇散}}（輕宣涼燥、理肺化痰）；{{桑杏湯}}（清宣溫燥、潤肺止咳）；{{清燥救肺湯}}（桑葉、石膏、甘草、人參、胡麻仁、真阿膠、麥冬、杏仁、枇杷葉——清燥潤肺、益氣養陰）；{{麥門冬湯}}（清養肺胃、降逆下氣）；{{百合固金湯}}（熟地、生地、歸身、白芍、甘草、桔梗、玄參、貝母、麥冬、百合——滋養肺腎、止咳化痰「金水相生」）。'
+          }
+        ],
+        oneLiner: '三條外燥方分清：外感涼燥用【杏蘇散】；外感溫燥輕證用【桑杏湯】；外感溫燥重證（身熱乾咳無痰氣逆而喘）用【清燥救肺湯】！',
+        examTrap: '【鎮肝熄風湯】重用【懷牛膝】引血下行；【天麻鉤藤飲】用【川牛膝】活血引血下行；【麥門冬湯】麥冬與半夏比例為【7:1】。'
+      },
+      {
+        id: 'fj-601',
+        subject: 'fangji',
+        chapter: 'fj-6',
+        section: '下篇（16-21章：祛濕・祛痰・消導・驅蟲・湧吐・癰瘍劑）',
+        title: '平胃散、藿香正氣、三仁、茵陳蒿、五苓真武、二陳、保和、烏梅丸與陽和湯',
+        highYield: true,
+        svgKey: null,
+        badges: ['三仁湯三焦分消', '五苓散vs豬苓湯', '真武湯vs實脾散', '二陳湯/溫膽湯', '陽和湯治陰疽'],
+        summaryPoints: [
+          '{{三仁湯}}（{{杏仁}}開上、{{白蔻仁}}暢中、{{生薏苡仁}}滲下，三焦分消濕溫初起；濕溫三禁：{{忌汗、忌下、忌潤}}）。',
+          '{{五苓散}}（二苓澤瀉＋白朮桂枝，溫陽化氣利水）vs {{豬苓湯}}（二苓澤瀉＋滑石阿膠，利水養陰清熱）。',
+          '{{二陳湯}}（半夏、橘紅、白茯苓、炙甘草加生薑烏梅，燥濕化痰）；{{陽和湯}}（熟地鹿角膠配麻黃肉桂白芥子，溫陽補血散寒通滯治陰疽）。'
+        ],
+        details: [
+          {
+            title: '💧 第十六章 祛濕劑五大分類全譜系',
+            body: '• 燥濕和胃：{{平胃散}}（蒼朮、厚朴、陳皮、炙甘草、生薑、大棗——燥濕運脾、行氣和胃）；{{藿香正氣散}}（藿香、紫蘇、白芷、大腹皮、茯苓、白朮、陳皮、半夏曲、厚朴、桔梗、炙甘草——解表化濕、理氣和中）。\n• 清熱祛濕：{{三仁湯}}；{{甘露消毒丹}}（飛滑石、茵陳、黃芩、石菖蒲、川貝母、木通、藿香、射干、連翹、薄荷、白豆蔻——利濕化濁、清熱解毒，治濕溫時疫濕熱並重）；{{茵陳蒿湯}}（茵陳18g、梔子9g、大黃6g——清熱、利濕、退黃，治濕熱陽黃）；{{八正散}}（車前子、瞿麥、萹蓄、滑石、山梔子仁、炙甘草、木通、大黃——清熱瀉火、利水通淋，治熱淋血淋）。\n• 利水滲濕：{{五苓散}}；{{豬苓湯}}；{{防己黃芪湯}}（防己、黃芪、甘草、白朮、生薑、大棗——益氣祛風、健脾利水，治表虛風水或風濕身重汗出惡風）。\n• 溫化寒濕：{{苓桂朮甘湯}}（茯苓12g、桂枝9g、白朮6g、炙甘草6g——溫陽化飲、健脾利濕，治中陽不足痰飲目眩心悸）；{{真武湯}}（茯苓、芍藥、白朮、生薑、炮附子——溫陽利水，治脾腎陽虛水氣內停）；{{實脾散}}（厚朴、白朮、木瓜、木香、草果仁、大腹子、附子、白茯苓、乾薑、炙甘草——溫陽健脾、行氣利水，治脾腎陽虛之「{{陰水}}」）。\n• 祛風勝濕：{{羌活勝濕湯}}（羌活、獨活、藁本、防風、炙甘草、川芎、蔓荊子——祛風勝濕止痛，治風濕在表頭身重痛）；{{獨活寄生湯}}（獨活、桑寄生、杜仲、牛膝、細辛、秦艽、茯苓、肉桂心、防風、川芎、人參、甘草、當歸、芍藥、干地黃——祛風濕、止痹痛、益肝腎、補氣血）。'
+          },
+          {
+            title: '🌿 第十七至二十一章 祛痰・消導・驅蟲・湧吐・癰瘍劑全譜系',
+            body: '• 祛痰劑：{{二陳湯}}；{{溫膽湯}}（二陳湯加竹茹、枳實——理氣化痰、和胃利膽，治膽郁痰擾虛煩不眠驚悸）；{{清氣化痰丸}}（膽南星、瓜蔞仁、黃芩、茯苓、枳實、杏仁、陳皮、半夏——清熱化痰、理氣止咳）；{{小陷胸湯}}（黃連、半夏、瓜蔞實——清熱化痰、寬胸散結，治痰熱互結小結胸證）；{{半夏白朮天麻湯}}（半夏、天麻、茯苓、橘紅、白朮、甘草、生薑、大棗——化痰息風、健脾祛濕，治風痰上擾眩暈頭痛）；{{止嗽散}}（桔梗、荊芥、紫菀、百部、白前、甘草、陳皮——宣利肺氣、疏風止咳，溫潤和平治外感咳嗽）。\n• 消導劑：{{保和丸}}（山楂18g、神曲6g、半夏9g、茯苓9g、陳皮3g、連翹3g、萊菔子3g——消食和胃）；{{枳實導滯丸}}（大黃、枳實、神曲、茯苓、黃芩、黃連、白朮、澤瀉——消導化積、清熱利濕，治濕熱食積）；{{健脾丸}}（白朮、木香、黃連、甘草、白茯苓、人參、神曲、陳皮、砂仁、麥芽、山楂、山藥、肉豆蔻——健脾和胃、消食止瀉）。\n• 驅蟲與湧吐：{{烏梅丸}}（烏梅、細辛、乾薑、黃連、當歸、附子、蜀椒、桂枝、人參、黃柏——溫臟安蛔，治臟寒蛔厥證及久痢）；{{瓜蒂散}}（瓜蒂、赤小豆，香豉湯送服，湧吐痰涎宿食）。\n• 癰瘍劑：{{仙方活命飲}}（白芷、貝母、防風、赤芍、當歸尾、甘草節、皂角刺、穿山甲、天花粉、乳香、沒藥、金銀花、陳皮——清熱解毒、消腫潰堅、活血止痛，「{{瘡瘍之聖藥，外科之首方}}」）；{{陽和湯}}（熟地黃30g、肉桂3g、麻黃2g、鹿角膠9g、白芥子6g、薑炭2g、生甘草3g——溫陽補血、散寒通滯）；{{大黃牡丹湯}}（大黃、牡丹皮、桃仁、冬瓜仁、芒硝——瀉熱破瘀、散結消腫，治腸癰初起）。'
+          }
+        ],
+        oneLiner: '【實脾散】與【真武湯】均溫陽利水治脾腎陽虛水腫，但真武湯偏於【溫腎】配芍藥護陰斂陽，實脾散偏於【溫脾行氣】配厚朴木香草果大腹子！',
+        examTrap: '【保和丸】配【連翹】意在清散食積所生之郁熱；【陽和湯】治陰疽寒凝血滯，重用熟地30g、鹿角膠9g溫補營血，少佐麻黃2g、肉桂3g通陽散寒。'
+      }
+    ];
+
+    // =========================================================================
+    // 4. 跨科智能模糊檢索字典（繁簡互通 + 粵語同義詞聯想）
+    // =========================================================================
+    const SIMPLIFIED_MAP = {
+      '虚': '虛', '阴': '陰', '阳': '陽', '证': '證', '郁': '鬱', '呕': '嘔', '泻': '瀉',
+      '湿': '濕', '热': '熱', '药': '藥', '剂': '劑', '脉': '脈', '气': '氣', '脏': '臟',
+      '经': '經', '络': '絡', '肾': '腎', '胆': '膽', '肠': '腸', '黄': '黃', '连': '連',
+      '归': '歸', '参': '參', '术': '朮', '姜': '薑', '枣': '棗', '麦': '麥', '泽': '澤',
+      '乌': '烏', '细': '細', '栀': '梔', '龙': '龍', '龟': '龜', '鳖': '鱉', '银': '銀',
+      '翘': '翹', '蝉': '蟬', '蜕': '蛻', '贼': '賊', '紧': '緊', '涩': '澀', '数': '數',
+      '迟': '遲', '缓': '緩', '谵': '譫', '郑': '鄭', '哑': '啞', '鸣': '鳴', '饮': '飲',
+      '痈': '癰', '疮': '瘡', '痫': '癇', '癫': '癲', '痉': '痙', '疟': '瘧', '闭': '閉',
+      '带': '帶', '产': '產', '恶': '惡', '风': '風', '疫': '疫', '惊': '驚', '补': '補'
+    };
+
+    const SYNONYM_DICT = {
+      '失眠': ['不寐', '心腎不交', '天王補心丹', '酸棗仁湯', '朱砂安神丸', '溫膽湯', '瀉南補北'],
+      '瞓唔著': ['不寐', '心腎不交', '天王補心丹', '酸棗仁湯', '朱砂安神丸'],
+      '肚痛': ['腹痛', '痛瀉要方', '理中丸', '小建中湯', '大承氣湯', '七沖門'],
+      '腹瀉': ['泄瀉', '痛瀉要方', '四神丸', '益火補土', '葛根黃芩黃連湯', '參苓白朮散'],
+      '肚瀉': ['泄瀉', '痛瀉要方', '四神丸', '益火補土', '參苓白朮散'],
+      '便秘': ['大承氣湯', '小承氣湯', '調胃承氣湯', '增液承氣湯', '大黃', '芒硝', '麻子仁丸'],
+      '頭痛': ['引經藥', '羌活', '白芷', '柴胡', '藁本', '吳茱萸', '川芎茶調散'],
+      '口苦': ['少陽', '小柴胡湯', '龍膽瀉肝湯', '左金丸'],
+      '手腳凍': ['四逆湯', '當歸四逆湯', '四逆散', '通脈四逆湯'],
+      '出汗': ['汗', '自汗', '盜汗', '戰汗', '亡陰', '亡陽', '玉屏風散', '牡蠣散', '當歸六黃湯'],
+      '感冒': ['解表', '麻黃湯', '桂枝湯', '銀翹散', '桑菊飲', '九味羌活湯'],
+      '咳': ['麻杏甘石湯', '桑菊飲', '小青龍湯', '清燥救肺湯', '川貝母', '浙貝母', '二陳湯', '止嗽散'],
+      '水腫': ['五苓散', '真武湯', '實脾散', '防己黃芪湯', '甘遂', '大戟', '芫花', '水之上源'],
+      '中風': ['肝陽化風', '鎮肝熄風湯', '補陽還五湯', '安宮牛黃丸', '牽正散']
+    };
+
+    // =========================================================================
+    // 5. 應用程式狀態與核心渲染邏輯
+    // =========================================================================
+    let state = {
+      activeSubject: 'zhongji',
+      selectedChapter: 'all',
+      highYieldOnly: false,
+      clozeMode: false,
+      expandedCards: new Set(),
+      fcDeck: [],
+      fcQueue: [],
+      fcMasteredIds: new Set(),
+      fcFlipped: false
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubjectTabs();
+      renderChapterPills();
+      renderCards();
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const input = document.getElementById('globalFuzzyInput');
+          input.focus();
+          handleGlobalFuzzySearch(input.value);
+        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          const input = document.getElementById('globalFuzzyInput');
+          input.focus();
+          handleGlobalFuzzySearch(input.value);
+        } else if (e.key === 'Escape') {
+          closeFuzzyDropdown();
+          closeFlashcardModal();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('searchWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          closeFuzzyDropdown();
+        }
+      });
+    });
+
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectTabs');
+      container.innerHTML = SUBJECTS.map(sub => {
+        const isActive = state.activeSubject === sub.id;
+        return `
+          <button
+            onclick="selectSubject('${sub.id}')"
+            class="shrink-0 px-4 py-2 rounded-t-2xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer ${
+              isActive
+                ? 'bg-[#FAF6F8] text-[#965D71] shadow-xs border-t-2 border-[#C48B9F]'
+                : 'bg-white/15 text-white hover:bg-white/25'
+            }"
+          >
+            <span>${sub.shortName}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubject(subjectId) {
+      state.activeSubject = subjectId;
+      state.selectedChapter = 'all';
+      const subObj = SUBJECTS.find(s => s.id === subjectId);
+      document.getElementById('subjectHeaderTitle').textContent = subObj.fullTitle;
+      renderSubjectTabs();
+      renderChapterPills();
+      renderCards();
+    }
+
+    function renderChapterPills() {
+      const container = document.getElementById('chapterPills');
+      const pills = CHAPTERS_BY_SUBJECT[state.activeSubject];
+      container.innerHTML = pills.map(p => {
+        const isActive = state.selectedChapter === p.id;
+        return `
+          <button
+            onclick="selectChapter('${p.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+              isActive
+                ? 'morandi-btn shadow-xs'
+                : 'bg-white text-[#70667A] hover:bg-[#F5EAEE] hover:text-[#965D71] border border-[#EAE1EB]'
+            }"
+          >
+            ${p.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(chId) {
+      state.selectedChapter = chId;
+      renderChapterPills();
+      renderCards();
+    }
+
+    function toggleHighYieldFilter() {
+      state.highYieldOnly = !state.highYieldOnly;
+      const btn = document.getElementById('highYieldFilterBtn');
+      btn.className = state.highYieldOnly
+        ? 'px-3 py-1 rounded-full text-xs font-bold border border-[#C48B9F] bg-[#F5EAEE] text-[#965D71] transition cursor-pointer'
+        : 'px-3 py-1 rounded-full text-xs font-bold border border-[#E5CCD4] bg-[#FAF6F8] text-[#70667A] hover:border-[#C48B9F] transition cursor-pointer';
+      renderCards();
+    }
+
+    function toggleCardExpand(cardId) {
+      if (state.expandedCards.has(cardId)) {
+        state.expandedCards.delete(cardId);
+      } else {
+        state.expandedCards.add(cardId);
+      }
+      renderCards();
+    }
+
+    function toggleExpandAllCurrent() {
+      const currentItems = KNOWLEDGE_BASE.filter(item => {
+        if (item.subject !== state.activeSubject) return false;
+        if (state.selectedChapter !== 'all' && item.chapter !== state.selectedChapter) return false;
+        if (state.highYieldOnly && !item.highYield) return false;
+        return true;
+      });
+      const allExpanded = currentItems.every(i => state.expandedCards.has(i.id));
+      if (allExpanded) {
+        currentItems.forEach(i => state.expandedCards.delete(i.id));
+      } else {
+        currentItems.forEach(i => state.expandedCards.add(i.id));
+      }
+      renderCards();
+    }
+
+    function toggleClozeMode() {
+      state.clozeMode = !state.clozeMode;
+      const body = document.body;
+      const btn = document.getElementById('clozeToggleBtn');
+      const label = document.getElementById('clozeBtnLabel');
+
+      if (state.clozeMode) {
+        body.classList.add('cloze-active');
+        btn.className = 'px-3 py-1.5 rounded-2xl bg-[#F8F0E3] text-[#826238] border border-[#DEC7A1] text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs';
+        label.textContent = '挖空背誦遮罩：開（點灰格揭曉）';
+      } else {
+        body.classList.remove('cloze-active');
+        btn.className = 'px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer';
+        label.textContent = '挖空背誦遮罩：關';
+        document.querySelectorAll('.cloze-token.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    }
+
+    // 將 {{關鍵詞}} 渲染為可單獨點擊揭曉的挖空膠囊
+    function renderClozeText(rawStr) {
+      const escaped = escapeHtml(rawStr);
+      return escaped.replace(/\{\{(.*?)\}\}/g, (_, keyword) => {
+        return `<span class="cloze-token" onclick="if(document.body.classList.contains('cloze-active')){ event.stopPropagation(); this.classList.toggle('revealed'); }" title="點擊揭曉／遮蓋關鍵詞">${keyword}</span>`;
+      });
+    }
+
+    // 渲染清爽兩欄結構化卡片（Level 3 預設精簡快覽 + 按需展開完整五版教材詳解抽屜）
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const filtered = KNOWLEDGE_BASE.filter(item => {
+        if (item.subject !== state.activeSubject) return false;
+        if (state.selectedChapter !== 'all' && item.chapter !== state.selectedChapter) return false;
+        if (state.highYieldOnly && !item.highYield) return false;
+        return true;
+      });
+
+      document.getElementById('cardCountBadge').textContent = `共 ${filtered.length} 張卡片`;
+      const allExpanded = filtered.length > 0 && filtered.every(i => state.expandedCards.has(i.id));
+      document.getElementById('expandAllBtn').textContent = allExpanded ? '🔼 全部收合' : '📖 展開全部詳解';
+
+      grid.innerHTML = filtered.map(item => {
+        const subObj = SUBJECTS.find(s => s.id === item.subject);
+        const isExpanded = state.expandedCards.has(item.id);
+        const svgHtml = item.svgKey && MEMORY_SVGS[item.svgKey] ? `<div class="pt-1">${MEMORY_SVGS[item.svgKey]}</div>` : '';
+
+        return `
+          <article id="card_${item.id}" class="soft-card rounded-3xl transition flex flex-col justify-between overflow-hidden">
+            <div class="p-5 sm:p-6 space-y-3.5">
+              <!-- 頂部標籤與閃卡自測按鈕 -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold text-[#685980] bg-[#EFEBF5] px-2.5 py-0.5 rounded-full">
+                    ${subObj.icon} ${item.section}
+                  </span>
+                  ${item.highYield ? `<span class="text-[10px] font-bold text-[#965D71] bg-[#F5EAEE] px-2 py-0.5 rounded-full">🍓 必考</span>` : ''}
+                </div>
+
+                <button
+                  onclick="openSingleCardFlashcard('${item.id}')"
+                  class="px-2.5 py-1 rounded-full bg-[#FAF6F8] hover:bg-[#F5EAEE] border border-[#E5CCD4] text-[#965D71] text-xs font-bold transition shrink-0 cursor-pointer"
+                  title="針對此知識點進行閃卡抽問"
+                >
+                  🃏 閃卡自測
+                </button>
+              </div>
+
+              <!-- 卡片主標題 -->
+              <h3 class="font-serif-tc font-bold text-base sm:text-lg text-[#3F3747] leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <!-- 微型重點標籤徽章列 -->
+              <div class="flex flex-wrap gap-1.5">
+                ${item.badges.map(b => `
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-[#FAF6F8] border border-[#EAE1EB] text-[#70667A]">
+                    ${escapeHtml(b)}
+                  </span>
+                `).join('')}
+              </div>
+
+              <!-- 精煉 3 條核心要點快覽（絕不堆砌大段文字） -->
+              <ul class="space-y-2 text-sm text-[#3F3747] leading-relaxed pt-0.5">
+                ${item.summaryPoints.map(pt => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#C48B9F] font-bold mt-0.5 shrink-0">✿</span>
+                    <span>${renderClozeText(pt)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <!-- 折疊抽屜：100% 完整保留五版教材全譜系資料、圖解、白話與陷阱 -->
+              ${isExpanded ? `
+                <div class="pt-4 mt-3 border-t border-dashed border-[#E5CCD4] space-y-3.5 text-xs sm:text-sm">
+                  ${svgHtml}
+
+                  ${item.details.map((sec, idx) => `
+                    <div class="detail-subblock ${idx % 2 === 1 ? 'lilac' : ''} space-y-1.5">
+                      <div class="text-xs font-bold ${idx % 2 === 1 ? 'text-[#685980]' : 'text-[#965D71]'}">
+                        ${escapeHtml(sec.title)}
+                      </div>
+                      <div class="text-xs sm:text-sm text-[#3F3747] leading-relaxed whitespace-pre-line">${renderClozeText(sec.body)}</div>
+                    </div>
+                  `).join('')}
+
+                  <div class="p-3.5 rounded-2xl bg-[#F5EAEE]/80 border border-[#E5CCD4] text-[#7A4958] leading-relaxed">
+                    <strong>🐰 粵語貼地記憶：</strong> ${escapeHtml(item.oneLiner)}
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#EFEBF5]/90 border border-[#D6CEE3] text-[#5D4F75] leading-relaxed">
+                    <strong>⚠️ 執業試考場陷阱：</strong> ${escapeHtml(item.examTrap)}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 底部折疊觸發列 -->
+            <button
+              onclick="toggleCardExpand('${item.id}')"
+              class="w-full px-5 py-2.5 bg-[#FAF6F8] hover:bg-[#F5EAEE] border-t border-[#EAE1EB] text-xs font-bold text-[#685980] flex items-center justify-center gap-1.5 transition cursor-pointer"
+            >
+              <span>${isExpanded ? '🔼 收起完整教材詳解' : '📖 展開完整教材詳解（原文・全譜系藥方・圖解・陷阱）'}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. 🔮 單一跨科智能模糊速查欄（無放大彈跳，點擊自動展開對應卡片詳解）
+    // =========================================================================
+    function normalizeText(raw) {
+      let s = raw.trim().toLowerCase();
+      Object.keys(SIMPLIFIED_MAP)
+        .sort((a, b) => b.length - a.length)
+        .forEach(k => {
+          s = s.split(k).join(SIMPLIFIED_MAP[k]);
+        });
+      return s;
+    }
+
+    function isSubsequence(needle, haystack) {
+      if (needle.length < 2) return false;
+      let j = 0;
+      for (let i = 0; i < haystack.length && j < needle.length; i++) {
+        if (haystack[i] === needle[j]) j++;
+      }
+      return j === needle.length;
+    }
+
+    function applyQuickTerm(term) {
+      const input = document.getElementById('globalFuzzyInput');
+      input.value = term;
+      input.focus();
+      handleGlobalFuzzySearch(term);
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('globalFuzzyInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      handleGlobalFuzzySearch('');
+    }
+
+    function closeFuzzyDropdown() {
+      document.getElementById('fuzzyDropdown').classList.add('hidden');
+    }
+
+    function handleGlobalFuzzySearch(rawVal) {
+      const dropdown = document.getElementById('fuzzyDropdown');
+      const listEl = document.getElementById('fuzzyDropdownList');
+      const statusEl = document.getElementById('fuzzyStatusText');
+      const countEl = document.getElementById('fuzzyMatchCount');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      dropdown.classList.remove('hidden');
+      const trimmed = rawVal.trim();
+
+      if (!trimmed) {
+        clearBtn.classList.add('hidden');
+        statusEl.textContent = '✨ 輸入任何藥名、方名、脈象或原文即時跨四科檢索';
+        countEl.textContent = `全庫 ${KNOWLEDGE_BASE.length} 個專題模塊`;
+        renderFuzzyDropdownList(KNOWLEDGE_BASE.slice(0, 8).map(item => ({
+          item,
+          terms: [],
+          snippet: item.summaryPoints[0].replace(/\{\{|\}\}/g, '')
+        })));
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      const normalized = normalizeText(trimmed);
+      const termsSet = new Set([trimmed.toLowerCase(), normalized]);
+
+      Object.entries(SYNONYM_DICT).forEach(([key, syns]) => {
+        if (normalized.includes(key) || key.includes(normalized)) {
+          syns.forEach(s => termsSet.add(s.toLowerCase()));
+        }
+      });
+
+      const terms = Array.from(termsSet).filter(Boolean);
+      const matches = [];
+
+      KNOWLEDGE_BASE.forEach(item => {
+        let score = 0;
+        const cleanSummary = item.summaryPoints.join('\n').replace(/\{\{|\}\}/g, '');
+        const cleanDetails = item.details.map(d => d.title + '\n' + d.body).join('\n').replace(/\{\{|\}\}/g, '');
+        const titleLow = item.title.toLowerCase();
+        const badgesLow = item.badges.join(' ').toLowerCase();
+        const allBody = cleanSummary + '\n' + cleanDetails + '\n' + item.oneLiner + '\n' + item.examTrap;
+        const bodyLow = allBody.toLowerCase();
+
+        const lines = allBody.split('\n').filter(l => l.trim().length > 0);
+        let bestLine = lines[0] || '';
+
+        terms.forEach(t => {
+          const isMain = (t === normalized || t === trimmed.toLowerCase());
+          const weight = isMain ? 1 : 0.65;
+
+          if (titleLow.includes(t)) score += 60 * weight;
+          else if (isSubsequence(t, titleLow)) score += 30 * weight;
+
+          if (badgesLow.includes(t)) score += 45 * weight;
+
+          if (bodyLow.includes(t)) {
+            score += 25 * weight;
+            const hitLine = lines.find(l => l.toLowerCase().includes(t));
+            if (hitLine) bestLine = hitLine;
+          } else if (isSubsequence(t, bodyLow)) {
+            score += 10 * weight;
+          }
+        });
+
+        if (score > 0) {
+          matches.push({ item, score, terms, snippet: bestLine });
+        }
+      });
+
+      matches.sort((a, b) => b.score - a.score);
+
+      const extraSyns = terms.filter(t => t !== trimmed.toLowerCase() && t !== normalized);
+      statusEl.textContent = extraSyns.length > 0
+        ? `✨ 已聯想關聯詞：${extraSyns.slice(0, 4).join('、')}`
+        : `🔍 搜尋「${trimmed}」${normalized !== trimmed.toLowerCase() ? `（匹配：${normalized}）` : ''}`;
+      countEl.textContent = `${matches.length} 條命中`;
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center space-y-1.5">
+            <p class="text-xs font-bold text-[#3F3747]">暫未喺全庫搵到「${escapeHtml(trimmed)}」</p>
+            <p class="text-[11px] text-[#70667A]">試下輸入更簡短嘅核心字眼（如「氣」「陰」「湯」「丸」「脈」「大黃」）</p>
+          </div>
+        `;
+        return;
+      }
+
+      renderFuzzyDropdownList(matches);
+    }
+
+    function renderFuzzyDropdownList(list) {
+      const listEl = document.getElementById('fuzzyDropdownList');
+      listEl.innerHTML = list.map(({ item, terms, snippet }) => {
+        const subObj = SUBJECTS.find(s => s.id === item.subject);
+        return `
+          <div
+            onclick="locateAndHighlightCard('${item.id}')"
+            class="px-4 py-3 hover:bg-[#FAF6F8] cursor-pointer transition flex items-start justify-between gap-3"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-[#EFEBF5] text-[#685980]">
+                  ${subObj.shortName}
+                </span>
+                <span class="text-[11px] text-[#9A86B5] truncate">${item.section}</span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm text-[#3F3747] truncate">
+                ${highlightMatches(item.title, terms)}
+              </div>
+              <div class="text-xs text-[#70667A] truncate mt-0.5">
+                ${highlightMatches(snippet, terms)}
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#965D71] shrink-0 self-center">定位展開 →</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightMatches(rawText, terms) {
+      let safe = escapeHtml(rawText);
+      if (!terms || terms.length === 0) return safe;
+      terms.forEach(t => {
+        if (t.length < 1) return;
+        const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        safe = safe.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
+      });
+      return safe;
+    }
+
+    function locateAndHighlightCard(itemId) {
+      const item = KNOWLEDGE_BASE.find(k => k.id === itemId);
+      if (!item) return;
+
+      closeFuzzyDropdown();
+      state.activeSubject = item.subject;
+      state.selectedChapter = 'all';
+      state.highYieldOnly = false;
+      state.expandedCards.add(item.id); // 自動展開該卡片的完整詳解抽屜
+
+      const subObj = SUBJECTS.find(s => s.id === item.subject);
+      document.getElementById('subjectHeaderTitle').textContent = subObj.fullTitle;
+      renderSubjectTabs();
+      renderChapterPills();
+      renderCards();
+
+      setTimeout(() => {
+        const el = document.getElementById(`card_${item.id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('card-soft-glow');
+          setTimeout(() => el.classList.remove('card-soft-glow'), 3400);
+        }
+      }, 60);
+    }
+
+    // =========================================================================
+    // 7. 🃏 知識點閃卡抽問模式 (Flashcards Study Modal)
+    // =========================================================================
+    function buildFlashcardsFromItems(items) {
+      const cards = [];
+      items.forEach(item => {
+        // 先加入該專題的核心摘要閃卡
+        cards.push({
+          uid: `${item.id}_sum`,
+          subject: item.subject,
+          section: item.section,
+          title: `${item.title}（核心要點）`,
+          text: item.summaryPoints.map(p => '• ' + p).join('\n'),
+          oneLiner: item.oneLiner,
+          examTrap: item.examTrap,
+          svgKey: item.svgKey
+        });
+        // 再將詳解子區塊拆成獨立閃卡
+        item.details.forEach((sec, idx) => {
+          cards.push({
+            uid: `${item.id}_det_${idx}`,
+            subject: item.subject,
+            section: item.section,
+            title: `${item.title} — ${sec.title.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '')}`,
+            text: sec.body,
+            oneLiner: item.oneLiner,
+            examTrap: item.examTrap,
+            svgKey: item.svgKey
+          });
+        });
+      });
+      return cards;
+    }
+
+    function openFlashcardModal() {
+      document.getElementById('flashcardModal').classList.remove('hidden');
+      initFlashcardDeck();
+    }
+
+    function openSingleCardFlashcard(itemId) {
+      const target = KNOWLEDGE_BASE.find(k => k.id === itemId);
+      if (!target) return;
+      document.getElementById('flashcardModal').classList.remove('hidden');
+      document.getElementById('flashcardScopeSelect').value = target.subject;
+
+      const targetCards = buildFlashcardsFromItems([target]);
+      const otherItems = KNOWLEDGE_BASE.filter(k => k.subject === target.subject && k.id !== itemId);
+      const otherCards = buildFlashcardsFromItems(otherItems);
+      const pool = [...targetCards, ...otherCards];
+
+      state.fcDeck = pool;
+      state.fcQueue = [...pool];
+      state.fcMasteredIds = new Set();
+      state.fcFlipped = false;
+      updateFlashcardProgress();
+      renderCurrentFlashcard();
+    }
+
+    function closeFlashcardModal() {
+      document.getElementById('flashcardModal').classList.add('hidden');
+    }
+
+    function initFlashcardDeck() {
+      const scope = document.getElementById('flashcardScopeSelect').value;
+      let items = [];
+      if (scope === 'all') {
+        items = [...KNOWLEDGE_BASE];
+      } else if (scope === 'current') {
+        items = KNOWLEDGE_BASE.filter(k => {
+          if (k.subject !== state.activeSubject) return false;
+          if (state.selectedChapter !== 'all' && k.chapter !== state.selectedChapter) return false;
+          return true;
+        });
+      } else {
+        items = KNOWLEDGE_BASE.filter(k => k.subject === scope);
+      }
+
+      const pool = buildFlashcardsFromItems(items);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      state.fcDeck = pool;
+      state.fcQueue = [...pool];
+      state.fcMasteredIds = new Set();
+      state.fcFlipped = false;
+      updateFlashcardProgress();
+      renderCurrentFlashcard();
+    }
+
+    function updateFlashcardProgress() {
+      const total = state.fcDeck.length;
+      const mastered = state.fcMasteredIds.size;
+      document.getElementById('fcMasteredText').textContent = mastered;
+      document.getElementById('fcTotalText').textContent = total;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      document.getElementById('fcProgressBar').style.width = `${pct}%`;
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      const inner = document.getElementById('fcCardInner');
+      if (inner) inner.classList.toggle('is-flipped', state.fcFlipped);
+    }
+
+    function markFlashcard(status) {
+      if (state.fcQueue.length === 0) return;
+      const current = state.fcQueue.shift();
+
+      if (status === 'mastered') {
+        state.fcMasteredIds.add(current.uid);
+      } else {
+        const insertPos = Math.min(2, state.fcQueue.length);
+        state.fcQueue.splice(insertPos, 0, current);
+      }
+
+      state.fcFlipped = false;
+      updateFlashcardProgress();
+      renderCurrentFlashcard();
+    }
+
+    function renderCurrentFlashcard() {
+      const stage = document.getElementById('flashcardStage');
+
+      if (state.fcQueue.length === 0) {
+        stage.innerHTML = `
+          <div class="bg-white rounded-3xl border border-[#D6CEE3] p-8 text-center space-y-4 shadow-xs">
+            <div class="text-5xl">🎉🌸</div>
+            <h4 class="font-serif-tc font-bold text-xl text-[#685980]">太叻喇！本輪所有知識點閃卡全部掌握！</h4>
+            <p class="text-sm text-[#70667A]">你已經順利完成呢一組 ${state.fcDeck.length} 張執業試核心閃卡考驗。</p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="initFlashcardDeck()" class="px-5 py-2.5 rounded-full morandi-btn text-sm font-bold cursor-pointer">
+                🔄 再抽一輪鞏固記憶
+              </button>
+              <button onclick="closeFlashcardModal()" class="px-5 py-2.5 rounded-full bg-[#EFEBF5] text-[#685980] text-sm font-bold cursor-pointer">
+                返回速查列表
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = state.fcQueue[0];
+      const subObj = SUBJECTS.find(s => s.id === card.subject);
+      const promptHtml = escapeHtml(card.text).replace(/\{\{(.*?)\}\}/g, '<span class="px-2 py-0.5 mx-0.5 rounded-md bg-[#F5EAEE] border border-[#E5CCD4] text-[#965D71] font-bold">[ ？ ]</span>');
+      const answerHtml = escapeHtml(card.text).replace(/\{\{(.*?)\}\}/g, '<strong class="text-[#965D71] bg-[#F5EAEE] px-1.5 py-0.5 rounded">$1</strong>');
+      const svgBack = card.svgKey && MEMORY_SVGS[card.svgKey] ? `<div>${MEMORY_SVGS[card.svgKey]}</div>` : '';
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs text-[#70667A]">
+            <span>🐰 剩餘待複習：<strong>${state.fcQueue.length}</strong> 張</span>
+            <span>點擊卡片任何位置即可翻轉睇答案 ✨</span>
+          </div>
+
+          <div class="flashcard-perspective">
+            <div id="fcCardInner" onclick="flipFlashcard()" class="flashcard-inner relative w-full min-h-[340px] cursor-pointer">
+              
+              <!-- 正面 -->
+              <div class="flashcard-face bg-white rounded-3xl border border-[#E5CCD4] hover:border-[#B198BD] p-6 shadow-sm flex flex-col justify-between min-h-[340px]">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#EFEBF5] text-[#685980]">
+                      ${subObj.icon} ${subObj.name} · ${card.section}
+                    </span>
+                    <span class="text-[11px] font-bold text-[#965D71] bg-[#F5EAEE] px-2.5 py-0.5 rounded-full">
+                      正面 · 考問記憶
+                    </span>
+                  </div>
+
+                  <h4 class="font-serif-tc font-bold text-base sm:text-lg text-[#3F3747] mb-3">
+                    ${escapeHtml(card.title)}
+                  </h4>
+
+                  <div class="text-xs sm:text-sm text-[#3F3747] leading-relaxed whitespace-pre-line max-h-56 overflow-y-auto pr-1">
+                    ${promptHtml}
+                  </div>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-[#F2EBF0] text-center text-xs font-bold text-[#685980]">
+                  👆 試喺心入面背出 [ ？ ] 內容，然後點擊翻轉核對答案
+                </div>
+              </div>
+
+              <!-- 背面 -->
+              <div class="flashcard-face flashcard-back absolute inset-0 bg-white rounded-3xl border border-[#B198BD] p-6 shadow-md flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[#685980]">✅ 背面 · 完整原文與記憶圖解</span>
+                    <span class="text-[11px] text-[#9A86B5]">點擊可翻回正面</span>
+                  </div>
+
+                  <div class="text-xs sm:text-sm text-[#3F3747] leading-relaxed whitespace-pre-line bg-[#FAF6F8] p-3.5 rounded-2xl border border-[#EAE1EB]">
+                    ${answerHtml}
+                  </div>
+
+                  ${svgBack}
+
+                  <div class="p-3 rounded-2xl bg-[#F5EAEE]/80 border border-[#E5CCD4] text-xs sm:text-sm text-[#7A4958]">
+                    <strong>🐰 粵語記憶：</strong> ${escapeHtml(card.oneLiner)}
+                  </div>
+
+                  <div class="p-3 rounded-2xl bg-[#EFEBF5]/90 border border-[#D6CEE3] text-xs text-[#5D4F75]">
+                    <strong>⚠️ 考場陷阱：</strong> ${escapeHtml(card.examTrap)}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button
+              onclick="markFlashcard('review')"
+              class="py-3 rounded-2xl bg-[#F5EAEE] hover:bg-[#ECD6DE] border border-[#E5CCD4] text-[#965D71] text-sm font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>🔄</span>
+              <span>未熟再抽</span>
+            </button>
+            <button
+              onclick="markFlashcard('mastered')"
+              class="py-3 rounded-2xl morandi-btn text-sm font-extrabold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>✅</span>
+              <span>已掌握（下一張）</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
